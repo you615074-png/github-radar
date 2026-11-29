@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Popfold — Type a sentence, get a pop-up paper world</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:#f7efe3;
+    background-image:radial-gradient(1200px 620px at 50% -12%,#fffdf9 0%,rgba(255,253,249,0) 70%);
+    color:#241f1c;
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:#f3d6ae}
+
+  .badge{
+    display:inline-flex;align-items:center;gap:5px;font-size:11px;letter-spacing:.02em;
+    padding:4px 10px;border-radius:999px;background:#f0e5d5;color:#7a6b5f;
+    border:1px solid rgba(43,36,34,.07);
+  }
+  .badge-light{
+    display:inline-flex;align-items:center;gap:5px;font-size:10px;padding:3px 8px;border-radius:999px;
+    background:rgba(255,255,255,.78);color:#5a4a3d;border:1px solid rgba(43,36,34,.10);
+  }
+
+  .panel{
+    background:#fdf8f0;border:1px solid rgba(43,36,34,.10);
+    box-shadow:0 26px 50px -42px rgba(60,40,25,.95);
+  }
+
+  .studio-grid{display:grid;grid-template-columns:1fr;gap:18px;align-items:start}
+  @media (min-width:1024px){.studio-grid{grid-template-columns:350px minmax(0,1fr)}}
+
+  #prompt{
+    width:100%;margin-top:6px;border-radius:12px;padding:11px 12px;font-size:13px;line-height:1.5;
+    resize:none;outline:none;background:#fffdf8;border:1px solid rgba(43,36,34,.14);color:#241f1c;
+    font-family:inherit;transition:box-shadow .15s ease,border-color .15s ease;
+  }
+  #prompt:focus{border-color:#c9a97c;box-shadow:0 0 0 3px rgba(201,169,124,.22)}
+
+  .chip{
+    font-size:12px;padding:6px 11px;border-radius:999px;cursor:pointer;
+    border:1px solid rgba(43,36,34,.10);background:#f6efe3;color:#6b5a4d;
+    transition:background .15s ease,color .15s ease,transform .1s ease;font-family:inherit;
+  }
+  .chip:hover{background:#efe3d2}
+  .chip:active{transform:scale(.97)}
+  .chip.is-on{background:#241f1c;border-color:#241f1c;color:#fdf8f0}
+
+  .fmt{
+    font-size:12px;padding:6px 13px;border-radius:999px;cursor:pointer;
+    border:1px solid rgba(43,36,34,.12);background:#f6efe3;color:#6b5a4d;
+    transition:.15s ease;font-family:inherit;
+  }
+  .fmt:hover{background:#efe3d2}
+  .fmt.is-on{background:#241f1c;border-color:#241f1c;color:#fdf8f0}
+
+  .btn-primary{
+    width:100%;margin-top:18px;border-radius:12px;padding:12px 16px;background:#241f1c;color:#fdf8f0;
+    font-size:14px;font-weight:600;border:1px solid #241f1c;cursor:pointer;font-family:inherit;
+    transition:transform .1s ease,background .15s ease;
+  }
+  .btn-primary:hover{background:#3a322d}
+  .btn-primary:active{transform:scale(.99)}
+
+  .btn-ghost{
+    font-size:12px;padding:8px 11px;border-radius:10px;cursor:pointer;
+    border:1px solid rgba(43,36,34,.14);background:#fffdf8;color:#6b5a4d;
+    font-family:inherit;transition:background .15s ease;
+  }
+  .btn-ghost:hover{background:#f4ead9}
+
+  /* ---------- 3D papercraft stage ---------- */
+  #stage{
+    position:relative;overflow:hidden;border-radius:18px;height:320px;
+    cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;
+    perspective:1100px;transition:height .35s ease;background:#f3e6d4;
+    --rot:-24deg;--tilt:54deg;--zoom:1;
+    box-shadow:inset 0 0 0 1px rgba(42,30,20,.12),0 30px 60px -50px rgba(60,40,25,.9);
+  }
+  #world{
+    position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;
+    transform:scale(var(--zoom)) rotateX(var(--tilt)) rotateZ(var(--rot));
+  }
+  #ground{
+    position:absolute;left:-310px;top:-310px;width:620px;height:620px;background-color:#e8d7be;
+    background-image:
+      repeating-linear-gradient(0deg,rgba(120,90,60,.07) 0 1px,transparent 1px 26px),
+      repeating-linear-gradient(90deg,rgba(120,90,60,.07) 0 1px,transparent 1px 26px);
+    box-shadow:0 0 0 1px rgba(120,90,60,.16),0 40px 60px -40px rgba(70,50,30,.5);
+  }
+  #pieces{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}
+
+  .pc{position:absolute;width:0;height:0;transform-style:preserve-3d}
+  .pc-bill{
+    position:absolute;left:calc(var(--w) * -0.5);bottom:0;width:var(--w);height:var(--h);
+    transform-origin:50% 100%;transform:rotateZ(calc(-1 * var(--rot))) rotateX(calc(-1 * var(--tilt)));
+    transform-style:preserve-3d;
+  }
+  .pc-fold{
+    position:absolute;inset:0;transform-origin:50% 100%;
+    animation:fold .6s cubic-bezier(.24,.9,.3,1) both;animation-delay:var(--d,0ms);
+  }
+  @keyframes fold{
+    0%{transform:scaleY(.05) scaleX(.86)}
+    70%{transform:scaleY(1.05) scaleX(1)}
+    100%{transform:scaleY(1) scaleX(1)}
+  }
+  .pc-shadow{
+    position:absolute;left:50%;bottom:-5px;height:12px;transform:translateX(-50%);border-radius:50%;
+    background:radial-gradient(ellipse at center,rgba(84,62,42,.32),rgba(84,62,42,0) 70%);
+  }
+
+  .stage-tag{position:absolute;font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+    color:rgba(70,52,36,.55);z-index:6}
+
+  .toast{
+    position:fixed;left:50%;bottom:26px;z-index:99;transform:translateX(-50%) translateY(14px);
+    opacity:0;pointer-events:none;background:#241f1c;color:#fdf8f0;font-size:13px;
+    padding:11px 18px;border-radius:999px;transition:opacity .25s ease,transform .25s ease;
+    box-shadow:0 18px 40px -18px rgba(0,0,0,.5);max-width:88vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  input[type="range"]{accent-color:#241f1c;height:18px;width:100%}
+  .swatch{display:inline-block;width:18px;height:18px;border-radius:5px;
+    box-shadow:inset 0 0 0 1px rgba(42,30,20,.18)}
+</style>
+</head>
+<body id="top">
+
+<!-- ============ NAV ============ -->
+<header class="sticky top-0 z-40" style="background:rgba(247,239,227,.88);backdrop-filter:blur(10px);border-bottom:1px solid rgba(43,36,34,.07)">
+  <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-3">
+    <a href="#top" class="flex items-center gap-2.5">
+      <span class="grid place-items-center rounded-xl text-base" style="width:34px;height:34px;background:#241f1c;color:#fdf8f0">✂</span>
+      <span class="font-semibold tracking-tight text-[17px]">Popfold</span>
+      <span class="hidden sm:inline badge">paper world studio</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-7 text-sm" style="color:#6b5a4d">
+      <a href="#studio" class="hover:text-black transition">Studio</a>
+      <a href="#how" class="hover:text-black transition">How it works</a>
+      <a href="#usecases" class="hover:text-black transition">Use cases</a>
+      <a href="#pricing" class="hover:text-black transition">Pricing</a>
+    </nav>
+    <a href="#waitlist" class="text-sm px-4 py-2 rounded-full font-medium" style="background:#241f1c;color:#fdf8f0">Join waitlist</a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="max-w-6xl mx-auto px-5 pt-12 sm:pt-16 pb-6 text-center">
+  <span class="badge">Concept demo · interactive · nothing leaves your browser</span>
+  <h1 class="mt-5 text-[34px] leading-[1.06] sm:text-5xl md:text-[56px] font-semibold tracking-tight">
+    Type a sentence.<br class="hidden sm:block">
+    Get a pop-up paper world.
+  </h1>
+  <p class="mt-5 max-w-2xl mx-auto text-[15px] sm:text-[16px] leading-relaxed" style="color:#6b5a4d">
+    Popfold turns a plain-English brief into a handcrafted papercraft diorama: printed cardstock pieces with thin cut
+    edges that fold up out of a printed ground, soft layered shadows tinted by the world, and a tilt-shift macro lens
+    looking down into the scene. Describe it, fold it, then ship it as a landing page, a vertical Reel, or a 4K still.
+  </p>
+  <p class="mt-3 text-xs" style="color:#9c8b7c">
+    The studio below is live — drag the model to orbit it, pull the lens slider, and switch frames. Every number is
+    simulated with sample data.
+  </p>
+</section>
+
+<!-- ============ STUDIO ============ -->
+<section id="studio" class="max-w-6xl mx-auto px-5 pb-14">
+  <div class="studio-grid">
+
+    <!-- LEFT: controls -->
+    <div class="panel rounded-2xl p-5">
+      <div class="flex items-center justify-between">
+        <span class="text-[11px] uppercase tracking-[.18em]" style="color:#9c8b7c">Your brief</span>
+        <span class="badge-light">Sample data</span>
+      </div>
+      <textarea id="prompt" rows="3" spellcheck="false">a small harbour town at dawn, lighthouse on the rocks, boats bobbing, warm printed cardstock</textarea>
+
+      <div class="mt-4">
+        <div class="text-[11px] uppercase tracking-[.18em] mb-2" style="color:#9c8b7c">Try one</div>
+        <div id="chips" class="flex flex-wrap gap-1.5">
+          <button type="button" class="chip is-on" data-p="a small harbour town at dawn, lighthouse on the rocks, boats bobbing, warm printed cardstock">Harbour at dawn</button>
+          <button type="button" class="chip" data-p="a lantern-lit night market on stilts over a lagoon">Night market</button>
+          <button type="button" class="chip" data-p="a dome on Mars as a paper diorama with a little rover">Mars dome</button>
+          <button type="button" class="chip" data-p="a forest shrine in the moss, morning mist, soft green paper">Forest shrine</button>
+          <button type="button" class="chip" data-p="a quiet bakery street with awnings and delivery bikes">Bakery street</button>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <div class="text-[11px] uppercase tracking-[.18em] mb-2" style="color:#9c8b7c">Frame</div>
+        <div id="fmts" class="flex flex-wrap gap-1.5">
+          <button type="button" class="fmt is-on" data-h="320" data-label="16:9 film">16:9 film</button>
+          <button type="button" class="fmt" data-h="460" data-label="9:16 Reel">9:16 Reel</button>
+          <button type="button" class="fmt" data-h="380" data-label="1:1 post">1:1 post</button>
+          <button type="button" class="fmt" data-h="290" data-label="4K still">4K still</button>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <label for="lens" class="text-[11px] uppercase tracking-[.18em]" style="color:#9c8b7c">Macro lens tilt</label>
+        <input id="lens" type="range" min="34" max="68" value="54" aria-label="Lens tilt">
+      </div>
+
+      <button id="foldBtn" type="button" class="btn-primary">Fold it →</button>
+      <button id="regenBtn" type="button" class="btn-ghost w-full mt-2">Regenerate with variation</button>
+
+      <p class="mt-3 text-[11px] leading-relaxed" style="color:#9c8b7c">
+        Popfold reads nouns, materials and light from your sentence and picks a palette, a ground and a set of
+        structure types. Nothing is uploaded; the fold is generated in the page.
+      </p>
+    </div>
+
+    <!-- RIGHT: stage -->
+    <div class="min-w-0">
+      <div id="stage">
+        <div class="stage-tag" style="left:14px;top:12px" id="frameTag">16:9 film</div>
+        <div class="stage-tag" style="right:14px;top:12px">Sample data</div>
+        <div id="world">
+          <div id="ground"></div>
+          <div id="pieces"></div>
+        </div>
+        <div class="stage-tag" style="left:50%;bottom:10px;transform:translateX(-50%)">drag to orbit</div>
+      </div>
+
+      <div class="panel rounded-2xl p-4 mt-3 flex flex-wrap items-center gap-x-5 gap-y-3">
+        <div class="min-w-[150px]">
+          <div class="text-[10px] uppercase tracking-[.18em]" style="color:#9c8b7c">Scene</div>
+          <div id="sceneName" class="font-semibold text-[15px] tracking-tight">Harbour at Dawn</div>
+        </div>
+        <div>
+          <div class="text-[10px] uppercase tracking-[.18em]" style="color:#9c8b7c">Palette</div>
+          <div id="swatches" class="flex gap-1"></div>
+        </div>
+        <div class="flex-1">
+          <div class="text-[10px] uppercase tracking-[.18em]" style="color:#9c8b7c">Fold</div>
+          <div id="status" class="text-[13px]" style="color:#4e4137">Folded —</div>
+        </div>
+        <div class="flex gap-2">
+          <button type="button" class="btn-ghost" data-toast="Still rendered (demo) — sample data only">Export still</button>
+          <button type="button" class="btn-ghost" data-toast="MP4 queued (demo) — sample data only">Export MP4</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW ============ -->
+<section id="how" class="max-w-6xl mx-auto px-5 pb-16">
+  <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-center">Three moves, one paper world</h2>
+  <p class="mt-3 text-center text-sm max-w-xl mx-auto" style="color:#6b5a4d">
+    The method is borrowed from a shipped three.js pop-up game: matte cardstock, a thin dark cut edge with a pale
+    highlight on the lit side, shadows tinted by the world, and calm hinge motion with soft paper sounds.
+  </p>
+  <div class="grid sm:grid-cols-3 gap-4 mt-8">
+    <div class="panel rounded-2xl p-5">
+      <div class="text-[11px] tracking-[.2em]" style="color:#b08a5e">01</div>
+      <h3 class="mt-2 font-semibold">Describe it</h3>
+      <p class="mt-2 text-[13px] leading-relaxed" style="color:#6b5a4d">
+        One sentence is enough. Add references — a photo, a sketch, a moodboard — and Popfold rebuilds the theme in
+        paper rather than pasting the photo onto a card.
+      </p>
+    </div>
+    <div class="panel rounded-2xl p-5">
+      <div class="text-[11px] tracking-[.2em]" style="color:#b08a5e">02</div>
+      <h3 class="mt-2 font-semibold">Let it fold</h3>
+      <p class="mt-2 text-[13px] leading-relaxed" style="color:#6b5a4d">
+        Pieces are built from slotted crosses, layered flats, folded boxes, prisms and domes, then hinged from the
+        printed ground so the scene pops up instead of fading in.
+      </p>
+    </div>
+    <div class="panel rounded-2xl p-5">
+      <div class="text-[11px] tracking-[.2em]" style="color:#b08a5e">03</div>
+      <h3 class="mt-2 font-semibold">Ship the frame</h3>
+      <p class="mt-2 text-[13px] leading-relaxed" style="color:#6b5a4d">
+        The same world renders as a 16:9 film, a 9:16 Reel, a square post, an ultrawide still or a 4K master. Prints
+        and blur follow the resolution.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ USE CASES ============ -->
+<section id="usecases" class="max-w-6xl mx-auto px-5 pb-16">
+  <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-center">Where teams use it</h2>
+  <p class="mt-3 text-center text-sm max-w-xl mx-auto" style="color:#6b5a4d">
+    Same engine, three very different jobs. Every example below is sample data, not a customer result.
+  </p>
+  <div class="grid md:grid-cols-3 gap-4 mt-8">
+    <div class="panel rounded-2xl p-5">
+      <div class="text-2xl">🎬</div>
+      <h3 class="mt-3 font-semibold">Short-form video teams</h3>
+      <p class="mt-2 text-[13px] leading-relaxed" style="color:#6b5a4d">
+        A paper lighthouse town waking at dawn, folded in eight seconds and rendered vertical. The subject stays clear
+        of the platform captions, so the clip drops straight into a Reel without a re-crop.
+      </p>
+      <div class="mt-3 flex flex-wrap gap-1.5 text-[11px]" style="color:#8a7869">
+        <span class="badge">8s Reel</span><span class="badge">loop seam checked</span>
+      </div>
+    </div>
+    <div class="panel rounded-2xl p-5">
+      <div class="text-2xl">🧩</div>
+      <h3 class="mt-3 font-semibold">Indie game art</h3>
+      <p class="mt-2 text-[13px] leading-relaxed" style="color:#6b5a4d">
+        Turn a moodboard into a playable diorama: walkable decks, bridges and stairs built as paper, a rig whose cards
+        never cut into each other, and a measure-and-critique pass before anything ships.
+      </p>
+      <div class="mt-3 flex flex-wrap gap-1.5 text-[11px]" style="color:#8a7869">
+        <span class="badge">three.js scene</span><span class="badge">structure types</span>
+      </div>
+    </div>
+    <div class="panel rounded-2xl p-5">
+      <div class="text-2xl">🏷️</div>
+      <h3 class="mt-3 font-semibold">Brand marketing</h3>
+      <p class="mt-2 text-[13px] leading-relaxed" style="color:#6b5a4d">
+        Make the bakery landing page feel like a pop-up storybook — a hero that folds open on scroll, printed in your
+        palette, with paper UI cards and a soft hinge sound on the first interaction.
+      </p>
+      <div class="mt-3 flex flex-wrap gap-1.5 text-[11px]" style="color:#8a7869">
+        <span class="badge">pop-up landing page</span><span class="badge">brand palette</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section id="pricing" class="max-w-6xl mx-auto px-5 pb-16">
+  <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-center">Pricing</h2>
+  <p class="mt-3 text-center text-sm max-w-xl mx-auto" style="color:#6b5a4d">
+    Indicative concept pricing in USD. Nothing is charged here — the buttons only show a message.
+  </p>
+  <div class="grid md:grid-cols-3 gap-4 mt-8">
+    <div class="panel rounded-2xl p-6">
+      <div class="text-[11px] uppercase tracking-[.18em]" style="color:#9c8b7c">Sketch</div>
+      <div class="mt-2 text-3xl font-semibold">$0<span class="text-sm font-normal" style="color:#9c8b7c"> /forever</span></div>
+      <ul class="mt-4 space-y-2 text-[13px]" style="color:#6b5a4d">
+        <li>• 5 folds per month</li>
+        <li>• 720p stills</li>
+        <li>• One palette per scene</li>
+      </ul>
+      <button type="button" class="btn-ghost w-full mt-5" data-toast="Sketch plan selected (demo) — no account created">Start free</button>
+    </div>
+    <div class="panel rounded-2xl p-6" style="border-color:#c9a97c;box-shadow:0 30px 60px -44px rgba(120,80,40,.9)">
+      <div class="text-[11px] uppercase tracking-[.18em]" style="color:#b08a5e">Studio · most picked</div>
+      <div class="mt-2 text-3xl font-semibold">$24<span class="text-sm font-normal" style="color:#9c8b7c"> /month</span></div>
+      <ul class="mt-4 space-y-2 text-[13px]" style="color:#6b5a4d">
+        <li>• Unlimited folds</li>
+        <li>• 4K stills and MP4 clips</li>
+        <li>• Every frame: film, Reel, square, ultrawide</li>
+        <li>• Procedural paper foley and felt piano</li>
+      </ul>
+      <button type="button" class="btn-primary" data-toast="Studio plan selected (demo) — no card required">Choose Studio</button>
+    </div>
+    <div class="panel rounded-2xl p-6">
+      <div class="text-[11px] uppercase tracking-[.18em]" style="color:#9c8b7c">Brand</div>
+      <div class="mt-2 text-3xl font-semibold">$99<span class="text-sm font-normal" style="color:#9c8b7c"> /month</span></div>
+      <ul class="mt-4 space-y-2 text-[13px]" style="color:#6b5a4d">
+        <li>• 5 seats and shared worlds</li>
+        <li>• Custom palettes and print specs</li>
+        <li>• Licensed piece library</li>
+      </ul>
+      <button type="button" class="btn-ghost w-full mt-5" data-toast="Brand plan requested (demo) — nothing submitted">Talk to us</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WAITLIST ============ -->
+<section id="waitlist" class="max-w-6xl mx-auto px-5 pb-16">
+  <div class="rounded-3xl p-8 sm:p-12 text-center" style="background:#241f1c;color:#fdf8f0">
+    <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight">Get an early fold</h2>
+    <p class="mt-3 text-sm max-w-lg mx-auto" style="color:#cdbfb2">
+      Popfold is a concept built on an open-source agent skill. Leave an address to see the demo flow — the button only
+      shows a message in the page and submits nothing anywhere.
+    </p>
+    <div class="mt-6 flex flex-col sm:flex-row gap-2 max-w-md mx-auto">
+      <input id="email" type="email" value="you@studio.com" aria-label="Email address"
+             class="flex-1 rounded-xl px-4 py-3 text-sm outline-none"
+             style="background:#332c27;color:#fdf8f0;border:1px solid rgba(255,255,255,.16)">
+      <button id="joinBtn" type="button" class="rounded-xl px-5 py-3 text-sm font-semibold"
+              style="background:#fdf8f0;color:#241f1c">Join waitlist</button>
+    </div>
+    <p class="mt-4 text-[11px]" style="color:#a5968a">No tracking, no cookies, no requests. Sample data only.</p>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="border-t" style="border-color:rgba(43,36,34,.10)">
+  <div class="max-w-6xl mx-auto px-5 py-8 text-center">
+    <div class="flex items-center justify-center gap-2 mb-3">
+      <span class="grid place-items-center rounded-lg text-xs" style="width:24px;height:24px;background:#241f1c;color:#fdf8f0">✂</span>
+      <span class="text-sm font-semibold">Popfold</span>
+    </div>
+    <p class="text-xs" style="color:#8a7869">
+      Concept demo, based on the open-source project
+      <a class="underline" href="https://github.com/xikhar/papercraft">xikhar/papercraft</a> (MIT), unofficial, all data is sample data
+    </p>
+  </div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var stage    = document.getElementById('stage');
+  var world    = document.getElementById('world');
+  var ground   = document.getElementById('ground');
+  var piecesEl = document.getElementById('pieces');
+  var promptEl = document.getElementById('prompt');
+  var chipsEl  = document.getElementById('chips');
+  var fmtsEl   = document.getElementById('fmts');
+  var toastEl  = document.getElementById('toast');
+  var nameEl   = document.getElementById('sceneName');
+  var swatchEl = document.getElementById('swatches');
+  var statusEl = document.getElementById('status');
+  var frameTag = document.getElementById('frameTag');
+  var lensEl   = document.getElementById('lens');
+
+  var view = { rot: -24, tilt: 54, zoom: 1 };
+  var buildCount = 0;
+  var toastTimer = null;
+
+  /* ---------- helpers ---------- */
+  function hash(s) {
+    var h = 2166136261;
+    for (var i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+  function makeRand(seed) {
+    var s = (seed >>> 0) || 1;
+    return function () {
+      s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+      return s / 4294967296;
+    };
+  }
+  function hsl(h, s, l) {
+    var hh = Math.round(((h % 360) + 360) % 360);
+    return 'hsl(' + hh + ',' + s + '%,' + l + '%)';
+  }
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2400);
+  }
+
+  /* ---------- themes ---------- */
+  var THEMES = [
+    { key: 'harbour', words: ['harbour','harbor','lighthouse','boat','sea','coast','dock','pier','port','fishing'],
+      name: 'Harbour at Dawn',
+      sky: ['#fde8d3', '#f6cdaa'],
+      ground: '#e7d5bb', water: '#a8c8d8',
+      palette: ['#f0b384', '#d4694c', '#5d8aa8', '#f9ecd8', '#3b3a36'],
+      kinds: ['house','house','boat','tower','tree','rock'] },
+
+    { key: 'market', words: ['market','night','lantern','lagoon','stilt','bazaar','food','stall','evening'],
+      name: 'Night Market on Stilts',
+      sky: ['#3a3563', '#5c4676'],
+      ground: '#4a3d5c', water: '#4d6490',
+      palette: ['#ffb347', '#e2607a', '#86b6cc', '#f8ead5', '#251f31'],
+      kinds: ['stall','stall','house','boat','tree','shrub'] },
+
+    { key: 'mars', words: ['mars','dome','rover','space','crater','red','planet','colony'],
+      name: 'Mars Dome',
+      sky: ['#f9ddc6', '#e7ad8a'],
+      ground: '#c1704f', water: null,
+      palette: ['#e98a5a', '#f4d8b3', '#8f503c', '#fdf8f0', '#3b2a24'],
+      kinds: ['dome','dome','rock','tower','shrub','rock'] },
+
+    { key: 'forest', words: ['forest','shrine','moss','tree','mist','green','woods','garden','jungle'],
+      name: 'Forest Shrine',
+      sky: ['#e9f0e2', '#cfe0c4'],
+      ground: '#ccd9c1', water: null,
+      palette: ['#7ba05b', '#4f6b45', '#eae0c6', '#c56e4b', '#2f3a2c'],
+      kinds: ['tree','tree','tree','shrub','house','rock'] },
+
+    { key: 'bakery', words: ['bakery','street','awning','bike','cafe','shop','town','village','city'],
+      name: 'Bakery Street',
+      sky: ['#fdeee0', '#f8dbc4'],
+      ground: '#e9d8bf', water: null,
+      palette: ['#e8a878', '#c9563f', '#7fa3b8', '#fbf1e2', '#3b3a36'],
+      kinds: ['house','house','stall','tree','shrub','tower'] }
+  ];
+
+  function titleFrom(p) {
+    var w = p.replace(/[^a-zA-Z0-9 ]/g, ' ').split(/\s+/).filter(Boolean).slice(0, 4);
+    if (!w.length) return 'Paper World';
+    return w.map(function (x) {
+      return x.charAt(0).toUpperCase() + x.slice(1).toLowerCase();
+    }).join(' ') + ' Diorama';
+  }
+
+  function pickTheme(p) {
+    var t = p.toLowerCase();
+    for (var i = 0; i < THEMES.length; i++) {
+      var th = THEMES[i];
+      for (var j = 0; j < th.words.length; j++) {
+        if (t.indexOf(th.words[j]) !== -1) return th;
+      }
+    }
+    var h1 = hash(t) % 360;
+    return {
+      key: 'generic',
+      name: titleFrom(p),
+      sky: [hsl(h1, 52, 93), hsl(h1 + 16, 58, 83)],
+      ground: hsl(h1 + 24, 26, 85),
+      water: null,
+      palette: [hsl(h1, 58, 64), hsl(h1 + 150, 46, 50), hsl(h1 + 40, 60, 76), '#fbf1e2', hsl(h1, 18, 24)],
+      kinds: ['house','house','tree','stall','tower','shrub']
+    };
+  }
+
+  /* ---------- piece shapes ---------- */
+  function shapeMarkup(kind, w, h, c1, c2, c3) {
+    var cut = 'box-shadow:inset 0 0 0 1px rgba(42,30,20,.22),inset 0 -3px 0 rgba(42,30,20,.10),inset 3px 0 0 rgba(255,255,255,.20);';
+
+    if (kind === 'house') {
+      var roof = Math.max(9, Math.round(h * 0.34));
+      var body = h - roof;
+      return '<div style="position:absolute;left:0;right:0;bottom:0;height:' + body + 'px;background:' + c1 + ';border-radius:2px 2px 1px 1px;' + cut + '">' +
+             '<div style="position:absolute;left:20%;top:24%;width:24%;height:26%;background:rgba(255,255,255,.6);border-radius:1px"></div>' +
+             '<div style="position:absolute;right:18%;top:30%;width:18%;height:22%;background:rgba(42,30,20,.22);border-radius:1px"></div>' +
+             '</div>' +
+             '<div style="position:absolute;left:-7%;right:-7%;bottom:' + (body - 1) + 'px;height:' + roof + 'px;background:' + c2 + ';clip-path:polygon(50% 0,100% 100%,0 100%)"></div>';
+    }
+
+    if (kind === 'tower') {
+      return '<div style="position:absolute;left:26%;right:26%;top:16%;bottom:0;border-radius:3px 3px 1px 1px;background:repeating-linear-gradient(0deg,' + c1 + ' 0 11px,' + c2 + ' 11px 22px);' + cut + '"></div>' +
+             '<div style="position:absolute;left:14%;right:14%;top:0;height:17%;background:' + c3 + ';border-radius:2px;' + cut + '"></div>' +
+             '<div style="position:absolute;left:0;right:0;top:14%;height:3px;background:rgba(42,30,20,.20);border-radius:2px"></div>';
+    }
+
+    if (kind === 'tree') {
+      return '<div style="position:absolute;left:45%;bottom:0;width:11%;height:44%;background:' + c2 + ';border-radius:1px;' + cut + '"></div>' +
+             '<div style="position:absolute;left:2%;top:2%;width:66%;height:60%;border-radius:50%;background:' + c1 + ';' + cut + '"></div>' +
+             '<div style="position:absolute;right:0;top:20%;width:58%;height:50%;border-radius:50%;background:' + c1 + ';' + cut + '"></div>' +
+             '<div style="position:absolute;left:26%;top:12%;width:26%;height:20%;border-radius:50%;background:rgba(255,255,255,.28)"></div>';
+    }
+
+    if (kind === 'boat') {
+      return '<div style="position:absolute;left:0;right:0;bottom:0;height:36%;background:' + c2 + ';clip-path:polygon(0 0,100% 0,80% 100%,20% 100%)"></div>' +
+             '<div style="position:absolute;left:47%;bottom:30%;width:6%;height:60%;background:' + c3 + ';border-radius:1px"></div>' +
+             '<div style="position:absolute;left:14%;bottom:32%;width:44%;height:52%;background:' + c1 + ';clip-path:polygon(100% 0,100% 100%,0 100%)"></div>';
+    }
+
+    if (kind === 'dome') {
+      var base = Math.max(6, Math.round(h * 0.18));
+      return '<div style="position:absolute;left:0;right:0;bottom:0;height:' + base + 'px;background:' + c2 + ';border-radius:2px;' + cut + '"></div>' +
+             '<div style="position:absolute;left:8%;right:8%;bottom:' + (base - 1) + 'px;height:' + (h - base) + 'px;border-radius:50% 50% 6% 6%/58% 58% 6% 6%;background:' + c1 + ';' + cut + '"></div>' +
+             '<div style="position:absolute;left:36%;bottom:' + (base + Math.round((h - base) * 0.34)) + 'px;width:28%;height:' + Math.round((h - base) * 0.24) + 'px;background:rgba(255,255,255,.42);border-radius:50% 50% 0 0"></div>';
+    }
+
+    if (kind === 'stall') {
+      var awn = Math.max(8, Math.round(h * 0.24));
+      return '<div style="position:absolute;left:6%;right:6%;bottom:0;height:' + (h - awn) + 'px;background:' + c1 + ';border-radius:2px;' + cut + '"></div>' +
+             '<div style="position:absolute;left:0;right:0;bottom:' + (h - awn - 1) + 'px;height:' + awn + 'px;border-radius:3px 3px 0 0;background:repeating-linear-gradient(90deg,' + c2 + ' 0 8px,' + c3 + ' 8px 16px);' + cut + '"></div>';
+    }
+
+    if (kind === 'rock') {
+      return '<div style="position:absolute;inset:0;background:' + c2 + ';clip-path:polygon(0 100%,14% 44%,38% 16%,62% 26%,86% 58%,100% 100%)"></div>' +
+             '<div style="position:absolute;left:28%;top:26%;width:32%;height:26%;background:rgba(255,255,255,.22);clip-path:polygon(0 100%,30% 0,100% 60%,70% 100%)"></div>';
+    }
+
+    /* shrub / default */
+    return '<div style="position:absolute;inset:0;border-radius:50%/46%;background:' + c1 + ';' + cut + '"></div>' +
+           '<div style="position:absolute;left:18%;top:10%;width:34%;height:26%;border-radius:50%;background:rgba(255,255,255,.30)"></div>';
+  }
+
+  /* ---------- view ---------- */
+  function applyView() {
+    stage.style.setProperty('--rot', view.rot + 'deg');
+    stage.style.setProperty('--tilt', view.tilt + 'deg');
+    stage.style.setProperty('--zoom', view.zoom.toFixed(3));
+  }
+  function fitZoom() {
+    var w = stage.clientWidth || 600;
+    view.zoom = Math.max(0.4, Math.min(1.05, (w - 30) / 620));
+    applyView();
+  }
+
+  /* ---------- build ---------- */
+  function build() {
+    var prompt = (promptEl.value || '').trim();
+    if (!prompt) prompt = 'a small harbour town at dawn';
+
+    var theme = pickTheme(prompt);
+    var r = makeRand(hash(prompt) + (++buildCount) * 7919);
+
+    stage.style.background = 'radial-gradient(125% 95% at 50% 0%,' + theme.sky[0] + ' 0%,' + theme.sky[1] + ' 78%,' + theme.sky[1] + ' 100%)';
+    ground.style.backgroundColor = theme.ground;
+    ground.innerHTML = '';
+
+    if (theme.water) {
+      var wtr = document.createElement('div');
+      wtr.style.cssText = 'position:absolute;left:-6%;bottom:-6%;width:78%;height:56%;' +
+        'border-radius:46% 54% 12% 10%;background:' + theme.water + ';opacity:.85;' +
+        'box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)';
+      ground.appendChild(wtr);
+    }
+
+    /* jittered grid of anchor points on the printed ground */
+    var cells = [];
+    var cols = 4, rows = 4, cell = 560 / 4;
+    for (var rr = 0; rr < rows; rr++) {
+      for (var cc = 0; cc < cols; cc++) {
+        cells.push({ x: -280 + cell * (cc + 0.5), y: -280 + cell * (rr + 0.5) });
+      }
+    }
+    for (var i = cells.length - 1; i > 0; i--) {
+      var j = Math.floor(r() * (i + 1));
+      var tmp = cells[i]; cells[i] = cells[j]; cells[j] = tmp;
+    }
+
+    var count = 12 + Math.floor(r() * 4);
+    var items = [];
+
+    for (var k = 0; k < count; k++) {
+      var c = cells[k % cells.length];
+      var x = c.x + (r() - 0.5) * cell * 0.62;
+      var y = c.y + (r() - 0.5) * cell * 0.62;
+      var kind = theme.kinds[Math.floor(r() * theme.kinds.length)];
+      var w = 26 + r() * 34;
+      var h;
+
+      if (kind === 'tower') { h = w * (2.0 + r() * 0.7); }
+      else if (kind === 'tree') { h = w * (1.4 + r() * 0.6); }
+      else if (kind === 'rock') { h = w * (0.5 + r() * 0.3); }
+      else if (kind === 'dome') { h = w * (0.9 + r() * 0.4); }
+      else { h = w * (1.0 + r() * 0.6); }
+
+      items.push({
+        x: x, y: y,
+        w: Math.round(w), h: Math.round(h),
+        kind: kind, r1: r(), r2: r(), r3: r()
+      });
+    }
+
+    items.sort(function (a, b) { return a.y - b.y; });
+
+    piecesEl.innerHTML = '';
+    var frag = document.createDocumentFragment();
+
+    items.forEach(function (it, idx) {
+      var c1 = theme.palette[Math.floor(it.r1 * 3) % theme.palette.length];
+      var c2 = theme.palette[Math.floor(it.r2 * theme.palette.length) % theme.palette.length];
+      var c3 = theme.palette[Math.floor(it.r3 * theme.palette.length) % theme.palette.length];
+
+      var pc = document.createElement('div');
+      pc.className = 'pc';
+      pc.style.left = it.x.toFixed(1) + 'px';
+      pc.style.top = it.y.toFixed(1) + 'px';
+      pc.style.setProperty('--w', it.w + 'px');
+      pc.style.setProperty('--h', it.h + 'px');
+
+      pc.innerHTML =
+        '<div class="pc-bill">' +
+          '<div class="pc-fold" style="--d:' + (idx * 55) + 'ms">' +
+            '<div class="pc-shadow" style="width:' + Math.round(it.w * 1.5) + 'px"></div>' +
+            shapeMarkup(it.kind, it.w, it.h, c1, c2, c3) +
+          '</div>' +
+        '</div>';
+
+      frag.appendChild(pc);
+    });
+
+    piecesEl.appendChild(frag);
+
+    nameEl.textContent = theme.name;
+    statusEl.textContent = 'Folded ' + items.length + ' pieces · ' + (0.6 + items.length * 0.05).toFixed(1) + 's';
+
+    var sw = '';
+    for (var s = 0; s < theme.palette.length; s++) {
+      sw += '<span class="swatch" style="background:' + theme.palette[s] + '"></span>';
+    }
+    swatchEl.innerHTML = sw;
+  }
+
+  /* ---------- orbit ---------- */
+  var dragging = false, lastX = 0, lastY = 0;
+
+  stage.addEventListener('pointerdown', function (e) {
+    dragging = true;
+    lastX = e.clientX; lastY = e.clientY;
+    stage.style.cursor = 'grabbing';
+    if (stage.setPointerCapture) {
+      try { stage.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+    }
+  });
+
+  stage.addEventListener('pointermove', function (e) {
+    if (!dragging) return;
+    view.rot += (e.clientX - lastX) * 0.35;
+    view.tilt = Math.max(34, Math.min(68, view.tilt - (e.clientY - lastY) * 0.22));
+    lastX = e.clientX; lastY = e.clientY;
+    applyView();
+  });
+
+  function endDrag() {
+    dragging = false;
+    stage.style.cursor = 'grab';
+  }
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
+  stage.addEventListener('pointerleave', endDrag);
+
+  /* ---------- format chips ---------- */
+  fmtsEl.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('button[data-h]') : null;
+    if (!btn) return;
+    var all = fmtsEl.querySelectorAll('button');
+    for (var i = 0; i < all.length; i++) all[i].classList.remove('is-on');
+    btn.classList.add('is-on');
+    stage.style.height = btn.getAttribute('data-h') + 'px';
+    frameTag.textContent = btn.getAttribute('data-label');
+    setTimeout(fitZoom, 380);
+    toast('Frame set to ' + btn.getAttribute('data-label') + ' — sample render');
+  });
+
+  /* ---------- prompt chips ---------- */
+  chipsEl.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('button.chip') : null;
+    if (!btn) return;
+    var all = chipsEl.querySelectorAll('.chip');
+    for (var i = 0; i < all.length; i++) all[i].classList.remove('is-on');
+    btn.classList.add('is-on');
+    promptEl.value = btn.getAttribute('data-p');
+    build();
+    toast('Folding a new world…');
+  });
+
+  /* ---------- buttons ---------- */
+  document.getElementById('foldBtn').addEventListener('click', function () {
+    build();
+    toast('Folded from your brief — sample data');
+  });
+
+  document.getElementById('regenBtn').addEventListener('click', function () {
+    build();
+    toast('New variation of the same brief');
+  });
+
+  lensEl.addEventListener('input', function () {
+    view.tilt = Number(lensEl.value) || 54;
+    applyView();
+  });
+
+  document.getElementById('joinBtn').addEventListener('click', function () {
+    var v = document.getElementById('email').value.trim();
+    toast(v ? 'You are on the list (demo) — nothing was sent' : 'Add an email to see the demo flow');
+  });
+
+  /* generic toast buttons */
+  document.addEventListener('click', function (e) {
+    if (!e.target || !e.target.closest) return;
+    var t = e.target.closest('[data-toast]');
+    if (!t) return;
+    e.preventDefault();
+    toast(t.getAttribute('data-toast'));
+  });
+
+  /* ---------- init ---------- */
+  fitZoom();
+  build();
+  window.addEventListener('resize', fitZoom);
+})();
+</script>
+</body>
+</html>

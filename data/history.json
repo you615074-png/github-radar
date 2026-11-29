@@ -239,6 +239,12 @@
    "full_name": "hollow-445/windows-keyboard-manager",
    "category": "效率工具",
    "final": 7.23
+  },
+  {
+   "date": "2026-11-29",
+   "full_name": "xikhar/papercraft",
+   "category": "多媒体创作",
+   "final": 7.4
   }
  ],
  "top": {
@@ -254,10 +260,8 @@
   "seedds/nxnative": "2026-11-06",
   "TauricResearch/TradingAgents": "2026-11-04",
   "Jakeschincariol/day-trader-skill": "2026-11-14",
-  "Leonxlnx/taste-skill": "2026-10-29",
   "pbakaus/impeccable": "2026-11-06",
   "obra/superpowers": "2026-11-22",
-  "t3dotgg/tstack": "2026-10-29",
   "ly05010419/MacNativeGames": "2026-11-07",
   "storytold/gridcraft": "2026-10-30",
   "storytold/effectcraft": "2026-10-30",
@@ -333,7 +337,7 @@
   "erkamyaman/rust-anything": "2026-11-19",
   "firecrawl/firecrawl": "2026-11-19",
   "zhouxiaoka/autoclip": "2026-11-20",
-  "Tracer-Cloud/opensre": "2026-11-20",
+  "Tracer-Cloud/opensre": "2026-11-29",
   "toyxyz/toyxyz_RGBMocap": "2026-11-20",
   "iamajmeena/neonclipping": "2026-11-20",
   "bookwjitchieni1986/blender-ai-mcp-addon": "2026-11-21",
@@ -368,7 +372,11 @@
   "hollow-445/windows-keyboard-manager": "2026-11-28",
   "Loris-593/notebook-fan-control-windows": "2026-11-28",
   "Red2076-arch/waifu2x-image-upscaler-windows": "2026-11-28",
-  "pithings/unkernel": "2026-11-28"
+  "pithings/unkernel": "2026-11-28",
+  "xikhar/papercraft": "2026-11-29",
+  "ProjectLeonida/mandy": "2026-11-29",
+  "obsidianmd/obsidian-skills": "2026-11-29",
+  "DeadInternetStudios/100x-engineer-skill": "2026-11-29"
  },
  "scores": {
   "heydamir/unslop": {
@@ -491,95 +499,6 @@
      "设计系统本身难以直接向终端付费"
     ],
     "reason": "大厂官方设计系统，演示性强、话题尚可，但个人几乎无法在其上包装出差异化付费产品，商业化弱，更适合做内容而非创业。"
-   }
-  },
-  "unclebob/ub-mode": {
-   "date": "2026-11-21",
-   "v": 3,
-   "eval": {
-    "category": "开发者工具",
-    "one_liner": "给 AI 编程助手装上严格软件工程纪律的技能包",
-    "one_liner_en": "A skill that makes AI coding agents follow disciplined software engineering practices.",
-    "target_user": "使用 Claude Code / Cursor / Grok 的专业开发者、技术团队负责人和注重代码质量的工程组织",
-    "scores": {
-     "topicality": 9,
-     "accessibility": 6,
-     "wow": 7,
-     "pain": 7,
-     "packaging_room": 7,
-     "monetization": 5,
-     "license_safety": 10,
-     "demoability": 6
-    },
-    "product_idea": "把 SKILL.md 加质量门禁工具打包成一键安装的开发质量套件，带仪表盘和 CI 集成",
-    "demo_idea": "网页里用模拟代码库展示接入前后 CRAP 分数、重复率和变异测试存活数对比",
-    "attack_tool": false,
-    "red_flags": [
-     "本质是提示词和规则集合，容易被复制和替代",
-     "依赖 Uncle Bob 个人品牌和多个配套仓库，产品化受制于上游维护",
-     "受众是开发者，付费意愿有限，难以形成订阅收入"
-    ],
-    "reason": "话题性强、作者自带流量，纪律化 AI 编程痛点真实，但形态偏规则文件、商业化天花板低，适合做内容引流而非独立付费产品。"
-   }
-  },
-  "GoogleChrome/modern-web-guidance-src": {
-   "date": "2026-11-21",
-   "v": 3,
-   "eval": {
-    "category": "开发者工具",
-    "one_liner": "给 AI 编程助手装上最新网页开发最佳实践手册",
-    "one_liner_en": "Keeps AI coding agents up to date with modern web best practices",
-    "target_user": "使用 Cursor/Copilot 等 AI 编程助手的美国前端开发者与 Web 团队",
-    "scores": {
-     "topicality": 8,
-     "accessibility": 6,
-     "wow": 5,
-     "pain": 6,
-     "packaging_room": 3,
-     "monetization": 2,
-     "license_safety": 9,
-     "demoability": 6
-    },
-    "product_idea": "把指南库做成前端团队的付费订阅，自动扫描并修复过时代码",
-    "demo_idea": "网页粘贴一段老式代码，实时输出用新 API 重写后的对比结果",
-    "attack_tool": false,
-    "red_flags": [
-     "Google Chrome、微软、Mozilla 联合主导的官方项目，个人几乎无差异化空间",
-     "本质是技能/知识库，属于大厂基础设施，可包装空间极小",
-     "上游已提供 npx 一键安装，开源版体验并不粗糙"
-    ],
-    "reason": "内容话题性强但属大厂官方基础设施，个人难包装成产品，更适合做解读类内容而非创业。"
-   }
-  },
-  "Lee-xeo/Claude-Cage": {
-   "date": "2026-11-21",
-   "v": 3,
-   "eval": {
-    "category": "AI基础设施",
-    "one_liner": "给 Claude 用的隔离沙箱，防止账号被封、防止数据泄露",
-    "one_liner_en": "A lightweight isolated sandbox for running Claude safely without leaks or bans",
-    "target_user": "在美/全球重度使用 Claude Code 的开发者、AI 自由职业者、多账号折腾党",
-    "scores": {
-     "topicality": 8,
-     "accessibility": 5,
-     "wow": 6,
-     "pain": 6,
-     "packaging_room": 4,
-     "monetization": 5,
-     "license_safety": 9,
-     "demoability": 5
-    },
-    "product_idea": "把 Claude 沙箱做成开箱即用的桌面 App，代理、隔离、多账号一键搞定",
-    "demo_idea": "网页模拟：Claude 在 Cage 里点外网按钮，弹出权限确认，未授权就离线拦截",
-    "attack_tool": false,
-    "red_flags": [
-     "核心卖点包含绕过平台风控/防止封号的代理与环境指纹伪装，可能违反 Anthropic 服务条款，存在法律与账号风险",
-     "依赖用户自备代理，面向受限制地区，产品叙事灰色",
-     "README 已自成商业产品形态（官网、下载、插件市场），包装空间有限",
-     "项目仅 21 天、增长异常，需警惕刷星与可持续性",
-     "自建虚拟机分发需处理签名、安全审计，合规成本高"
-    ],
-    "reason": "痛点真实但偏灰产擦边，易被封禁叙事本身有风险；技术扎实、MIT 友好，但已接近成品，包装与商业化空间有限。"
    }
   },
   "deepseek-ai/chat-demo": {
@@ -1246,220 +1165,6 @@
      "对标 IDM 的加速数据来自本地回环测试，宣传方式可能被质疑"
     ],
     "reason": "成熟且高人气，但已是完整产品、GPL 限制商业化、免费替代多，适合做内容而非做产品。"
-   }
-  },
-  "danielwh2/sprite-stacking": {
-   "date": "2026-11-21",
-   "v": 3,
-   "eval": {
-    "category": "AI应用",
-    "one_liner": "四张像素图自动变成可旋转的伪3D精灵",
-    "one_liner_en": "Turn four pixel art views into a spinnable fake-3D sprite",
-    "target_user": "独立游戏开发者、像素美术师、Game Jam 参赛者（美国/全球）",
-    "scores": {
-     "topicality": 7,
-     "accessibility": 7,
-     "wow": 8,
-     "pain": 6,
-     "packaging_room": 8,
-     "monetization": 5,
-     "license_safety": 10,
-     "demoability": 9
-    },
-    "product_idea": "在线像素精灵生成器：拖入四视图，实时出可旋转 3D 精灵并导出 16 向精灵表",
-    "demo_idea": "网页上传一张四视图 PNG，30 秒内拖动旋转、切换昼夜光照并下载精灵表",
-    "attack_tool": false,
-    "red_flags": [
-     "核心是 agent skill 分发，依赖第三方 skills CLI",
-     "精灵堆叠是成熟免费技法，付费意愿需验证",
-     "目标用户偏小、单次需求，复购弱"
-    ],
-    "reason": "演示效果强、纯前端可复现、MIT 可商用；但市场小而付费弱，适合做内容引流加轻量工具收费。"
-   }
-  },
-  "hatsunemiku-ai/google-one-tools": {
-   "date": "2026-11-21",
-   "v": 3,
-   "eval": {
-    "category": "其他",
-    "one_liner": "用模拟器加 Frida 扫描并拉起 Google One 订阅收银台",
-    "one_liner_en": "Scan and launch Google One subscription checkout via emulator and Frida",
-    "target_user": "想薅 Google One 免费试用或多地区比价的人群（灰色需求，非正常付费人群）",
-    "scores": {
-     "topicality": 5,
-     "accessibility": 4,
-     "wow": 4,
-     "pain": 2,
-     "packaging_room": 3,
-     "monetization": 1,
-     "license_safety": 9,
-     "demoability": 3
-    },
-    "product_idea": "无合法产品形态；本质是滥用平台计费流程的薅羊毛脚本",
-    "demo_idea": "不建议演示；仅能录屏展示扫描结果清单",
-    "attack_tool": true,
-    "red_flags": [
-     "滥用 Google Play Billing 与免费试用资格，违反 Google 服务条款",
-     "Frida 注入第三方 App 进程，涉及绕过平台规则",
-     "靠消耗账号试用资格获利，属灰产，无法合法商业化",
-     "README 面向国内 MuMu 模拟器 + 人民币比价场景，与美/全球市场不符",
-     "无法用 Stripe 等正规渠道收款，做内容有被平台封号风险"
-    ],
-    "reason": "技术上算有趣的逆向演示，但本质是滥用计费流程的薅羊毛工具，无合法商业空间，不适合做产品或内容。"
-   }
-  },
-  "s1dashu/quiet-md": {
-   "date": "2026-11-21",
-   "v": 3,
-   "eval": {
-    "category": "效率工具",
-    "one_liner": "Rust 打造的超快本地笔记应用，笔记就是磁盘上的文件",
-    "one_liner_en": "A blazing-fast native notes app where every note is just a file on your disk.",
-    "target_user": "注重隐私和速度的 Obsidian / Notion 迁移户，开发者、写作者、知识管理爱好者",
-    "scores": {
-     "topicality": 7,
-     "accessibility": 8,
-     "wow": 6,
-     "pain": 6,
-     "packaging_room": 5,
-     "monetization": 5,
-     "license_safety": 10,
-     "demoability": 7
-    },
-    "product_idea": "做成面向 Mac 知识工作者的付费本地优先笔记应用，免费开源版 + 付费主题/同步/团队文件夹",
-    "demo_idea": "网页放一段百万字笔记打字零卡顿的录屏，加拖动 Markdown 文件即导入的交互演示",
-    "attack_tool": false,
-    "red_flags": [
-     "笔记应用赛道极度拥挤，Obsidian、Notion、Craft、Bear、iA Writer 已占满用户心智",
-     "项目本身已是完整跨平台商业级产品（有官网、下载、自动更新），包装空间小",
-     "笔记数据迁移成本高、网络效应弱，冷启动获客难",
-     "beta 阶段且作为开源可被免费分发，付费转化路径不清晰"
-    ],
-    "reason": "工程惊艳、MIT 友好、可演示性强，但已是成熟成品且赛道红海，内容和产品化差异化空间有限。"
-   }
-  },
-  "R0Y00/Xbox2Windows": {
-   "date": "2026-11-21",
-   "v": 3,
-   "eval": {
-    "category": "AI基础设施",
-    "one_liner": "把 Xbox 主机游戏代码翻译到 Windows 上运行的研究项目",
-    "one_liner_en": "A research project that recompiles Xbox Series X|S games to run on Windows",
-    "target_user": "复古游戏玩家、模拟器开发爱好者、游戏保存组织；付费方为模拟器或前端产品团队",
-    "scores": {
-     "topicality": 8,
-     "accessibility": 7,
-     "wow": 8,
-     "pain": 4,
-     "packaging_room": 7,
-     "monetization": 3,
-     "license_safety": 10,
-     "demoability": 4
-    },
-    "product_idea": "做成模拟器前端：一键导入游戏文件，由服务端完成重新编译并生成 Windows 启动器",
-    "demo_idea": "网页展示同一段游戏画面在主机与 Windows 上的对比，并附带翻译进度条",
-    "attack_tool": false,
-    "red_flags": [
-     "项目仍处于研究阶段，CPU 代码执行、完整游戏启动和帧率均未验证",
-     "可能涉及主机 DRM 绕过与版权问题，面临 DMCA 风险，且没有合法游戏分发渠道",
-     "仓库创建仅 1 天就获得 544 星，增长情况异常，需警惕刷星或炒作",
-     "目标用户规模小，付费意愿低，很难形成规模化商业产品"
-    ],
-    "reason": "话题性和惊喜感强，但项目尚未跑通完整游戏，法律风险和商业化难度大，适合做内容，不适合直接做成产品"
-   }
-  },
-  "ItsNotRexed/Leonida": {
-   "date": "2026-11-21",
-   "v": 3,
-   "eval": {
-    "category": "生活娱乐",
-    "one_liner": "在 PC 上原生运行 GTA VI 的开源重编译项目",
-    "one_liner_en": "An open-source project to run GTA VI natively on PC, built from your own copy.",
-    "target_user": "主机游戏玩家 / 模拟器与逆向工程爱好者（美国、全球英语市场）",
-    "scores": {
-     "topicality": 8,
-     "accessibility": 8,
-     "wow": 9,
-     "pain": 6,
-     "packaging_room": 3,
-     "monetization": 2,
-     "license_safety": 3,
-     "demoability": 3
-    },
-    "product_idea": "几乎无法产品化：只能做成内容选题或技术社区，不能围绕它售卖游戏或补丁",
-    "demo_idea": "网页上展示 26503 个着色器从 RDNA2 翻译到 SPIR-V 的可视化流程图和导出模型",
-    "attack_tool": false,
-    "red_flags": [
-     "项目涉及绕开 Xbox 平台限制；Rockstar / Take-Two 的法律风险极高，容不下任何商业化空间",
-     "游戏根本还不能启动，没有可付费的成品",
-     "需要 350GB 工作空间、WSL 里的 LLVM AMDGPU、Vulkan SDK，门槛极高",
-     "GPL-3.0 许可，与游戏版权问题叠加",
-     "仓库创建仅 1 天、482 stars，数据异常，疑似刷量",
-     "发行商极可能 DMCA 下架，内容账号也会被连带投诉"
-    ],
-    "reason": "话题性和惊喜感极强，但法律风险高、产品不可用、几乎无法商业化；只适合做一次风险科普内容，不适合包装成产品"
-   }
-  },
-  "simplexai-labs/linger": {
-   "date": "2026-11-21",
-   "v": 3,
-   "eval": {
-    "category": "AI应用",
-    "one_liner": "在个人电脑上本地运行、能记事并主动帮忙的私人 AI 助手",
-    "one_liner_en": "A personal AI agent that runs fully on your own PC, remembers you and acts proactively.",
-    "target_user": "注重隐私的美国/全球技术型个人用户、开发者、Mac/PC 高端用户，以及想省 API 费用的小团队",
-    "scores": {
-     "topicality": 8,
-     "accessibility": 8,
-     "wow": 8,
-     "pain": 6,
-     "packaging_room": 7,
-     "monetization": 5,
-     "license_safety": 3,
-     "demoability": 4
-    },
-    "product_idea": "做成一键安装的桌面应用：自动选模型、本地记忆库、主动提醒，免费+订阅高级云同步",
-    "demo_idea": "网页模拟本地运行，展示它对用户说过的偏好自动记住并在合适时机主动提醒",
-    "attack_tool": false,
-    "red_flags": [
-     "许可证为 NOASSERTION，条款不明，商用风险高",
-     "本地跑 125B 模型需要 12GB 显存+64GB 内存，对普通用户门槛高",
-     "宣称 Claude-class 且对标多个未发布模型，性能数据多为实验室模拟，可信度存疑",
-     "目前仍是早期仓库，产品化成熟度低",
-     "本地推理无 token 费用，商业化路径不清晰"
-    ],
-    "reason": "话题性强、概念吸引人，但许可证不明、硬件门槛高、变现路径模糊，适合做内容而非立即产品化。"
-   }
-  },
-  "umbra0688/windows-clipboard-manager-sync": {
-   "date": "2026-11-21",
-   "v": 3,
-   "eval": {
-    "category": "效率工具",
-    "one_liner": "Windows 剪贴板历史管理器，支持搜索、分组和跨设备同步",
-    "one_liner_en": "A free Windows clipboard manager with searchable history, collections and cloud sync.",
-    "target_user": "Windows 重度办公用户、开发者、需要跨设备复制粘贴的自由职业者",
-    "scores": {
-     "topicality": 5,
-     "accessibility": 9,
-     "wow": 5,
-     "pain": 5,
-     "packaging_room": 6,
-     "monetization": 4,
-     "license_safety": 10,
-     "demoability": 7
-    },
-    "product_idea": "做成一款轻量级 Windows 托盘应用，一键安装，买断制售价约 15 美元。",
-    "demo_idea": "网页模拟 Windows 桌面：复制多段内容，按快捷键弹出历史面板搜索并粘贴。",
-    "attack_tool": false,
-    "red_flags": [
-     "仓库创建仅 1 天，stars 增长异常，像是刷出来的，可信度存疑",
-     "README 的安装方式不完整：把 zip 双击启动，还依赖 libvlc.dll，看起来像是从别的项目搬来的文本",
-     "剪贴板同步涉及隐私和敏感数据，需重点说明加密和 PDPA/CCPA 是否合规",
-     "Dart 写 Windows 桌面应用，说明它多半是 Flutter 项目，成熟度和可维护性都不明确",
-     "剪贴板管理器赛道已高度饱和：Ditto、ClipClip、Windows 自带历史、Paste、Maccy 都有成熟产品"
-    ],
-    "reason": "易懂、许可证友好，但赛道已经饱和，项目本身的真实性也存疑，商业化空间有限，更适合拿来做内容讨论，不太适合直接包装成产品。"
    }
   },
   "antonhall-x91s9/discord-local-uncensored-ai-activity-utility-quest-auto-po": {
@@ -4207,6 +3912,188 @@
      "核心价值依赖用户自备的游戏文件和第三方社区库，产品难以自持"
     ],
     "reason": "话题性强但法律与许可风险重，商业闭环弱，更适合做内容而非产品。"
+   }
+  },
+  "huami1314/GestaltX": {
+   "date": "2026-11-29",
+   "v": 3,
+   "eval": {
+    "category": "其他",
+    "one_liner": "在 iPhone 上改系统隐藏开关，试图开启苹果 AI 等功能",
+    "one_liner_en": "Edit hidden iPhone system settings to unlock Apple Intelligence and more",
+    "target_user": "想尝鲜苹果 AI、所在地区未开放功能的全球 iPhone 极客用户",
+    "scores": {
+     "topicality": 8,
+     "accessibility": 7,
+     "wow": 8,
+     "pain": 6,
+     "packaging_room": 5,
+     "monetization": 4,
+     "license_safety": 4,
+     "demoability": 5
+    },
+    "product_idea": "做成一键检测设备能否开启苹果 AI 的向导型 App，带风险提示和还原",
+    "demo_idea": "网页模拟 iPhone 设置界面，点一下切到美国区，AI 开关亮起",
+    "attack_tool": false,
+    "red_flags": [
+     "依赖系统漏洞 worse_query，苹果随时封堵，iOS 版本受限",
+     "修改系统文件可能导致 Face ID、听写损坏，有变砖风险",
+     "GPL-3.0 传染性许可证，商业闭源受限",
+     "苹果商店政策禁止此类工具，只能侧载分发，收款难",
+     "涉及绕过苹果区域限制，存在法律与账号风险"
+    ],
+    "reason": "话题性和惊喜感强、增长快，但依赖漏洞、分发受限、收费难，适合做内容不适合做产品。"
+   }
+  },
+  "obsidianmd/obsidian-skills": {
+   "date": "2026-11-29",
+   "v": 3,
+   "eval": {
+    "category": "AI应用",
+    "one_liner": "让 AI 助手学会读写 Obsidian 笔记和画布",
+    "one_liner_en": "Teach AI agents to read and write Obsidian notes, bases, and canvases.",
+    "target_user": "重度使用 Obsidian + Claude Code/ChatGPT 的知识工作者、开发者、研究者",
+    "scores": {
+     "topicality": 9,
+     "accessibility": 8,
+     "wow": 7,
+     "pain": 7,
+     "packaging_room": 2,
+     "monetization": 3,
+     "license_safety": 10,
+     "demoability": 7
+    },
+    "product_idea": "不适合再包装：官方已做成插件，最多做第三方模板市场或托管同步层",
+    "demo_idea": "网页里让 AI 读取一份笔记库，自动生成带双链、画布和 Base 表格的笔记",
+    "attack_tool": false,
+    "red_flags": [
+     "Obsidian 官方仓库，属于大厂官方 SDK/插件，个人很难在其上做出差异化产品",
+     "核心价值是 agent skill 配置包，本身不是独立产品",
+     "官方已覆盖 Claude、ChatGPT、Cursor 等主要渠道，商业化空间几乎为零",
+     "Shell 为主的技能清单，技术含量低，易被复制"
+    ],
+    "reason": "话题度和传播性极强，官方出品易懂，但本质是官方技能包，包装和收费空间极小，更适合做内容而非产品。"
+   }
+  },
+  "HKUDS/CLI-Anything": {
+   "date": "2026-11-29",
+   "v": 3,
+   "eval": {
+    "category": "开发者工具",
+    "one_liner": "给任意软件套一层命令行，让 AI Agent 能直接操作它",
+    "one_liner_en": "Turn any software into a command line so AI agents can operate it",
+    "target_user": "使用 Claude Code、Cursor 等 Agent 做自动化的美国独立开发者、AI 工程师和自动化团队",
+    "scores": {
+     "topicality": 9,
+     "accessibility": 6,
+     "wow": 8,
+     "pain": 7,
+     "packaging_room": 5,
+     "monetization": 4,
+     "license_safety": 10,
+     "demoability": 7
+    },
+    "product_idea": "托管式 CLI 注册中心，一键为常用软件生成并托管 Agent 可调用的命令行接口",
+    "demo_idea": "网页里让 Agent 说一句话，实时调用生成的 CLI 在浏览器中生成 3D 模型或表格",
+    "attack_tool": false,
+    "red_flags": [
+     "由港大数据实验室主导、6.8 万星的社区型基建项目，个人难以在其上做出差异化",
+     "本质是 registry + 工具生成，社区 PR 驱动，产品化壁垒低",
+     "定位偏基础设施，付费意愿弱，商业化路径不清晰",
+     "依赖多个 Agent 生态（Cursor/Claude Code），平台规则变动风险"
+    ],
+    "reason": "话题热度极高、演示效果好，但属于大厂式社区基建，包装与变现空间有限，更适合做内容而非产品。"
+   }
+  },
+  "Tracer-Cloud/opensre": {
+   "date": "2026-11-29",
+   "v": 3,
+   "eval": {
+    "category": "运维部署",
+    "one_liner": "自动排查 CI 构建失败原因并给出修复方案的命令行助手",
+    "one_liner_en": "An open-source CLI agent that investigates failed CI runs and proposes fixes.",
+    "target_user": "美国/全球的中小型工程团队与平台/SRE 团队负责人（10-200 人研发），尤其是被 CI 红灯和告警疲劳困扰的 DevOps 工程师",
+    "scores": {
+     "topicality": 8,
+     "accessibility": 6,
+     "wow": 7,
+     "pain": 7,
+     "packaging_room": 6,
+     "monetization": 7,
+     "license_safety": 9,
+     "demoability": 5
+    },
+    "product_idea": "托管版 CI 可靠性看板：接入 GitHub/GitLab，自动归因失败原因、生成修复 PR、统计浪费时间成本",
+    "demo_idea": "网页模拟一次失败流水线，点一下展示日志归因、根因高亮和自动生成的修复 diff",
+    "attack_tool": false,
+    "red_flags": [
+     "公开 Alpha，API 与集成仍在变动，稳定性不足",
+     "需登录账号并首次启动激活托管模型，与'完全自托管'定位有张力",
+     "依赖 Datadog/Grafana/Slack 等第三方集成，演示难以脱离真实环境",
+     "大厂（GitHub Copilot、Datadog、Greptile 等）正在切入此赛道，差异化空间受压"
+    ],
+    "reason": "痛点真实、增长快、许可证宽松，但偏开发者工具、演示门槛高，需靠托管服务和团队版订阅才能变现。"
+   }
+  },
+  "xikhar/papercraft": {
+   "date": "2026-11-29",
+   "v": 3,
+   "eval": {
+    "category": "多媒体创作",
+    "one_liner": "让 AI 做出一折就立起来的纸艺 3D 场景和动画",
+    "one_liner_en": "Give your AI agent a handcrafted pop-up paper style for scenes, games, and videos",
+    "target_user": "做短视频/广告素材的创作者、独立游戏美术、品牌营销团队",
+    "scores": {
+     "topicality": 8,
+     "accessibility": 8,
+     "wow": 9,
+     "pain": 5,
+     "packaging_room": 7,
+     "monetization": 5,
+     "license_safety": 9,
+     "demoability": 8
+    },
+    "product_idea": "纸艺风格网页生成器：上传参考图，一键产出可交互的立体纸艺落地页和竖版视频",
+    "demo_idea": "网页左边输入一句提示词，右边 30 秒内折起一个可旋转的纸艺小镇并播放动画",
+    "attack_tool": false,
+    "red_flags": [
+     "本质是 Agent Skill/提示词+代码库，不是独立产品，用户需自备支持 Agent Skills 的 AI 工具",
+     "README 自述核心是方法与经验数字，壁垒偏弱，易被复制",
+     "目标用户是已有 AI 编码助手的开发者，普通消费者无法直接用",
+     "风格单一，长期复购和留存存疑"
+    ],
+    "reason": "视觉惊喜强、话题性好，但更像风格方法论而非产品；包装成生成器有机会，商业化路径不清晰。"
+   }
+  },
+  "WhiteBr1ck/agy-powertools": {
+   "date": "2026-11-29",
+   "v": 3,
+   "eval": {
+    "category": "开发者工具",
+    "one_liner": "给谷歌 Antigravity 编程助手加界面汉化和用量统计的增强插件",
+    "one_liner_en": "An enhancement plugin for Google Antigravity that adds localization, token usage dashboards, and UI tweaks",
+    "target_user": "使用 Antigravity 2.0 的重度开发者，尤其是非英语母语者和需要监控 Token、缓存用量的团队",
+    "scores": {
+     "topicality": 7,
+     "accessibility": 6,
+     "wow": 5,
+     "pain": 5,
+     "packaging_room": 6,
+     "monetization": 3,
+     "license_safety": 10,
+     "demoability": 4
+    },
+    "product_idea": "做成一键安装的订阅制插件商店，提供用量看板与多设备同步的高级版",
+    "demo_idea": "网页录屏展示 Token 用量热力图、缓存异常标红和双环额度实时更新",
+    "attack_tool": false,
+    "red_flags": [
+     "强依赖第三方客户端 Antigravity 的调试接口与内部数据结构，客户端一更新就可能失效",
+     "核心卖点是汉化，对美国/全球英文市场吸引力低",
+     "用量监控属付费客户端自带功能的延伸，付费意愿弱",
+     "多账号自动切号、免 TUN 代理可能触及服务条款风险",
+     "需要本地调试端口重启客户端，安装门槛与信任成本高"
+    ],
+    "reason": "增长快但天花板低：依托第三方 IDE 的寄生式插件，汉化对美国市场无卖点，商业化路径弱，做内容可以、做产品风险高。"
    }
   }
  }

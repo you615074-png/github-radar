@@ -1,0 +1,81 @@
+{
+ "date": "2026-11-29",
+ "headline": "纸艺风 3D 场景生成：视觉惊艳，产品化待解",
+ "summary_md": "**What it is**\n`xikhar/papercraft` is an agent skill — not a standalone app — that teaches an AI coding assistant to build games, interactive scenes, web pages, and animations in a specific pop-up papercraft style: printed cardstock pieces with thin cut edges, hinges folding up from a printed ground, soft world-tinted shadows, and a tilt-shift macro lens. It ships with a `SKILL.md`, on-demand reference docs, and working code in `assets/lib/` (paper materials, cards with thickness, hinges, motion, procedural foley and felt-piano music, weather and creatures). Install is `npx skills add xikhar/papercraft`, and it works with any agent supporting Agent Skills: Claude Code, Codex, Cursor, Gemini CLI, and others.\n\n**Why it's taking off**\nThe visual payoff is immediate and the source material is serious. Per the README, the hard numbers come from a shipped three.js pop-up game, and a gallery of five worlds plus sixteen more frames shows the style holding up across a reef, a station deck, a rainy city, a page UI, and a figure sheet. A single prompt or a moodboard reference is enough to set palette, ground, buildings, creatures, and weather. `capture.py` renders stills and MP4 clips at Reel, square, and 4K sizes.\n\n**Where the product opportunity is**\nThe skill is a style methodology plus a codebase, not a product. The clearest opportunity is a hosted generator on top of it: upload a reference or moodboard, get an interactive papercraft landing page or a vertical video, no agent setup required. That would serve short-video creators, independent game artists, and brand marketing teams who want the look but do not run an AI coding assistant. The risk is real: the bundled code is plumbing and examples, the style is one visual lane, and anyone with an agent could reproduce it. Wrapping the technique in a workflow — assets, exports, safe areas, iteration — is where defensibility would have to come from, not the style itself.",
+ "title_en": "papercraft: Pop-up Papercraft Style for AI-Built 3D Scenes",
+ "tagline_en": "An agent skill that makes any 3D scene or animation look like a handcrafted pop-up paper model.",
+ "pick": {
+  "full_name": "xikhar/papercraft",
+  "url": "https://github.com/xikhar/papercraft",
+  "description": "Agent skill to build games, interactive scenes, web pages and animations in a handcrafted pop-up papercraft style",
+  "license": "MIT",
+  "stars": 1669,
+  "daily_rate": 579.0,
+  "category": "多媒体创作",
+  "one_liner": "让 AI 做出一折就立起来的纸艺 3D 场景和动画",
+  "one_liner_en": "Give your AI agent a handcrafted pop-up paper style for scenes, games, and videos",
+  "reason": "视觉惊喜强、话题性好，但更像风格方法论而非产品；包装成生成器有机会，商业化路径不清晰。",
+  "content": 8.33,
+  "startup": 6.3,
+  "final": 7.4,
+  "category_penalty": 0
+ },
+ "demo_path": "demos/2026-11-29-xikhar-papercraft",
+ "top": [
+  {
+   "full_name": "xikhar/papercraft",
+   "url": "https://github.com/xikhar/papercraft",
+   "one_liner": "让 AI 做出一折就立起来的纸艺 3D 场景和动画",
+   "reason": "视觉惊喜强、话题性好，但更像风格方法论而非产品；包装成生成器有机会，商业化路径不清晰。",
+   "one_liner_en": "Give your AI agent a handcrafted pop-up paper style for scenes, games, and videos",
+   "content": 8.33,
+   "startup": 6.3,
+   "final": 7.4,
+   "category_penalty": 0
+  },
+  {
+   "full_name": "Tracer-Cloud/opensre",
+   "url": "https://github.com/Tracer-Cloud/opensre",
+   "one_liner": "自动排查 CI 构建失败原因并给出修复方案的命令行助手",
+   "reason": "痛点真实、增长快、许可证宽松，但偏开发者工具、演示门槛高，需靠托管服务和团队版订阅才能变现。",
+   "one_liner_en": "An open-source CLI agent that investigates failed CI runs and proposes fixes.",
+   "content": 7.0,
+   "startup": 7.15,
+   "final": 6.82,
+   "category_penalty": 0
+  },
+  {
+   "full_name": "ProjectLeonida/mandy",
+   "url": "https://github.com/ProjectLeonida/mandy",
+   "one_liner": "用你自己的正版游戏，在电脑上原生运行《GTA VI》的开源兼容层",
+   "reason": "传播价值极高，话题和惊喜感都拉满；但法律风险高、变现路径几乎为零，只适合做内容，不适合做成产品。",
+   "one_liner_en": "Run GTA VI natively on your PC from your own copy, via open-source recompilation",
+   "content": 9.0,
+   "startup": 4.6,
+   "final": 6.81,
+   "category_penalty": 0
+  },
+  {
+   "full_name": "obsidianmd/obsidian-skills",
+   "url": "https://github.com/obsidianmd/obsidian-skills",
+   "one_liner": "让 AI 助手学会读写 Obsidian 笔记和画布",
+   "reason": "话题度和传播性极强，官方出品易懂，但本质是官方技能包，包装和收费空间极小，更适合做内容而非产品。",
+   "one_liner_en": "Teach AI agents to read and write Obsidian notes, bases, and canvases.",
+   "content": 8.0,
+   "startup": 5.35,
+   "final": 6.74,
+   "category_penalty": 0
+  },
+  {
+   "full_name": "DeadInternetStudios/100x-engineer-skill",
+   "url": "https://github.com/DeadInternetStudios/100x-engineer-skill",
+   "one_liner": "给 AI 编程助手加一道形式化验证，让生成的代码真的能上线",
+   "reason": "话题性强、MIT 许可友好、痛点真实，但数据夸大且门槛低，包装成验证报告订阅产品有机会，需谨慎核实",
+   "one_liner_en": "A skill that makes AI coding agents formally verify code before it ships",
+   "content": 7.33,
+   "startup": 7.15,
+   "final": 6.43,
+   "category_penalty": 0.8
+  }
+ ]
+}
