@@ -245,6 +245,12 @@
    "full_name": "xikhar/papercraft",
    "category": "多媒体创作",
    "final": 7.4
+  },
+  {
+   "date": "2026-11-30",
+   "full_name": "clipy-recorder/clipy",
+   "category": "AI应用",
+   "final": 7.49
   }
  ],
  "top": {
@@ -252,7 +258,6 @@
   "storytold/wordcraft": "2026-11-05",
   "cloudflare/security-audit-skill": "2026-11-07",
   "simbasjungles/free-my-tv": "2026-11-04",
-  "Gathin23/cleanyourtv": "2026-10-30",
   "tangency-labs/solidcraft": "2026-11-07",
   "Nutlope/hallmark": "2026-11-02",
   "rddmwmddr/android-ad-cleaner": "2026-11-11",
@@ -261,11 +266,8 @@
   "TauricResearch/TradingAgents": "2026-11-04",
   "Jakeschincariol/day-trader-skill": "2026-11-14",
   "pbakaus/impeccable": "2026-11-06",
-  "obra/superpowers": "2026-11-22",
+  "obra/superpowers": "2026-11-30",
   "ly05010419/MacNativeGames": "2026-11-07",
-  "storytold/gridcraft": "2026-10-30",
-  "storytold/effectcraft": "2026-10-30",
-  "hugohe3/ppt-master": "2026-10-30",
   "thedotmack/claude-mem": "2026-10-31",
   "heydamir/unslop": "2026-11-24",
   "jhaizhou-ops/d2r-mobile": "2026-10-31",
@@ -327,14 +329,14 @@
   "mvanhorn/last30days-skill": "2026-11-17",
   "google-research/paper-orchestra": "2026-11-17",
   "vercel-labs/agent-browser": "2026-11-17",
-  "elementalsouls/Claude-BugHunter": "2026-11-17",
+  "elementalsouls/Claude-BugHunter": "2026-11-30",
   "ersinkoc/phonebox": "2026-11-18",
   "CzzzzzzJ/mdldm-maitian": "2026-11-18",
   "Immortal-Protocols/lastbook": "2026-11-18",
   "tangerineturtle1/NX2navi": "2026-11-18",
   "cathrynlavery/diagram-design": "2026-11-19",
   "kajisho5/ffmpeg-skill": "2026-11-27",
-  "erkamyaman/rust-anything": "2026-11-19",
+  "erkamyaman/rust-anything": "2026-11-30",
   "firecrawl/firecrawl": "2026-11-19",
   "zhouxiaoka/autoclip": "2026-11-20",
   "Tracer-Cloud/opensre": "2026-11-29",
@@ -342,7 +344,7 @@
   "iamajmeena/neonclipping": "2026-11-20",
   "bookwjitchieni1986/blender-ai-mcp-addon": "2026-11-21",
   "danielwh2/sprite-stacking": "2026-11-21",
-  "HKUDS/CLI-Anything": "2026-11-21",
+  "HKUDS/CLI-Anything": "2026-11-30",
   "R0Y00/Xbox2Windows": "2026-11-21",
   "huami1314/GestaltX": "2026-11-21",
   "zortos293/Lichii": "2026-11-22",
@@ -376,7 +378,8 @@
   "xikhar/papercraft": "2026-11-29",
   "ProjectLeonida/mandy": "2026-11-29",
   "obsidianmd/obsidian-skills": "2026-11-29",
-  "DeadInternetStudios/100x-engineer-skill": "2026-11-29"
+  "DeadInternetStudios/100x-engineer-skill": "2026-11-29",
+  "clipy-recorder/clipy": "2026-11-30"
  },
  "scores": {
   "heydamir/unslop": {
@@ -439,38 +442,6 @@
     "reason": "话题性和惊艳感强、增长猛，但法律灰色、商业化已被官方占位，适合做内容不适合做产品。"
    }
   },
-  "zortos293/Lichii": {
-   "date": "2026-11-22",
-   "v": 3,
-   "eval": {
-    "category": "生活娱乐",
-    "one_liner": "一个能在电脑上玩 Switch 2 游戏的开源模拟器",
-    "one_liner_en": "An open-source emulator that runs Nintendo Switch 2 games on your PC",
-    "target_user": "全球拥有 Switch 2 实体游戏、希望在 PC 上高帧率或高清游玩的玩家（英语市场）",
-    "scores": {
-     "topicality": 9,
-     "accessibility": 9,
-     "wow": 9,
-     "pain": 8,
-     "packaging_room": 6,
-     "monetization": 3,
-     "license_safety": 4,
-     "demoability": 7
-    },
-    "product_idea": "一键安装的模拟器启动器：自动检测游戏、自动配置图形与手柄、社区兼容性评分",
-    "demo_idea": "网页左右对比：同一款 Switch 2 游戏在掌机画面与 PC 4K 60 帧画面的差异，配兼容性列表",
-    "attack_tool": false,
-    "red_flags": [
-     "GPL-3.0：继承 yuzu、Eden 代码，商用闭源或订阅收费的法律空间极小",
-     "Nintendo 对模拟器诉讼历史悠久（Yuzu 案），分发和变现都有高法律风险",
-     "依赖用户自行 dump 游戏、密钥与固件，普通用户门槛高",
-     "官方下载网址被仿冒并挂马，品牌信任脆弱",
-     "项目自称 VERY experimental、创建仅 21 天，稳定性与维护持续性存疑",
-     "捐款走加密货币，商业化路径回避了主流支付"
-    ],
-    "reason": "话题性与演示性极强，但 GPL-3.0 与任天堂法务风险几乎封死了收费路径，更适合做内容而非产品。"
-   }
-  },
   "meta/astryx": {
    "date": "2026-11-25",
    "v": 3,
@@ -499,36 +470,6 @@
      "设计系统本身难以直接向终端付费"
     ],
     "reason": "大厂官方设计系统，演示性强、话题尚可，但个人几乎无法在其上包装出差异化付费产品，商业化弱，更适合做内容而非创业。"
-   }
-  },
-  "deepseek-ai/chat-demo": {
-   "date": "2026-11-22",
-   "v": 3,
-   "eval": {
-    "category": "AI应用",
-    "one_liner": "DeepSeek 官方出的网页版聊天界面，填自己的 API key 就能用",
-    "one_liner_en": "DeepSeek's official open-source chat UI that runs in your browser with your own API key",
-    "target_user": "想自建私有 AI 聊天界面的开发者、小型团队（美国/全球英文市场）",
-    "scores": {
-     "topicality": 6,
-     "accessibility": 7,
-     "wow": 4,
-     "pain": 3,
-     "packaging_room": 2,
-     "monetization": 2,
-     "license_safety": 9,
-     "demoability": 6
-    },
-    "product_idea": "没有包装空间——它本身就是 DeepSeek 官方做好的成品界面",
-    "demo_idea": "网页直接打开，填入 key 发一条消息，展示流式回复和思考过程",
-    "attack_tool": false,
-    "red_flags": [
-     "DeepSeek 官方项目，属于大厂出品，个人几乎无法在其上做出差异化",
-     "本质是官方聊天前端的演示，依赖国内公司 DeepSeek 的 API 与模型",
-     "功能完整、体验成熟，无安装门槛可言，包装空间极低",
-     "本身就是一个通用 ChatGPT 类界面，竞争极度饱和（ChatGPT/Claude/OpenWebUI/LobeChat）"
-    ],
-    "reason": "DeepSeek 官方聊天 demo，完成度高但正是缺点：大厂成品、无包装空间、依赖国内 API、赛道饱和，只适合作热点解读，不宜创业。"
    }
   },
   "ChromeDevTools/chrome-devtools-mcp": {
@@ -1165,478 +1106,6 @@
      "对标 IDM 的加速数据来自本地回环测试，宣传方式可能被质疑"
     ],
     "reason": "成熟且高人气，但已是完整产品、GPL 限制商业化、免费替代多，适合做内容而非做产品。"
-   }
-  },
-  "antonhall-x91s9/discord-local-uncensored-ai-activity-utility-quest-auto-po": {
-   "date": "2026-11-22",
-   "v": 3,
-   "eval": {
-    "category": "其他",
-    "one_liner": "自动刷 Discord 任务和徽章的 Windows 工具",
-    "one_liner_en": "Auto-completes Discord quests and badges on Windows",
-    "target_user": "想快速刷 Discord 徽章/任务的年轻用户（但付费意愿低、平台封禁风险高）",
-    "scores": {
-     "topicality": 4,
-     "accessibility": 6,
-     "wow": 3,
-     "pain": 3,
-     "packaging_room": 2,
-     "monetization": 1,
-     "license_safety": 1,
-     "demoability": 3
-    },
-    "product_idea": "几乎没有正当产品空间，本质是违反平台规则的自动刷取脚本。",
-    "demo_idea": "无，展示即等于宣传绕过平台规则。",
-    "attack_tool": false,
-    "red_flags": [
-     "违反 Discord 服务条款，涉嫌绕过平台规则/自动化滥用",
-     "仓库名和行为像典型恶意引流/打包下载器，Release 二进制来源不可信",
-     "许可证 NOASSERTION，授权不明",
-     "1 天 342 星增长异常，疑似刷星或营销号仓库",
-     "topic 混入 deep-live-cam/facefusion/RVC 等无关热词，疑似 SEO 堆砌",
-     "商业模式只能在灰产/账号封禁风险下成立"
-    ],
-    "reason": "违反平台规则的自动刷取工具，授权不明、下载包可疑，无正当产品化与传播价值，只适合做风险科普反面案例。"
-   }
-  },
-  "omonkeyz/xbox-emulator": {
-   "date": "2026-11-22",
-   "v": 3,
-   "eval": {
-    "category": "其他",
-    "one_liner": "让 Xbox Series X|S 游戏在 PC 上运行的模拟器",
-    "one_liner_en": "An emulator that runs Xbox Series X|S games on PC",
-    "target_user": "拥有 Xbox 游戏转储文件、希望用 PC 高配硬件玩主机游戏的硬核玩家；在主机模拟社区活跃的英文用户",
-    "scores": {
-     "topicality": 8,
-     "accessibility": 7,
-     "wow": 8,
-     "pain": 4,
-     "packaging_room": 4,
-     "monetization": 2,
-     "license_safety": 4,
-     "demoability": 3
-    },
-    "product_idea": "面向模拟器社区的开源运行时，提供一键安装器、游戏兼容性列表和配置向导",
-    "demo_idea": "网页展示 Fortnite 启动到登录大厅的录屏，以及着色器和 API 覆盖进度条",
-    "attack_tool": false,
-    "red_flags": [
-     "依赖用户自备已解密的主机游戏转储（dump），分发和变现极易触碰版权、DMCA 问题",
-     "项目只有 1 天、1000 多 star，增长异常，真实性待查",
-     "仅能启动一个游戏界面，3D 场景不正确，无输入、无音频，不可玩",
-     "GPL-3.0 传染性许可证，商业化受限",
-     "模拟器商业收钱在美国诉讼风险高（参考 Ryujinx、Yuzu 先例）"
-    ],
-    "reason": "话题性和惊喜感强，做内容很好；但可玩性接近零、版权和 GPL 风险高，几乎无法包装成付费产品，只适合做内容而非创业。"
-   }
-  },
-  "sybil-solutions/skill-distill": {
-   "date": "2026-11-22",
-   "v": 3,
-   "eval": {
-    "category": "AI基础设施",
-    "one_liner": "把强模型的成功对话自动蒸馏成让小模型也能照做的技能说明书",
-    "one_liner_en": "Turn a strong model's successful session into a skill an open-weight model can follow",
-    "target_user": "使用 Claude Code / Codex 的 AI 工程师、小团队技术负责人、想降低推理成本的 AI 产品团队",
-    "scores": {
-     "topicality": 8,
-     "accessibility": 4,
-     "wow": 7,
-     "pain": 7,
-     "packaging_room": 7,
-     "monetization": 6,
-     "license_safety": 10,
-     "demoability": 4
-    },
-    "product_idea": "托管版技能蒸馏服务:上传会话,自动生成并验证小模型可复现的技能包,按次或订阅收费",
-    "demo_idea": "网页并排播放同一任务:强模型产出 vs 蒸馏后小模型三次运行的产出对比与收敛曲线",
-    "attack_tool": false,
-    "red_flags": [
-     "依赖 tmux、本地 harness 和自建模型端点，网页端难以复现核心循环",
-     "核心是本地命令行工具，不是纯前端可演示",
-     "适配器多数未测试（pi、opencode、Claude Code 开放模型需代理）",
-     "大模型厂商若内置类似能力，独立产品空间会被压缩"
-    ],
-    "reason": "思路新颖、痛点真实、MIT 宽松，但安装重、演示偏工程化，适合先做内容再做托管化产品。"
-   }
-  },
-  "danx1905k8/war-thunder-realistic-tank-outline-thermal-portable-x64": {
-   "date": "2026-11-22",
-   "v": 3,
-   "eval": {
-    "category": "安全",
-    "one_liner": "一款游戏外挂工具，可在对战中显示透视轮廓和自动瞄准辅助",
-    "one_liner_en": "A game cheat tool that adds wallhack outlines, thermal vision, and aim assist to War Thunder",
-    "target_user": "不适用：这是作弊工具，不是可正当销售的产品",
-    "scores": {
-     "topicality": 3,
-     "accessibility": 6,
-     "wow": 4,
-     "pain": 1,
-     "packaging_room": 2,
-     "monetization": 1,
-     "license_safety": 1,
-     "demoability": 2
-    },
-    "product_idea": "不做成产品：这是破坏在线游戏公平性的外挂，商业化会带来法律与账号封禁风险",
-    "demo_idea": "不做演示：展示透视外挂等于宣传作弊",
-    "attack_tool": false,
-    "red_flags": [
-     "本质是游戏外挂：通过DX11/12叠加层绘制敌人轮廓、热成像和物品雷达，并提供自瞄平滑（aim assist、FOV），属于破坏在线对战公平性的作弊工具",
-     "README中的“input_filter”平滑和FOV参数，就是自瞄辅助的功能描述",
-     "分发预编译exe并提示“以管理员身份运行”，有恶意软件和被盗号风险",
-     "License为NOASSERTION且新建1天即342星，疑似刷星和推广垃圾仓库",
-     "违反War Thunder（Gaijin）服务条款，存在法律与账号封禁风险，无法在任何主流渠道正当商业化"
-    ],
-    "reason": "这是游戏作弊外挂而非可创业产品：技术上是叠加层自瞄工具，商业模式只能走灰色地带，传播和商业化都不可取，建议不做。"
-   }
-  },
-  "kyle-millerx2098t3/daw-synth-fl-studio-2026-producer-portable-x64": {
-   "date": "2026-11-22",
-   "v": 3,
-   "eval": {
-    "category": "其他",
-    "one_liner": "声称免费提供 FL Studio 2026 全套插件的伪装安装包，实为可疑下载",
-    "one_liner_en": "A sketchy 'portable FL Studio 2026 with all plugins' download that is almost certainly fake",
-    "target_user": "无合法付费人群；这是盗版软件诱导下载，不是可商业化产品",
-    "scores": {
-     "topicality": 7,
-     "accessibility": 8,
-     "wow": 6,
-     "pain": 1,
-     "packaging_room": 1,
-     "monetization": 1,
-     "license_safety": 1,
-     "demoability": 2
-    },
-    "product_idea": "不建议做成产品；该项目本身就是盗版软件包分发诱导下载，无任何合法最小可行形态",
-    "demo_idea": "不做 demo；仅可作为内容素材：拆解此类“免费全套 DAW”仓库的钓鱼与恶意下载套路",
-    "attack_tool": false,
-    "red_flags": [
-     "盗版商业软件 FL Studio / Serum / FabFilter / Kontakt 的分发伪装，侵犯版权",
-     "仓库名与 README 声称的功能严重不符，README 实际讲的是“便携运行时/注册表/遥测优化”，典型恶意软件诱导套路",
-     "要求以管理员权限运行来源不明的 exe，极高恶意软件风险",
-     "创建仅 1 天、stars 日增 350 且全部短时间涌入，刷星特征明显",
-     "NOASSERTION 许可证，无合法授权",
-     "无真实代码（主要语言标记为 Jupyter Notebook，与内容不符），只有 Releases 下载链接",
-     "内容账号若推荐会损害账号信誉，且可能违反平台政策"
-    ],
-    "reason": "这是伪装成免费 DAW 全套插件的可疑下载诱导仓库，刷星、名实不符、要求管理员权限，无任何合法商业或内容价值，只适合作为反诈科普反面案例。"
-   }
-  },
-  "EL4CTEO/fast-anything": {
-   "date": "2026-11-22",
-   "v": 3,
-   "eval": {
-    "category": "开发者工具",
-    "one_liner": "只把应用里最慢的5%函数用Rust重写，自动验证结果一致再替换",
-    "one_liner_en": "Profile your app, port only the slowest 5% to Rust, and prove it behaves the same",
-    "target_user": "美国和全球的中小团队后端/性能工程师，以及用 Claude Code、Codex 的资深独立开发者",
-    "scores": {
-     "topicality": 8,
-     "accessibility": 5,
-     "wow": 8,
-     "pain": 7,
-     "packaging_room": 6,
-     "monetization": 5,
-     "license_safety": 10,
-     "demoability": 7
-    },
-    "product_idea": "做云端性能热点扫描与自动Rust移植服务，按仓库订阅收费，输出经行为验证的加速PR",
-    "demo_idea": "网页上传一段慢Python函数，现场跑出热点排行，展示移植前后同样的输入输出和耗时对比条",
-    "attack_tool": false,
-    "red_flags": [
-     "项目仅创建1天、618星、单作者，真实性无法验证，依赖用户本机Rust工具链和多个运行时",
-     "支持语言广但作者自测数据出自同一台机器与合成benchmark，真实项目收益未证实",
-     "需接入AI编码代理改动生产代码，企业采购会关注代码外泄与供应链风险",
-     "单靠npm包难向个人收费，商业化需转向团队/CI订阅",
-     "agent/LLM调用成本会让免费层难以持续"
-    ],
-    "reason": "点子和叙事都很强，AI代理加Rust热点移植踩中当下话题，许可证宽松且可演示；但项目过新、收益证据单一、个人付费意愿弱，适合先做内容再验证团队级订阅"
-   }
-  },
-  "CETPROAR/rob-run-ares-enhancer": {
-   "date": "2026-11-22",
-   "v": 3,
-   "eval": {
-    "category": "其他",
-    "one_liner": "游戏外挂注入工具，自动瞄准并透视看穿地图",
-    "one_liner_en": "Game cheat injector with aimbot and wallhack for a shooter",
-    "target_user": "作弊玩家（不是可合法付费的人群）",
-    "scores": {
-     "topicality": 3,
-     "accessibility": 6,
-     "wow": 4,
-     "pain": 2,
-     "packaging_room": 1,
-     "monetization": 1,
-     "license_safety": 2,
-     "demoability": 2
-    },
-    "product_idea": "无：这是破坏他人游戏公平性的作弊工具，不能包装成产品",
-    "demo_idea": "无：演示作弊效果即帮助作弊，不可做",
-    "attack_tool": true,
-    "red_flags": [
-     "主要功能是 aimbot、ESP、内存注入和游戏文件 hook，属于攻击/作弊工具，违反游戏服务条款",
-     "可能侵犯游戏版权、规避反作弊系统，面临法律风险和平台封禁风险",
-     "仓库建立仅 1 天即获 340 stars，增长异常，疑似刷星营销或分发恶意代码",
-     "PowerShell 安装脚本有恶意软件风险",
-     "License 虽为 MIT，但用途本身违规，不建议做内容或产品"
-    ],
-    "reason": "游戏作弊注入器，用途违规且不道德，不具备内容或产品价值，应直接拒绝"
-   }
-  },
-  "juniordroid/better-discord-client": {
-   "date": "2026-11-22",
-   "v": 3,
-   "eval": {
-    "category": "其他",
-    "one_liner": "给Discord桌面版加插件主题的客户端改装层",
-    "one_liner_en": "A patcher that unlocks plugins and themes for the Discord desktop client",
-    "target_user": "喜欢折腾客户端外观的Discord重度玩家和modder，主要在Reddit和GitHub活跃",
-    "scores": {
-     "topicality": 4,
-     "accessibility": 5,
-     "wow": 4,
-     "pain": 4,
-     "packaging_room": 5,
-     "monetization": 2,
-     "license_safety": 9,
-     "demoability": 4
-    },
-    "product_idea": "做成带插件市场的Discord主题客户端，一键安装、自动更新、安全回滚",
-    "demo_idea": "网页对比原版和改装后的聊天界面，点一下切换主题和插件面板",
-    "attack_tool": false,
-    "red_flags": [
-     "README引导用户关闭Windows实时防护，安全风险高",
-     "属于修改第三方客户端（Discord），违反其ToS，存在封号风险",
-     "README用大量空泛营销语言，功能描述不清，形似低质量或可疑项目",
-     "创建仅1天、Star增长异常，可信度低",
-     "依赖Windows/PowerShell，纯前端无法真实演示"
-    ],
-    "reason": "改装第三方客户端的做法有ToS和封号风险，商业化空间小，叙述空泛且有安全隐患，内容价值有限。"
-   }
-  },
-  "leonmiller-io01l1/gta-6-vice-city-ps5-remote-play-60fps-portable-x64": {
-   "date": "2026-11-22",
-   "v": 3,
-   "eval": {
-    "category": "其他",
-    "one_liner": "号称能让 GTA 6 在 PS5 串流时跑 60 帧的 Windows 小工具",
-    "one_liner_en": "A portable Windows tool claiming to boost GTA 6 PS5 Remote Play to 60FPS",
-    "target_user": "没人为这种灰色工具付费；目标用户是求免费外挂的玩家，不是付费群体",
-    "scores": {
-     "topicality": 7,
-     "accessibility": 7,
-     "wow": 5,
-     "pain": 3,
-     "packaging_room": 2,
-     "monetization": 1,
-     "license_safety": 1,
-     "demoability": 2
-    },
-    "product_idea": "不建议做产品，属于游戏作弊/灰色分发，法律风险极高",
-    "demo_idea": "无法演示：核心功能涉嫌游戏作弊与虚假宣传",
-    "attack_tool": false,
-    "red_flags": [
-     "README 与描述严重不符：宣称 FPS 增强，配置却是 ESP 透视、物品雷达、自动瞄准（fov_radius/smoothing），实为游戏外挂",
-     "GTA 6 尚未发售（创建于 2026-11-21 且仅 1 天），项目真实性存疑，疑似钓鱼/恶意软件分发",
-     "要求以管理员运行解压的 exe，典型的恶意软件投递手法",
-     "License 为 NOASSERTION，无开源授权保障",
-     "335 星一天暴涨属刷星，不可信",
-     "违反 Rockstar/Take-Two 服务条款，面临 DMCA 与法律诉讼风险",
-     "非真正开源项目，属于规避平台规则的灰产"
-    ],
-    "reason": "名为性能增强实为游戏外挂，且游戏未发售，高度疑似恶意软件钓鱼，商业与内容价值都极低，建议避开。"
-   }
-  },
-  "dillithdillith4-cell/autodesk-cfd": {
-   "date": "2026-11-22",
-   "v": 3,
-   "eval": {
-    "category": "其他",
-    "one_liner": "伪装成开源 CFD 工具的盗版 Autodesk 软件安装脚本",
-    "one_liner_en": "A pirated Autodesk CFD installer disguised as an open-source CFD toolkit",
-    "target_user": "无付费人群；目标为盗版软件使用者，不具备正规商业化路径",
-    "scores": {
-     "topicality": 2,
-     "accessibility": 4,
-     "wow": 1,
-     "pain": 1,
-     "packaging_room": 1,
-     "monetization": 1,
-     "license_safety": 1,
-     "demoability": 1
-    },
-    "product_idea": "无：本质为盗版商业软件分发脚本，无法包装成合法产品",
-    "demo_idea": "不可演示：展示盗版安装流程既有法律风险又有道德风险",
-    "attack_tool": false,
-    "red_flags": [
-     "实为盗版 Autodesk CFD 分发，非真正开源项目，MIT 标签属误导",
-     "伪装成开源工具骗取 star，1 天 339 star 异常增长，疑似刷量",
-     "含 PowerShell 一键安装，来源不明可执行脚本，存在恶意代码与供应链风险",
-     "侵犯 Autodesk 商业软件版权，美国 DMCA 与诉讼风险高",
-     "README 用营销话术包装规避激活，实为绕过授权，属灰产"
-    ],
-    "reason": "这是打着开源旗号的盗版 Autodesk CFD 安装脚本，存在版权与安全双重风险，没有任何做内容或做产品的价值。"
-   }
-  },
-  "markdevx1901r4/shadps4-bloodborne-pc-60fps-patch-vertex-explosion-portabl": {
-   "date": "2026-11-22",
-   "v": 3,
-   "eval": {
-    "category": "其他",
-    "one_liner": "冒充血源60帧补丁的作弊外挂，实际是透视和自动瞄准程序",
-    "one_liner_en": "A fake Bloodborne 60FPS patch that is actually a wallhack and aimbot cheat tool",
-    "target_user": "没有合法付费人群；上传者是恶意软件分发者，买家的真实诉求是作弊，不是付费需求",
-    "scores": {
-     "topicality": 3,
-     "accessibility": 3,
-     "wow": 2,
-     "pain": 1,
-     "packaging_room": 1,
-     "monetization": 1,
-     "license_safety": 1,
-     "demoability": 1
-    },
-    "product_idea": "无。这是挂羊头卖狗肉的作弊软件，不具备任何正当产品化路径。",
-    "demo_idea": "无。不能演示，也不应演示。",
-    "attack_tool": true,
-    "red_flags": [
-     "标题包装成血源60帧补丁，但README实际内容是ESP透视、物品雷达和aimbot输入平滑，用游戏补丁的名义做游戏作弊工具",
-     "指导用户以管理员权限运行不明来源的预编译zip，这是典型的恶意软件分发方式",
-     "许可证为NOASSERTION，且一天内新增339星，有明显刷星和投毒特征",
-     "README声称绕过高频反作弊检测，属于规避平台规则",
-     "需要运行未签名的exe，存在木马和窃取账号的风险",
-     "涉及版权游戏《血源》的补丁和模组，在美国DMC A下存在法律风险"
-    ],
-    "reason": "伪装成游戏补丁的作弊和恶意软件，属于攻击工具，应立即拉黑，不拿来做内容也不做产品。"
-   }
-  },
-  "Dhruv2710-hub/cellebrite-ufed": {
-   "date": "2026-11-22",
-   "v": 3,
-   "eval": {
-    "category": "安全",
-    "one_liner": "盗版取证软件安装包，冒充开源安全工具",
-    "one_liner_en": "A pirated forensic toolkit packaged as a free open-source download",
-    "target_user": "无合法付费人群；实为盗版软件传播，不构成可创业市场",
-    "scores": {
-     "topicality": 3,
-     "accessibility": 4,
-     "wow": 2,
-     "pain": 1,
-     "packaging_room": 1,
-     "monetization": 1,
-     "license_safety": 1,
-     "demoability": 1
-    },
-    "product_idea": "无：本质是破解版商业取证软件的传播仓库，无法包装成合法产品",
-    "demo_idea": "不适用：无合法可演示价值",
-    "attack_tool": true,
-    "red_flags": [
-     "实为 Cellebrite UFED 破解/盗版分发（topics 含 crack/cracked），侵犯商业软件版权",
-     "README 用 PowerShell 一键安装脚本分发，典型恶意软件投递手法",
-     "伪装成开源项目蹭星，1 天 339 星异常增长，疑似刷量",
-     "名称冒用 Cellebrite 品牌，存在商标侵权与法律风险",
-     "取证工具被非授权使用涉及隐私与执法合规问题"
-    ],
-    "reason": "盗版取证软件分发，侵权且高风险，无产品化与传播价值，应直接规避"
-   }
-  },
-  "nickcode-01e6/samsung-android-mtp-unlocktool-portable-loader-xiaomi-port": {
-   "date": "2026-11-22",
-   "v": 3,
-   "eval": {
-    "category": "其他",
-    "one_liner": "号称一键解锁三星和小米手机的工具，但更可能是诱导下载的可疑软件",
-    "one_liner_en": "A 'portable loader' claiming to unlock Samsung and Xiaomi phones, likely a shady download bait",
-    "target_user": "无正当付费人群；真实付费者几乎不存在",
-    "scores": {
-     "topicality": 4,
-     "accessibility": 6,
-     "wow": 3,
-     "pain": 3,
-     "packaging_room": 2,
-     "monetization": 1,
-     "license_safety": 1,
-     "demoability": 2
-    },
-    "product_idea": "不建议做成产品，这类工具处在灰色地带，且信任成本极高",
-    "demo_idea": "无法做纯前端演示，核心行为在本地对设备操作，不适合展示",
-    "attack_tool": true,
-    "red_flags": [
-     "名称与描述堆砌大量解锁和绕过类关键词（unlocktool、samfw-tool、qualcomm-edl），并引导下载来源不明的 exe 二进制文件，这是典型的可疑分发特征",
-     "仓库创建仅 1 天，Star 数却异常暴涨，疑似刷量、SEO 引流",
-     "License 为 NOASSERTION，授权不明",
-     "主要用途疑似绕过手机厂商的 bootloader、账号锁定等机制，属于灰产或违规操作",
-     "要求以管理员身份运行，存在植入恶意软件、窃取数据的风险",
-     "实际看不到源码，README 与 Jupyter Notebook 的主语言标注严重不符"
-    ],
-    "reason": "疑似以解锁、绕过为噱头、用于推广可执行文件的可疑仓库，既不值得做内容，也不值得包装成产品，风险极高。"
-   }
-  },
-  "vinujak/phantom-blade-zero-modifier": {
-   "date": "2026-11-22",
-   "v": 3,
-   "eval": {
-    "category": "其他",
-    "one_liner": "给《影之刃零》玩家开挂的单机修改器",
-    "one_liner_en": "A Windows trainer that gives Phantom Blade Zero cheats like god mode and infinite health",
-    "target_user": "单机动作游戏玩家（美国/全球 Steam 用户），尤其是想跳过刷素材、快速通关的人",
-    "scores": {
-     "topicality": 4,
-     "accessibility": 8,
-     "wow": 4,
-     "pain": 4,
-     "packaging_room": 3,
-     "monetization": 2,
-     "license_safety": 9,
-     "demoability": 3
-    },
-    "attack_tool": false,
-    "red_flags": [
-     "游戏作弊/修改器，违反 Steam/Epic 服务条款，分发有账号封禁与法务风险",
-     "README 要求用户从网络下载并运行 PowerShell 脚本，典型恶意软件投递模式，仓库仅 1 天、Stars 异常暴涨，疑似刷星或挂马",
-     "直接读写游戏内存、注入进程，属注入类工具，安全与信任风险高",
-     "仅支持 Windows 单机游戏，无长期可维护的产品基础",
-     "内容平台（Product Hunt/X）对作弊工具接受度低，易被封禁"
-    ],
-    "product_idea": "不建议产品化；最多做成游戏作弊检测科普或反作弊工具对比内容",
-    "demo_idea": "无法做安全的网页 demo；只能演示查毒与识别可疑 PowerShell 下载脚本",
-    "reason": "游戏内存修改器，触犯平台规则且疑似恶意脚本分发，商业化与包装空间几乎为零，仅适合做反面安全案例内容"
-   }
-  },
-  "Redwannn/avid-media-composer": {
-   "date": "2026-11-22",
-   "v": 3,
-   "eval": {
-    "category": "其他",
-    "one_liner": "绕过 Avid Media Composer 付费授权、免激活下载安装的 Windows 工具包",
-    "one_liner_en": "A Windows kit that installs a pre-activated, license-free copy of Avid Media Composer.",
-    "target_user": "预算有限的独立剪辑师、影视专业学生、后期实验室管理员（全球英文市场）",
-    "scores": {
-     "topicality": 7,
-     "accessibility": 8,
-     "wow": 4,
-     "pain": 5,
-     "packaging_room": 2,
-     "monetization": 1,
-     "license_safety": 2,
-     "demoability": 3
-    },
-    "product_idea": "不建议产品化：核心卖点是绕过付费授权，无法以合法商业形式收费或分发。",
-    "demo_idea": "无法做合规演示，任何展示都等于公开传播盗版软件的安装方法。",
-    "attack_tool": false,
-    "red_flags": [
-     "README 明说是 Avid Media Composer 的去激活/免订阅版本，属于盗版分发，侵犯 Avid 版权，美国 DMCA 风险极高",
-     "仓库名与描述把'盗版下载器'包装成'Alternative Access Tool'，本质是 license bypass，不是真正的开源软件",
-     "创建仅 1 天暴涨 338 stars，疑似刷星和 SEO 堆砌关键词（avid-media-composer-download 等），可信度低",
-     "HTML 仓库配 PowerShell 一键安装，是典型的恶意脚本分发外壳，存在捆绑木马风险",
-     "无任何合法商业模式：不能向用户收钱卖盗版，Stripe/App Store 会直接封禁",
-     "仓库自身 License 声称 MIT，但对 Avid 专有软件的授权绕过不受 MIT 保护"
-    ],
-    "reason": "这是盗版授权绕过工具而非真正开源项目，涉嫌侵权且疑刷星，只能作为负面案例/避坑内容，不可产品化。"
    }
   },
   "havenicec/google-qr-sms-helper": {
@@ -4094,6 +3563,809 @@
      "需要本地调试端口重启客户端，安装门槛与信任成本高"
     ],
     "reason": "增长快但天花板低：依托第三方 IDE 的寄生式插件，汉化对美国市场无卖点，商业化路径弱，做内容可以、做产品风险高。"
+   }
+  },
+  "umbra527/windows-multi-store-game-launcher": {
+   "date": "2026-11-30",
+   "v": 3,
+   "eval": {
+    "category": "生活娱乐",
+    "one_liner": "把 Epic、GOG、Amazon 的游戏库合并到一个桌面启动器",
+    "one_liner_en": "One desktop launcher that unifies your Epic, GOG, and Amazon game libraries",
+    "target_user": "拥有多个游戏商店账号、讨厌切换多个启动器的美国/全球 PC 玩家",
+    "scores": {
+     "topicality": 6,
+     "accessibility": 8,
+     "wow": 5,
+     "pain": 5,
+     "packaging_room": 4,
+     "monetization": 3,
+     "license_safety": 9,
+     "demoability": 7
+    },
+    "product_idea": "带云同步和游戏库美化的多商店启动器订阅版",
+    "demo_idea": "网页模拟三个商店库合并成一个网格，点击'启动'演示",
+    "attack_tool": false,
+    "red_flags": [
+     "Heroic Games Launcher 和 Playnite 已占据这一生态位，差异化空间小",
+     "需要处理 Epic、GOG 的第三方登录与账号令牌，存在被平台封禁的合规风险",
+     "依赖各商店非公开 API，随时可能失效",
+     "游戏启动器本身很难让用户付费"
+    ],
+    "reason": "开源可演示、易懂，但赛道已有成熟免费竞品，付费意愿弱，包装和商业化空间有限。"
+   }
+  },
+  "oatraven/pro-tools-audio-x64": {
+   "date": "2026-11-30",
+   "v": 3,
+   "eval": {
+    "category": "其他",
+    "one_liner": "冒充Pro Tools音频软件的破解安装包，实为可疑下载站",
+    "one_liner_en": "A fake 'Pro Tools' installer repo that actually points to a shady download page",
+    "target_user": "无——不是真实产品，不存在可付费用户",
+    "scores": {
+     "topicality": 2,
+     "accessibility": 3,
+     "wow": 1,
+     "pain": 1,
+     "packaging_room": 1,
+     "monetization": 1,
+     "license_safety": 2,
+     "demoability": 1
+    },
+    "product_idea": "无可包装空间，不建议做产品",
+    "demo_idea": "不适用；仅可作为反面案例讲如何识别假冒软件仓库",
+    "attack_tool": false,
+    "red_flags": [
+     "疑似盗版/破解软件分发，冒用Avid Pro Tools品牌，商标与版权风险极高",
+     "README用多语言搜索关键词堆砌SEO，诱导用户走外部'Release Page'，典型钓鱼/恶意分发手法",
+     "仓库无真实源码（只有manifest和占位py文件），Star增长异常（1天680星），疑似刷量",
+     "MIT许可证与冒用商业软件品牌矛盾，不能作为合法二次开发基础",
+     "用户下载后可能被安装恶意程序，声誉与法律风险"
+    ],
+    "reason": "这是伪装成Pro Tools的盗版分发页，无真实技术价值，不可做产品或内容，应避开。"
+   }
+  },
+  "obra/superpowers": {
+   "date": "2026-11-30",
+   "v": 3,
+   "eval": {
+    "category": "AI应用",
+    "one_liner": "给 AI 编程助手装上一套会先问需求再写代码的开发方法论",
+    "one_liner_en": "A methodology plugin that makes coding agents plan before they code",
+    "target_user": "用 Cursor / Claude Code 的独立开发者、小型工程团队、想规范 AI 写码流程的 tech lead",
+    "scores": {
+     "topicality": 9,
+     "accessibility": 6,
+     "wow": 7,
+     "pain": 7,
+     "packaging_room": 5,
+     "monetization": 5,
+     "license_safety": 9,
+     "demoability": 4
+    },
+    "product_idea": "把 skills 包成团队版 dashboard：可视化流程、审查子 agent 产出、统一工程规范并计费",
+    "demo_idea": "网页对比两个 agent 写同一需求：裸跑直接乱写，装插件先出 spec 再红绿 TDD",
+    "attack_tool": false,
+    "red_flags": [
+     "本质是 prompt / 技能集合，安装全靠各家 CLI 插件市场，包装空间有限",
+     "已进 Anthropic / OpenAI 官方插件市场，属平台生态附属，个人难建护城河",
+     "核心价值是流程约束，难在纯前端 30 秒内直观演示",
+     "33 万 star 增长数据异常夸张，需核实真实性"
+    ],
+    "reason": "话题热、痛点真实、MIT 干净，但形态是方法论插件而非产品，商业化只能靠企业支持和托管工具，包装空间中等偏弱。"
+   }
+  },
+  "clipy-recorder/clipy": {
+   "date": "2026-11-30",
+   "v": 3,
+   "eval": {
+    "category": "AI应用",
+    "one_liner": "录屏后自动转成文字和截图，直接给AI助手看懂",
+    "one_liner_en": "AI-native screen recorder that turns recordings into agent-readable transcripts and screenshots",
+    "target_user": "美国/全球的软件工程师、产品经理、设计师和客服团队，日常用 Claude Code / Cursor / ChatGPT 做异步协作",
+    "scores": {
+     "topicality": 9,
+     "accessibility": 7,
+     "wow": 7,
+     "pain": 7,
+     "packaging_room": 6,
+     "monetization": 6,
+     "license_safety": 9,
+     "demoability": 8
+    },
+    "product_idea": "录屏即生成AREC文件（转写+关键时刻截图），一键交给任意AI agent读取",
+    "demo_idea": "网页里录一段屏幕并现场说话，30秒后生成带时间戳的文本+截图卡片，粘贴给Claude看到回答",
+    "attack_tool": false,
+    "red_flags": [
+     "项目已自带官网、CLI、Chrome扩展、iOS/Android App和Product Hunt页面，包装空间有限",
+     "依赖macOS本地语音识别，跨平台体验不一致",
+     "AI录屏赛道已有Loom等成熟英文竞品，差异化需靠agent可读格式"
+    ],
+    "reason": "AI agent 读屏是当下热点，AREC 开放格式是巧妙的差异化；但项目已完成度高、商业化路径与 Loom 正面竞争，更适合做内容而非从零包装。"
+   }
+  },
+  "Kite725/doom-engine-windows": {
+   "date": "2026-11-30",
+   "v": 3,
+   "eval": {
+    "category": "生活娱乐",
+    "one_liner": "在 Windows 上流畅运行并玩转 DOOM 及海量模组的游戏引擎",
+    "one_liner_en": "A modern Windows DOOM engine with OpenGL/Vulkan and full mod support",
+    "target_user": "美国/全球的复古 FPS 玩家与 DOOM 模组创作者（25-45 岁，Steam/GOG 用户）",
+    "scores": {
+     "topicality": 5,
+     "accessibility": 7,
+     "wow": 4,
+     "pain": 4,
+     "packaging_room": 5,
+     "monetization": 2,
+     "license_safety": 9,
+     "demoability": 5
+    },
+    "product_idea": "做成傻瓜式 DOOM 启动器：一键装引擎、自动配置 WAD 与模组、云存档和模组商店",
+    "demo_idea": "网页演示加载一个 WAD，实时切换 OpenGL/Vulkan 渲染效果对比，30 秒出画面",
+    "attack_tool": false,
+    "red_flags": [
+     "仓库创建 1 天却 645 star，增长异常，疑似刷星，内容可信度存疑",
+     "DOOM 引擎是 id Software 的游戏 IP，分发引擎和游戏数据涉及版权，需用户自备 WAD",
+     "同类开源引擎（GZDoom、DSDA-Doom 等）已经很成熟且免费，差异化空间小",
+     "README 泛泛而谈，无实质技术细节或截图，疑似模板化/AI 生成仓库",
+     "几乎无商业化路径：玩家习惯免费引擎，付费意愿极低"
+    ],
+    "reason": "复古 DOOM 引擎有话题但同类免费竞品成熟，星标异常可疑，包装与变现空间都很小，内容价值大于创业价值。"
+   }
+  },
+  "elkar84/openxcom-windows-strategy-game": {
+   "date": "2026-11-30",
+   "v": 3,
+   "eval": {
+    "category": "生活娱乐",
+    "one_liner": "经典X-COM游戏的开源重制版，让老玩家重温外星入侵策略对战",
+    "one_liner_en": "A free open-source remake of classic X-COM UFO Defense with mod support",
+    "target_user": "美国/全球30-50岁怀旧策略游戏玩家，X-COM老粉丝，喜欢回合制战术和mod社区",
+    "scores": {
+     "topicality": 3,
+     "accessibility": 6,
+     "wow": 3,
+     "pain": 3,
+     "packaging_room": 2,
+     "monetization": 2,
+     "license_safety": 9,
+     "demoability": 4
+    },
+    "product_idea": "几乎无产品化空间，只能做mod托管/社区站或打包怀旧游戏合集卖情怀",
+    "demo_idea": "网页播放战术战斗与基地管理录屏，配原版游戏对比图",
+    "attack_tool": false,
+    "red_flags": [
+     "只是复刻/分支项目，核心IP和游戏资源归MicroProse/2K所有，需用户自备原版资源",
+     "仓库创建仅1天、星标增长异常，疑似刷星或搬运旧项目",
+     "本身已是成熟引擎(OpenXcom)，无包装门槛可降",
+     "游戏资产版权风险，商业化需授权",
+     "纯游戏娱乐，付费意愿低，商业化路径弱"
+    ],
+    "reason": "MIT许可安全且易懂，但只是老游戏的开源复刻，版权依赖原版资源，缺乏包装和收费空间，传播与商业价值都有限"
+   }
+  },
+  "AttilaHuff/roblox-executor-x64": {
+   "date": "2026-11-30",
+   "v": 3,
+   "eval": {
+    "category": "其他",
+    "one_liner": "一款声称能绕过 Roblox 反作弊的免费作弊脚本执行器，可自动刷本并透视。",
+    "one_liner_en": "A free cheat executor that claims to bypass Roblox's anti-cheat for auto-farming and ESP.",
+    "target_user": "想要 Roblox 作弊脚本的青少年玩家（付费意愿低、风险极高，不是可服务的付费人群）",
+    "scores": {
+     "topicality": 6,
+     "accessibility": 8,
+     "wow": 5,
+     "pain": 4,
+     "packaging_room": 2,
+     "monetization": 1,
+     "license_safety": 2,
+     "demoability": 3
+    },
+    "product_idea": "不建议产品化，这属于绕过平台风控的作弊工具，会被封号，也可能触犯法律。",
+    "demo_idea": "无法合规演示，展示作弊本身就会招致平台封禁和法律风险。",
+    "attack_tool": true,
+    "red_flags": [
+     "这是一个明确用于绕过 Roblox Byfron/Hyperion 反作弊的作弊工具，违反 Roblox 服务条款",
+     "README 结构可疑：仓库只有 loader.lua 和一份下载引导页，存在投毒或捆绑恶意软件的风险",
+     "用多语言搜索关键词堆砌来刷流量，是典型的灰色营销手法",
+     "破解他人游戏客户端、绕过保护机制，可能违反美国 DMCA 第 1201 条",
+     "目标用户是青少年，付费能力弱，还可能涉及 COPPA 相关问题",
+     "所谓 645 stars 和 1 天创建都异常，存在刷量嫌疑",
+     "属于攻击工具，内容账号和产品方向都不应涉及"
+    ],
+    "reason": "作弊、绕过反作弊工具，违规且法律风险高；无产品空间，不适合做内容或创业。"
+   }
+  },
+  "Willow-01409/windows-handheld-gaming-companion": {
+   "date": "2026-11-30",
+   "v": 3,
+   "eval": {
+    "category": "生活娱乐",
+    "one_liner": "让 Windows 掌机也能像 Steam Deck 一样玩体感瞄准和手柄自定义",
+    "one_liner_en": "Turn any Windows handheld into a Steam Deck-style controller with gyro aiming and remapping.",
+    "target_user": "拥有 ROG Ally、Legion Go 等 Windows 掌机的美国/欧洲玩家，热衷 FPS 与模拟器",
+    "scores": {
+     "topicality": 7,
+     "accessibility": 7,
+     "wow": 6,
+     "pain": 6,
+     "packaging_room": 5,
+     "monetization": 2,
+     "license_safety": 10,
+     "demoability": 5
+    },
+    "product_idea": "带云同步游戏配置库的掌机手柄/体感管理桌面工具，本体免费，Pro 订阅解锁高级配置",
+    "demo_idea": "网页模拟掌机界面，拖动滑块调体感灵敏度，旁边 3D 手柄实时跟着动",
+    "attack_tool": false,
+    "red_flags": [
+     "星标数与创建仅 1 天、日增 640 高度可疑，可能是刷星或搬运仓库，需核实真实性",
+     "附带 libvlc.dll 的可执行 zip，存在潜在风险，下载可信度需验证",
+     "免费同类替代多（Handheld Companion、Armoury Crate），付费意愿弱",
+     "依赖 Windows 驱动与硬件，Web demo 难以真实演示"
+    ],
+    "reason": "话题对掌机圈有吸引力，但开源免费定位商业化弱、包装空间小，且仓库新鲜度与星标数据高度可疑，先当内容素材而非产品。"
+   }
+  },
+  "Delta-0126/unity-game-modding-framework": {
+   "date": "2026-11-30",
+   "v": 3,
+   "eval": {
+    "category": "开发者工具",
+    "one_liner": "给 Unity 游戏装 MOD 的开源加载器和插件框架",
+    "one_liner_en": "Open-source mod loader and plugin framework for Unity games on Windows",
+    "target_user": "欧美 PC 游戏 MOD 作者与重度玩家、独立游戏开发者",
+    "scores": {
+     "topicality": 7,
+     "accessibility": 6,
+     "wow": 5,
+     "pain": 6,
+     "packaging_room": 3,
+     "monetization": 3,
+     "license_safety": 9,
+     "demoability": 4
+    },
+    "product_idea": "做成一键装 MOD 的桌面客户端，内置热门游戏预设与插件市场",
+    "demo_idea": "网页模拟给 Unity 游戏打补丁，开关插件看游戏数值即时变化",
+    "attack_tool": false,
+    "red_flags": [
+     "仓库创建仅 1 天就 637 星，增长异常，疑似刷星或营销号",
+     "README 提到附带 libvlc.dll，与功能不符，来源可疑",
+     "README 提到附带 libvlc.dll，与功能不符，来源可疑",
+     "插件执行任意代码，易被用于外挂或恶意插件，发行方需承担信任与法律责任",
+     "涉及被修改游戏的服务条款，多人游戏反作弊冲突，易被 DMCA 或封号投诉",
+     "BepInEx、MelonLoader 等成熟开源竞品占据生态，个人做产品难差异化",
+     "大厂游戏引擎官方 SDK 生态，个人包装空间小"
+    ],
+    "reason": "MOD 加载器有明确受众但生态被 BepInEx 占据，包装空间和付费意愿弱，加上星数异常与 dll 疑点，更适合当话题内容而非做产品。"
+   }
+  },
+  "xeno131747/unreal-engine-archive-explorer": {
+   "date": "2026-11-30",
+   "v": 3,
+   "eval": {
+    "category": "开发者工具",
+    "one_liner": "免安装的Windows工具，浏览虚幻引擎游戏包里的模型、贴图和音频",
+    "one_liner_en": "Free Windows app to browse Unreal Engine game archives, preview 3D models and export assets",
+    "target_user": "做游戏 mod、3D 素材再创作和 UE 技术学习的美国/全球独立开发者与 3D 美术",
+    "scores": {
+     "topicality": 6,
+     "accessibility": 6,
+     "wow": 6,
+     "pain": 6,
+     "packaging_room": 4,
+     "monetization": 3,
+     "license_safety": 9,
+     "demoability": 7
+    },
+    "product_idea": "Web 版 UE 资源浏览器，拖入 PAK 就能在浏览器里预览模型和贴图并导出",
+    "demo_idea": "网页拖入一个示例 PAK，3D 模型和贴图即刻在浏览器里旋转预览并可导出",
+    "attack_tool": false,
+    "red_flags": [
+     "明确点名 Fortnite、VALORANT、GTA 等商业游戏，碰版权和 DMCA 高风险",
+     "这是桌面应用，产品化空间很小，只能在细节上打磨体验",
+     "解包游戏资源天然有法律风险，同类型工具受过发行商法律投诉",
+     "只有 1 天却有 636 stars，增长异常，疑似刷星或营销操纵",
+     "项目含 libvlc.dll，打包合法性和分发成本需核实",
+     "没有清晰付费人群，商业化路径薄弱"
+    ],
+    "reason": "话题性和演示效果尚可，但解包商业游戏资源法律风险高、付费意愿弱、产品化空间小，适合做内容，不太适合做产品。"
+   }
+  },
+  "nova70-svg/windows-game-mod-manager": {
+   "date": "2026-11-30",
+   "v": 3,
+   "eval": {
+    "category": "效率工具",
+    "one_liner": "Windows 游戏 Mod 管理器，帮你安装、整理和切换模组",
+    "one_liner_en": "A free Windows mod manager to install, organize and switch game mods",
+    "target_user": "玩 Skyrim、Fallout 等 Bethesda 游戏、需要管理大量模组的 PC 玩家",
+    "scores": {
+     "topicality": 5,
+     "accessibility": 8,
+     "wow": 5,
+     "pain": 7,
+     "packaging_room": 3,
+     "monetization": 3,
+     "license_safety": 10,
+     "demoability": 7
+    },
+    "product_idea": "带冲突检测和一键切换 Mod 配置的桌面管理器，可加云端同步配置档",
+    "demo_idea": "网页模拟文件冲突视图：拖入两个模组，实时高亮重叠文件与加载顺序",
+    "attack_tool": false,
+    "red_flags": [
+     "已有成熟免费的竞品（Vortex、Mod Organizer 2、Wrye Bash），新入局难有优势",
+     "需要 Windows 桌面环境和对游戏文件的读写，纯前端只能做模拟演示",
+     "可演示性和打包空间有限，本身已是完整图形界面",
+     "创建仅一天且 Star 数过高，疑似刷 Star 或营销行为，可信度存疑"
+    ],
+    "reason": "痛点真实但被免费成熟竞品占满，项目本身已是 GUI，包装与收费空间小，适合做科普内容而非产品化。"
+   }
+  },
+  "wispbyte-28/mesh-network-vpn-windows": {
+   "date": "2026-11-30",
+   "v": 3,
+   "eval": {
+    "category": "安全",
+    "one_liner": "给 Windows 电脑一键组建加密虚拟局域网的免费工具",
+    "one_liner_en": "Free Windows app that builds an encrypted virtual LAN between your devices anywhere.",
+    "target_user": "美国/全球的远程工作者、homelab 玩家、小团队 IT 管理员，需要替代 Hamachi/ZeroTier 的低成本方案",
+    "scores": {
+     "topicality": 6,
+     "accessibility": 7,
+     "wow": 4,
+     "pain": 5,
+     "packaging_room": 6,
+     "monetization": 4,
+     "license_safety": 9,
+     "demoability": 5
+    },
+    "product_idea": "做一个带图形界面的托管式 mesh VPN，一键建网、邀请设备、看拓扑，订阅收费。",
+    "demo_idea": "网页模拟三台设备加入同一虚拟网，实时显示 P2P 直连与加密隧道状态。",
+    "attack_tool": false,
+    "red_flags": [
+     "仓库创建仅 1 天就 629 星，增长异常，疑似刷星或营销号，可信度存疑",
+     "README 中把 libvlc.dll 与主程序捆绑，与 VPN 功能无关，有可疑附件风险",
+     "自称 mesh VPN 但缺乏协议、加密实现、审计说明，安全产品无透明度是硬伤",
+     "没有主页、没有文档站点、没有发布历史，成熟度极低",
+     "同类免费竞品 ZeroTier、Tailscale、Netbird 已占据市场，差异化空间小"
+    ],
+    "reason": "赛道真实但被 Tailscale/ZeroTier 占据，此仓库星标异常、文档空洞、安全透明度缺失，做内容可讲但做产品风险高。"
+   }
+  },
+  "teakcode837/skyrim-together-multiplayer": {
+   "date": "2026-11-30",
+   "v": 3,
+   "eval": {
+    "category": "生活娱乐",
+    "one_liner": "让《上古卷轴5》支持和朋友一起联机冒险的开源模组",
+    "one_liner_en": "Free mod that lets you play Skyrim Special Edition online with friends",
+    "target_user": "Skyrim SE 玩家及 PC 游戏模组社区中的联机内容创作者",
+    "scores": {
+     "topicality": 7,
+     "accessibility": 7,
+     "wow": 7,
+     "pain": 6,
+     "packaging_room": 5,
+     "monetization": 3,
+     "license_safety": 9,
+     "demoability": 4
+    },
+    "product_idea": "做一个一键安装并自动开服的 Skyrim 联机客户端，省去配置麻烦。",
+    "demo_idea": "网页用两段视频并排对比单人画面和双人同屏漫步，展示实时同步。",
+    "attack_tool": false,
+    "red_flags": [
+     "侵权风险：未经 Bethesda 授权，分发游戏集成与逆向工程组件，DMCA 风险高",
+     "README 的安装方式（exe 和 libvlc.dll 配对、发布页可执行文件）很像分发可疑软件的做法，真实性和安全性存疑",
+     "创建仅 1 天就有 632 star，疑似刷 star 或已有同名项目（Skyrim Together Reborn）被仿冒",
+     "依赖 Windows、游戏本体和版本匹配，网页 demo 无法真实演示",
+     "付费难成立：玩家预期免费，官方同类项目本身免费开源"
+    ],
+    "reason": "题材自带流量、MIT 许可友好，但产品化受版权、平台和免费竞品三重限制，变现空间很薄，只适合做内容。"
+   }
+  },
+  "zephyr-85/windows-dlss-fsr-xess-manager": {
+   "date": "2026-11-30",
+   "v": 3,
+   "eval": {
+    "category": "生活娱乐",
+    "one_liner": "给 PC 游戏玩家一键换 DLSS/FSR/XeSS 画质文件的桌面工具",
+    "one_liner_en": "A Windows GUI to download and swap DLSS, FSR and XeSS DLLs in your games",
+    "target_user": "美国/全球追求画质与帧率的硬核 PC 玩家，NVIDIA/AMD 显卡用户，常逛 Reddit r/pcgaming、Nexus Mods",
+    "scores": {
+     "topicality": 6,
+     "accessibility": 7,
+     "wow": 4,
+     "pain": 5,
+     "packaging_room": 5,
+     "monetization": 4,
+     "license_safety": 9,
+     "demoability": 6
+    },
+    "product_idea": "带云端 DLL 版本库、自动检测游戏、一键切换并回滚的玩家工具，可选 Pro 订阅更新源",
+    "demo_idea": "网页模拟游戏列表，点一下把 DLSS 版本从 3.1 换到 3.7，弹出前后画质/帧数对比",
+    "attack_tool": false,
+    "red_flags": [
+     "下载 DLL 来自第三方分发，涉及 NVIDIA/AMD 许可与版权风险",
+     "同类免费工具已有 DLSS Swapper 等成熟竞品，付费空间小",
+     "代码签名/杀软误报是 Windows 分发的常见痛点",
+     "依赖游戏目录写入，可能与反作弊/DRM 冲突"
+    ],
+    "reason": "话题不错、易演示，但同类免费工具已占位，付费意愿低，包装空间和变现都有限，适合做内容引流而非主力产品。"
+   }
+  },
+  "Wispbyte8777/unreal-engine-lua-modding-toolkit": {
+   "date": "2026-11-30",
+   "v": 3,
+   "eval": {
+    "category": "开发者工具",
+    "one_liner": "给虚幻引擎游戏做模组和改数据的一站式工具包",
+    "one_liner_en": "A free toolkit to build Lua/C++ mods and inspect Unreal Engine games",
+    "target_user": "全球 UE4/UE5 模组作者、单人开发者、做游戏逆向研究的技术玩家",
+    "scores": {
+     "topicality": 7,
+     "accessibility": 5,
+     "wow": 6,
+     "pain": 5,
+     "packaging_room": 5,
+     "monetization": 3,
+     "license_safety": 9,
+     "demoability": 4
+    },
+    "product_idea": "桌面 GUI 版 UE 模组 IDE：一键注入，配 Lua 编辑器、实时的属性查看器与 SDK 生成",
+    "demo_idea": "网页模拟游戏画面，右侧面板实时修改人物属性，左边 Lua 脚本即时生效",
+    "attack_tool": true,
+    "red_flags": [
+     "项目名是 Unreal Engine Lua Modding Toolkit，实际却发布带 libvlc.dll 的 exe 安装包，可疑",
+     "创建仅 1 天、零历史却报 633 stars，数据异常，疑似刷量或钓鱼分发",
+     "mod loader 注入他人游戏进程，可能违反游戏 ToS、触发反作弊封号，并涉及逆向与版权灰色地带",
+     "可能被判定为外挂/作弊工具，付费空间和分发渠道受限",
+     "README 结构模板化、空图片占位，真实性存疑"
+    ],
+    "reason": "玩法硬核，但注入和逆向天生带风险，也难商业化。极新仓库暴涨星星更可疑，做内容需先核实真实性。"
+   }
+  },
+  "Pixel20646/vulkan-directx-compatibility-layer": {
+   "date": "2026-11-30",
+   "v": 3,
+   "eval": {
+    "category": "开发者工具",
+    "one_liner": "让 Windows 老游戏在 Linux 上流畅运行的图形翻译层",
+    "one_liner_en": "Run Windows DirectX 8-11 games smoothly on Linux via Vulkan translation",
+    "target_user": "Linux 游戏玩家、Steam Deck / Proton 用户、复古游戏爱好者、Wine 配置进阶用户",
+    "scores": {
+     "topicality": 7,
+     "accessibility": 6,
+     "wow": 6,
+     "pain": 6,
+     "packaging_room": 4,
+     "monetization": 2,
+     "license_safety": 10,
+     "demoability": 5
+    },
+    "product_idea": "做成一键式 Linux 游戏兼容配置器，自动识别游戏并套用最优 DXVK 设置",
+    "demo_idea": "网页并排视频对比：同一老游戏在 Linux 上原生 vs 加装本层后的帧率与画面",
+    "attack_tool": false,
+    "red_flags": [
+     "README 要求下载 Windows exe 和 libvlc.dll，与 Vulkan 翻译层定位严重矛盾，疑似包装/钓鱼",
+     "核心技术撞名 DXVK（已有成熟开源方案），差异化空间极小",
+     "仓库仅创建 1 天却标 627 stars，增长异常，真实性存疑",
+     "无主页、无源码使用说明，README 与 C++ 项目不符"
+    ],
+    "reason": "概念有话题但疑似蹭 DXVK 的空壳仓库，真实性存疑；包装与商业化空间小，不宜重点投入。"
+   }
+  },
+  "chunkbuffer/gemma-3-local-ai-win64": {
+   "date": "2026-11-30",
+   "v": 3,
+   "eval": {
+    "category": "AI基础设施",
+    "one_liner": "伪装成Gemma 3本地AI安装包的钓鱼下载引流仓库",
+    "one_liner_en": "A fake 'Gemma 3 local AI installer' repo that funnels users to an unofficial download page",
+    "target_user": "无明显可付费人群；真实需求用户会被正规Gemma/Ollama/LM Studio承接",
+    "scores": {
+     "topicality": 4,
+     "accessibility": 6,
+     "wow": 2,
+     "pain": 2,
+     "packaging_room": 1,
+     "monetization": 1,
+     "license_safety": 2,
+     "demoability": 2
+    },
+    "product_idea": "无产品化空间，本质是借热门模型名做SEO导流的可疑下载页",
+    "demo_idea": "无法演示，核心是引导用户访问外部下载链接",
+    "attack_tool": false,
+    "red_flags": [
+     "典型SEO投毒/假安装包仓库：名称冒用Google Gemma 3，README主体是引导跳转docs/DOWNLOAD.md下载，镜像仓/附件来源不可信，存在恶意软件分发风险",
+     "创建仅1天即626星、星数增长异常，疑似刷星",
+     "仓库内容几乎为空（仅config与占位inference_runner.py），无真实可运行代码",
+     "不是真正开源项目，无法在其上做产品差异化",
+     "冒用第三方商标与模型名，存在商标/版权风险"
+    ],
+    "reason": "冒用Gemma名义的SEO导流下载页，非真实项目，无产品与内容价值，且有安全风险，不建议采用。"
+   }
+  },
+  "Forge2104/subnautica-multiplayer-mod": {
+   "date": "2026-11-30",
+   "v": 3,
+   "eval": {
+    "category": "生活娱乐",
+    "one_liner": "让《深海迷航》玩家和朋友一起联机探索海底世界的免费模组",
+    "one_liner_en": "A free mod that lets you and friends explore Subnautica's ocean together in co-op",
+    "target_user": "Subnautica 及生存建造类联机玩家、主播/内容创作者、想和朋友一起通关的合作玩家",
+    "scores": {
+     "topicality": 6,
+     "accessibility": 8,
+     "wow": 6,
+     "pain": 6,
+     "packaging_room": 3,
+     "monetization": 2,
+     "license_safety": 9,
+     "demoability": 5
+    },
+    "product_idea": "做第三方联机房间托管与一键同步服务，收订阅费而非卖模组本身",
+    "demo_idea": "双人画面并排演示同一基地建造与车辆同步，突出零命令行一键开房",
+    "attack_tool": false,
+    "red_flags": [
+     "仓库创建仅 1 天即 628 stars，增长异常，疑似刷星或刚改名/重置，可信度存疑",
+     "README 大量营销话术但下载是直接分发 .exe，与知名同类模组 Nitrox 定位高度重叠，有被仿冒exe投毒风险（分发者非原作者）",
+     "商业化为零，且模组售卖涉及游戏 IP 与 EULA，易被 Unknown Worlds 下架",
+     "依赖盗版/Mod 分发渠道，留存和口碑不稳",
+     "纯 Windows 桌面本地应用，网页化演示难还原真实价值"
+    ],
+    "reason": "题材有趣、易懂，但本质是免费游戏模组，无付费模型，且仓库新、增长异常、有安全与版权风险，只适合做内容不适合包装产品"
+   }
+  },
+  "Nova0684/ffxiv-windows-launcher": {
+   "date": "2026-11-30",
+   "v": 3,
+   "eval": {
+    "category": "生活娱乐",
+    "one_liner": "让《最终幻想14》玩家一键快速登录并支持 Discord 状态同步的启动器",
+    "one_liner_en": "A free Windows launcher that speeds up FFXIV login with auto-login and Discord Rich Presence",
+    "target_user": "美国及全球的 FFXIV 日常玩家、Discord 游戏社群重度用户、插件爱好者",
+    "scores": {
+     "topicality": 6,
+     "accessibility": 7,
+     "wow": 4,
+     "pain": 6,
+     "packaging_room": 5,
+     "monetization": 3,
+     "license_safety": 9,
+     "demoability": 5
+    },
+    "product_idea": "托管式 FFXIV 启动器：一键登录、自动更新插件、Discord 状态与市场行情侧栏，订阅制提供云同步配置。",
+    "demo_idea": "网页录屏展示点击启动后 10 秒进入角色选择界面，侧栏实时显示 Discord 状态与市场物价对比。",
+    "attack_tool": false,
+    "red_flags": [
+     "仓库创建仅 1 天、单日涨 627 star，增长极不自然，可能是刷星或推广贴，需警惕数据真实性",
+     "自动登录/保存账号凭证存在被 SE（Square Enix）封号的风险，第三方启动器违反官方 ToS",
+     "内置插件管理与游戏增强属于游戏外挂的灰色区域，可能涉及规避官方限制",
+     "项目描述与 README 有明显的模板化/AI 生成痕迹，代码质量与长期维护能力存疑",
+     "商业化空间极小：受众只是单一游戏的玩家群体，且已有成熟竞品 XIVLauncher",
+     "仅支持 Windows，没有可网页演示的核心产品形态"
+    ],
+    "reason": "受众明确但商业价值低、受 ToS 与封号风险限制，竞品 XIVLauncher 已成熟；增长数据可疑，只适合做话题内容而非产品。"
+   }
+  },
+  "quartzdev-13/universal-rgb-controller": {
+   "date": "2026-11-30",
+   "v": 3,
+   "eval": {
+    "category": "效率工具",
+    "one_liner": "统一管理不同品牌电脑RGB灯光的免费开源软件",
+    "one_liner_en": "One free app to control RGB lighting on PCs from any brand",
+    "target_user": "美国及全球的PC游戏玩家、装机爱好者、直播主播",
+    "scores": {
+     "topicality": 7,
+     "accessibility": 9,
+     "wow": 7,
+     "pain": 6,
+     "packaging_room": 5,
+     "monetization": 4,
+     "license_safety": 10,
+     "demoability": 6
+    },
+    "product_idea": "一个打开即用的桌面应用，自动识别所有RGB设备，一键同步灯效并保存配置档",
+    "demo_idea": "网页中模拟多品牌设备列表，滑动色环实时预览所有设备同步变色与灯效切换",
+    "attack_tool": false,
+    "red_flags": [
+     "仓库只创建1天，却已有625星且日增625，增长数据明显异常，疑似刷星或记录有误",
+     "硬件兼容性因厂商、型号、固件而异，核心体验受制于设备生态，难以保证一致效果",
+     "需要SMBus、USB底层访问和提权，普通用户安装门槛与安全顾虑高",
+     "RGB控制领域已有OpenRGB这类成熟开源方案，差异化空间小",
+     "商业化空间有限，玩家习惯为硬件付费而非为灯光软件付费"
+    ],
+    "reason": "概念易懂、许可证干净，但硬件适配难、已有OpenRGB占位，付费意愿弱，适合做内容而非创业。"
+   }
+  },
+  "loop474/league-of-legends-client-toolkit": {
+   "date": "2026-11-30",
+   "v": 3,
+   "eval": {
+    "category": "生活娱乐",
+    "one_liner": "英雄联盟客户端的开源工具箱，一键连本地接口做自动化管理",
+    "one_liner_en": "An open-source desktop toolkit that connects to the League of Legends client for automation and management.",
+    "target_user": "北美硬核 LoL 玩家、LCU API 插件开发者、游戏直播主",
+    "scores": {
+     "topicality": 6,
+     "accessibility": 6,
+     "wow": 5,
+     "pain": 4,
+     "packaging_room": 5,
+     "monetization": 3,
+     "license_safety": 9,
+     "demoability": 5
+    },
+    "product_idea": "做成 LoL 客户端一站式增强面板，主打战绩自动整理、一键开局和窗口修复",
+    "demo_idea": "网页模拟客户端界面，点按钮即时同步好友、自动接受对局并弹出战绩卡片",
+    "attack_tool": false,
+    "red_flags": [
+     "强依赖 Riot 本地 LCU API，属灰色地带，Riot 条款随时可能封禁或限制",
+     "核心用户是免费玩家，付费意愿低，且已有 Blitz、Porofessor 等成熟免费竞品",
+     "创建仅 1 天即 626 stars，增长异常，疑似刷 star 或营销操作",
+     "仅 Windows，Electron 打包，无云服务，商业化路径单一",
+     "游戏账号封禁风险会吓退付费用户，品牌与 Riot 冲突"
+    ],
+    "reason": "话题在玩家圈有热度，但商业化弱、平台风险高，适合做内容不适合做产品"
+   }
+  },
+  "peak21/openttd-transport-tycoon-simulation": {
+   "date": "2026-11-30",
+   "v": 3,
+   "eval": {
+    "category": "生活娱乐",
+    "one_liner": "免费开源的运输大亨模拟游戏，建铁路港口经营物流帝国",
+    "one_liner_en": "A free open-source transport tycoon game where you build rail, road, sea and air networks",
+    "target_user": "美国 / 全球的模拟经营游戏玩家（20-45 岁，喜欢 Factorio、Cities: Skylines、Transport Fever 的 PC 玩家）",
+    "scores": {
+     "topicality": 4,
+     "accessibility": 7,
+     "wow": 4,
+     "pain": 3,
+     "packaging_room": 2,
+     "monetization": 2,
+     "license_safety": 9,
+     "demoability": 4
+    },
+    "product_idea": "做不了产品：这是 OpenTTD 的重新打包转载仓库，不是可包装的原创项目",
+    "demo_idea": "网页 demo 没有意义，游戏本身是完整桌面客户端；最多放截图或官网试玩链接",
+    "attack_tool": false,
+    "red_flags": [
+     "实为 OpenTTD 的第三方重新打包（甚至夹带 libvlc.dll），非原创项目，存在冒名与分发风险",
+     "仓库创建仅 1 天、星级增长异常（623/天），疑似刷星或蹭 OpenTTD 名字",
+     "OpenTTD 本身已是成熟免费大厂级开源游戏，无包装空间",
+     "游戏项目变现路径极窄，付费意愿低"
+    ],
+    "reason": "转载 OpenTTD 的打包仓库，非原创且疑似刷星，做内容和做产品都不值得，商业化几乎为零"
+   }
+  },
+  "willowlab1083/roblox-enhanced-launcher": {
+   "date": "2026-11-30",
+   "v": 3,
+   "eval": {
+    "category": "生活娱乐",
+    "one_liner": "给 Roblox 玩家用的第三方启动器，能换皮肤、看 Discord 状态、调画质",
+    "one_liner_en": "A third-party Roblox launcher with custom mods, Discord presence and graphics tweaks",
+    "target_user": "Roblox 重度玩家（青少年及家长付费），美国/全球英语市场",
+    "scores": {
+     "topicality": 6,
+     "accessibility": 7,
+     "wow": 5,
+     "pain": 4,
+     "packaging_room": 4,
+     "monetization": 3,
+     "license_safety": 9,
+     "demoability": 5
+    },
+    "product_idea": "打包成付费 Roblox 美化启动器，卖主题皮肤和 Discord 状态模板",
+    "demo_idea": "网页模拟启动器界面，一键切换光标/音效并展示 Discord 状态变化",
+    "attack_tool": false,
+    "red_flags": [
+     "直接修改 Roblox 客户端文件，可能违反 Roblox ToS 并导致封号，平台风险极高",
+     "发布仅 1 天却 622 star，数据异常，真实性存疑",
+     "用户群体主要是未成年人，付费能力和付费合规（COPPA）都受限",
+     "功能本质是客户端 mod，Roblox 更新即可能失效，维护成本高"
+    ],
+    "reason": "话题有玩家基础但平台合规风险大、付费意愿弱、易被官方封杀，商业空间有限"
+   }
+  },
+  "Ivory-73/cyberpunk-2077-modding-framework": {
+   "date": "2026-11-30",
+   "v": 3,
+   "eval": {
+    "category": "其他",
+    "one_liner": "给《赛博朋克2077》做模组的开源工具箱，Lua 脚本加开发者控制台",
+    "one_liner_en": "Open-source modding toolkit that lets you customize Cyberpunk 2077 with Lua scripts",
+    "target_user": "赛博朋克2077 的 PC 玩家和 mod 作者（全球英文市场，欧美为主）",
+    "scores": {
+     "topicality": 5,
+     "accessibility": 6,
+     "wow": 5,
+     "pain": 5,
+     "packaging_room": 3,
+     "monetization": 3,
+     "license_safety": 9,
+     "demoability": 4
+    },
+    "product_idea": "把分散的 mod 安装、冲突检查、配置做成一个带图形界面的模组管家。",
+    "demo_idea": "网页模拟一个模组列表，一键启用 Lua tweak 并在游戏截图前后对比效果。",
+    "attack_tool": false,
+    "red_flags": [
+     "仓库创建仅 1 天、星数增长异常，疑似刷星或营销号",
+     "依赖特定商业游戏本体，分发与修改受游戏 EULA 约束",
+     "模态生态已有成熟玩家工具（如 Cyber Engine Tweaks/Redmod），差异化空间小",
+     "核心为 exe 发布包，网页 demo 难还原真实体验",
+     "可商用空间有限，付费意愿主要停留在捐赠"
+    ],
+    "reason": "垂直模组工具，受众明确但窄；依赖商业游戏与既有生态，包装与变现空间小，话题性一般，内容价值中等偏下。"
+   }
+  },
+  "neo5415/riot-game-offline-presence-manager": {
+   "date": "2026-11-30",
+   "v": 3,
+   "eval": {
+    "category": "生活娱乐",
+    "one_liner": "让《英雄联盟》《无畏契约》等游戏好友列表里显示你离线，但你照样能玩",
+    "one_liner_en": "Appear offline in League of Legends, VALORANT and LoR while still playing.",
+    "target_user": "美国及全球的 Riot 玩家，尤其是想避开好友邀约、专心单排或练习的上班族和学生玩家",
+    "scores": {
+     "topicality": 7,
+     "accessibility": 9,
+     "wow": 5,
+     "pain": 6,
+     "packaging_room": 3,
+     "monetization": 3,
+     "license_safety": 9,
+     "demoability": 4
+    },
+    "product_idea": "做成一款轻量 Windows 托盘小工具，提供 5 美元一次性买断，或每月 2 美元订阅，并负责跟进 Riot 客户端更新",
+    "demo_idea": "用前后对比画面展示：游戏好友列表里显示我离线，但我仍在打排位并接收消息",
+    "attack_tool": false,
+    "red_flags": [
+     "项目的用途是绕过 Riot 的在线状态展示，可能违反 Riot 服务条款，导致账号被封",
+     "高度依赖 Riot Client 内部机制，而客户端每次更新都可能让它失效，维护成本极高",
+     "核心功能 Riot 官方客户端已自带显示离线选项，用户真实痛点有限",
+     "README 仅 1 天就涨 622 星，增长异常，需警惕刷星或营销水分",
+     "作者是为绕过平台规则而做，不是正规商业化路径"
+    ],
+    "reason": "易懂、传播性强、MIT 许可友好，但它主要用于绕过游戏平台设置，可能违反服务条款并导致账号被封，官方已有同类功能，商业化与包装空间都很小，只适合做猎奇内容，不宜做成产品。"
+   }
+  },
+  "Moth34342/openjk-star-wars-jedi-engine": {
+   "date": "2026-11-30",
+   "v": 3,
+   "eval": {
+    "category": "生活娱乐",
+    "one_liner": "让经典星球大战绝地武士游戏在现代电脑上流畅运行的免费引擎",
+    "one_liner_en": "A free open-source engine that keeps classic Star Wars Jedi games running on modern PCs",
+    "target_user": "美国及全球的星战老玩家、怀旧 FPS 玩家、Jedi Academy/JK2 模组作者",
+    "scores": {
+     "topicality": 5,
+     "accessibility": 7,
+     "wow": 4,
+     "pain": 4,
+     "packaging_room": 4,
+     "monetization": 2,
+     "license_safety": 4,
+     "demoability": 3
+    },
+    "product_idea": "为老星战玩家做一个一键安装启动器，自动定位游戏目录、打好高清补丁并优化配置。",
+    "demo_idea": "网页展示同一台电脑上原版不稳定、掉帧，而装完后画面变清晰、帧率翻倍的对比视频。",
+    "attack_tool": false,
+    "red_flags": [
+     "仓库仅创建 1 天就获 624 星且每日同量增长，数据明显异常，疑似刷星或冒名复刻 OpenJK，真实性存疑",
+     "README 声称在发行包中附带 libvlc.dll 并提供 exe，与开源引擎源码分发方式不符，有捆绑恶意软件或仿冒的风险",
+     "FAQ 写 GPLv2，仓库标注却是 MIT，许可证自相矛盾，license 打分因此下调",
+     "游戏本体资产需另行购买，产品无法包含内容，变现空间极小",
+     "本质是已有 OpenJK 项目的复刻或镜像，非原创，难在上面做差异化产品",
+     "依赖 Star Wars 与 Lucasfilm/Disney 商标及版权，商用极易收到下架函"
+    ],
+    "reason": "老游戏引擎维护类项目，懂的人会感兴趣但难变现、难演示，加上许可证矛盾、刷星和安全隐患等疑点，更适合当安全话题内容而非创业项目。"
    }
   }
  }

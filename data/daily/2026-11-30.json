@@ -1,0 +1,81 @@
+{
+ "date": "2026-11-30",
+ "headline": "Clipy：录屏直接喂给 AI 助手",
+ "summary_md": "Clipy (clipy-recorder/clipy) is an Apache-2.0 screen recorder built around one idea: the recording should be as readable to an AI agent as it is to a person. You record your screen and narrate what you're doing, and Clipy outputs an `.arec` file — plain Markdown containing the transcript, key moments, a screenshot of each moment, and timestamps. A share link works for humans with no signup, and the same file can be dropped into Claude Code, Codex, Cursor, or attached to ChatGPT.\n\nWhy it's taking off: the repo has shipped Claude Code plugins (`/watch` to analyze any video file, YouTube link, or Loom share, and `/record` to screen-record straight into a prompt), a CLI on npm (`@clipy/cli`), a Chrome extension, and iOS/Android apps. Transcription can run locally — Apple speech on macOS, Parakeet or Whisper elsewhere — and the `/watch` flow needs no account. That local-first story lands well with developers who already use agents daily.\n\nThe product opportunity is the format, not the recorder. AREC has a public-domain (CC0) spec and an MIT validator, so the bet is that \"agent-readable recording\" becomes a shared output other tools write and agents read. A business could sit on top: a team workspace for these files, a hosted conversion API, or integrations with issue trackers where a bug report is a clip plus its `.arec`. The risk is that Loom already owns the share-a-video habit, and Clipy's packaging is already quite complete per the README.",
+ "title_en": "Clipy: an AI-native screen recorder with an agent-readable format",
+ "tagline_en": "Record your screen and talk; Clipy turns it into a file your AI agent can read.",
+ "pick": {
+  "full_name": "clipy-recorder/clipy",
+  "url": "https://github.com/clipy-recorder/clipy",
+  "description": "The AI-native screen recorder. Record your screen and talk; the people you share it with and your AI agents both get it.",
+  "license": "Apache-2.0",
+  "stars": 1707,
+  "daily_rate": 733.0,
+  "category": "AI应用",
+  "one_liner": "录屏后自动转成文字和截图，直接给AI助手看懂",
+  "one_liner_en": "AI-native screen recorder that turns recordings into agent-readable transcripts and screenshots",
+  "reason": "AI agent 读屏是当下热点，AREC 开放格式是巧妙的差异化；但项目已完成度高、商业化路径与 Loom 正面竞争，更适合做内容而非从零包装。",
+  "content": 7.67,
+  "startup": 6.9,
+  "final": 7.49,
+  "category_penalty": 0
+ },
+ "demo_path": "demos/2026-11-30-clipy-recorder-clipy",
+ "top": [
+  {
+   "full_name": "clipy-recorder/clipy",
+   "url": "https://github.com/clipy-recorder/clipy",
+   "one_liner": "录屏后自动转成文字和截图，直接给AI助手看懂",
+   "reason": "AI agent 读屏是当下热点，AREC 开放格式是巧妙的差异化；但项目已完成度高、商业化路径与 Loom 正面竞争，更适合做内容而非从零包装。",
+   "one_liner_en": "AI-native screen recorder that turns recordings into agent-readable transcripts and screenshots",
+   "content": 7.67,
+   "startup": 6.9,
+   "final": 7.49,
+   "category_penalty": 0
+  },
+  {
+   "full_name": "HKUDS/CLI-Anything",
+   "url": "https://github.com/HKUDS/CLI-Anything",
+   "one_liner": "给任意软件套一层命令行，让 AI Agent 能直接操作它",
+   "reason": "话题热度极高、演示效果好，但属于大厂式社区基建，包装与变现空间有限，更适合做内容而非产品。",
+   "one_liner_en": "Turn any software into a command line so AI agents can operate it",
+   "content": 7.67,
+   "startup": 6.35,
+   "final": 7.12,
+   "category_penalty": 0
+  },
+  {
+   "full_name": "erkamyaman/rust-anything",
+   "url": "https://github.com/erkamyaman/rust-anything",
+   "one_liner": "把现有代码一块一块改写成 Rust，每步自动验证行为不变",
+   "reason": "话题性强、许可干净、赛道真实，但增长数据可疑且作者已自建商业站，适合做内容选题，产品化空间中等偏上。",
+   "one_liner_en": "Port your app to Rust piece by piece, verified against the original at every step",
+   "content": 7.67,
+   "startup": 6.85,
+   "final": 7.05,
+   "category_penalty": 0
+  },
+  {
+   "full_name": "obra/superpowers",
+   "url": "https://github.com/obra/superpowers",
+   "one_liner": "给 AI 编程助手装上一套会先问需求再写代码的开发方法论",
+   "reason": "话题热、痛点真实、MIT 干净，但形态是方法论插件而非产品，商业化只能靠企业支持和托管工具，包装空间中等偏弱。",
+   "one_liner_en": "A methodology plugin that makes coding agents plan before they code",
+   "content": 7.33,
+   "startup": 6.4,
+   "final": 6.65,
+   "category_penalty": 0
+  },
+  {
+   "full_name": "elementalsouls/Claude-BugHunter",
+   "url": "https://github.com/elementalsouls/Claude-BugHunter",
+   "one_liner": "让 Claude 变成会挖漏洞的安全测试员",
+   "reason": "话题热、许可证友好，但属于授权渗透进攻类，包装成产品需强合规背书，商业化路径窄且易被山寨。",
+   "one_liner_en": "Turns Claude into a senior bug-hunting and red-team operator",
+   "content": 6.33,
+   "startup": 6.1,
+   "final": 6.19,
+   "category_penalty": 0
+  }
+ ]
+}

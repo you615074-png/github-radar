@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talkframe — Screen recordings your AI agent can actually read</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root{ --accent:#6d5efc; }
+  html{ scroll-behavior:smooth; }
+  body{
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing:antialiased;
+    background:#fbfbfd;
+    color:#0e1016;
+  }
+  .mono{ font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+
+  @keyframes bob{ 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(-3px);} }
+  .cursor-bob{ animation: bob 2.6s ease-in-out infinite; }
+
+  @keyframes ringPulse{ 0%{ opacity:.85; transform: scale(.97);} 70%{ opacity:0; transform: scale(1.05);} 100%{ opacity:0; transform: scale(1.05);} }
+  .ring-pulse{ animation: ringPulse 2.1s ease-out infinite; }
+
+  @keyframes fadeUp{ from{ opacity:0; transform: translateY(6px);} to{ opacity:1; transform:none;} }
+  .fade-in{ animation: fadeUp .35s ease-out both; }
+
+  .wave span{ display:block; width:3px; height:5px; border-radius:2px; background:#8b7dff; opacity:.5; }
+  .recording .wave span{ animation: wave 1s ease-in-out infinite; }
+  @keyframes wave{ 0%,100%{ height:5px; opacity:.5;} 50%{ height:17px; opacity:1;} }
+  .wave span:nth-child(2){ animation-delay:.08s }
+  .wave span:nth-child(3){ animation-delay:.16s }
+  .wave span:nth-child(4){ animation-delay:.24s }
+  .wave span:nth-child(5){ animation-delay:.32s }
+  .wave span:nth-child(6){ animation-delay:.40s }
+  .wave span:nth-child(7){ animation-delay:.48s }
+  .wave span:nth-child(8){ animation-delay:.56s }
+  .wave span:nth-child(9){ animation-delay:.64s }
+  .wave span:nth-child(10){ animation-delay:.72s }
+
+  .scroll-thin::-webkit-scrollbar{ width:6px; }
+  .scroll-thin::-webkit-scrollbar-thumb{ background:#2c3040; border-radius:99px; }
+  .scroll-thin::-webkit-scrollbar-track{ background:transparent; }
+
+  .grid-bg{
+    background-image:
+      linear-gradient(to right, rgba(14,16,22,.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(14,16,22,.045) 1px, transparent 1px);
+    background-size: 36px 36px;
+    -webkit-mask-image: radial-gradient(70% 60% at 50% 0%, #000 20%, transparent 75%);
+    mask-image: radial-gradient(70% 60% at 50% 0%, #000 20%, transparent 75%);
+  }
+</style>
+</head>
+<body class="antialiased">
+
+<!-- ============ HEADER ============ -->
+<header class="sticky top-0 z-40 border-b border-black/5 bg-white/80 backdrop-blur">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
+    <a href="#top" class="flex items-center gap-2.5">
+      <span class="grid h-8 w-8 place-items-center rounded-[10px] bg-[#0e1016] text-[12px] font-bold text-white">tf</span>
+      <span class="text-[15px] font-semibold tracking-tight">Talkframe</span>
+    </a>
+    <nav class="hidden items-center gap-7 text-[13.5px] text-slate-600 md:flex">
+      <a href="#studio" class="hover:text-[#0e1016]">Live demo</a>
+      <a href="#uses" class="hover:text-[#0e1016]">Use cases</a>
+      <a href="#pricing" class="hover:text-[#0e1016]">Pricing</a>
+    </nav>
+    <a href="#waitlist" class="rounded-full bg-[#0e1016] px-4 py-2 text-[13px] font-medium text-white transition hover:bg-[#22252f]">Join waitlist</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="relative overflow-hidden">
+  <div class="pointer-events-none absolute inset-0 grid-bg"></div>
+  <div class="pointer-events-none absolute inset-x-0 top-0 h-[420px]" style="background: radial-gradient(55% 60% at 50% 0%, rgba(109,94,252,.16) 0%, rgba(109,94,252,0) 70%);"></div>
+
+  <div class="relative mx-auto max-w-6xl px-5 pb-12 pt-16 sm:pt-24">
+    <div class="mx-auto max-w-3xl text-center">
+      <div class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1 text-[12px] text-slate-600 shadow-sm">
+        <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+        Records on-device · exports an open <span class="font-medium text-slate-900">.arec</span> file
+      </div>
+      <h1 class="mt-6 text-[34px] font-semibold leading-[1.08] tracking-tight text-[#0e1016] sm:text-[56px]">
+        Record your screen.<br class="hidden sm:block">
+        Your AI agent <span class="text-[#6d5efc]">reads it</span>.
+      </h1>
+      <p class="mx-auto mt-5 max-w-xl text-[15.5px] leading-relaxed text-slate-600 sm:text-[17px]">
+        Talk through a bug, a design or a broken flow for 30 seconds. Talkframe turns the take into a
+        timestamped transcript plus a screenshot of every moment that matters — one file you can drop into
+        Claude Code, Cursor or ChatGPT.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <a href="#studio" class="rounded-full bg-[#6d5efc] px-6 py-3 text-[14px] font-medium text-white shadow-[0_10px_30px_-10px_rgba(109,94,252,.8)] transition hover:bg-[#5b4de8]">
+          Try the 30-second demo
+        </a>
+        <a href="#pricing" class="rounded-full border border-slate-300 bg-white px-6 py-3 text-[14px] font-medium text-slate-800 transition hover:border-slate-400">
+          See pricing
+        </a>
+      </div>
+      <p class="mt-4 text-[12px] text-slate-400">No signup · no upload · everything below is sample data</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STUDIO ============ -->
+<section id="studio" class="mx-auto max-w-6xl px-5 pb-6">
+  <!-- control panel -->
+  <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+    <div class="flex flex-wrap items-end gap-3">
+      <div class="min-w-[240px] flex-1">
+        <label for="ticketInput" class="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Ticket / context line</label>
+        <input id="ticketInput" type="text" value="PROJ-1428 · Checkout regression"
+          class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-[13.5px] text-slate-900 outline-none transition focus:border-[#6d5efc] focus:ring-4 focus:ring-[#6d5efc]/15">
+      </div>
+      <div class="min-w-[240px] flex-1">
+        <label for="sceneSelect" class="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Demo recording</label>
+        <select id="sceneSelect"
+          class="w-full appearance-none rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-[13.5px] text-slate-900 outline-none transition focus:border-[#6d5efc] focus:ring-4 focus:ring-[#6d5efc]/15">
+          <option value="bug">🐞 Bug report — checkout button dead on Safari</option>
+          <option value="design">🎨 Design review — onboarding step 2 feels heavy</option>
+          <option value="support">🎧 Support escalation — CSV export times out</option>
+        </select>
+      </div>
+      <button id="recordBtn" type="button"
+        class="h-[46px] rounded-xl bg-[#0e1016] px-6 text-[13.5px] font-medium text-white transition hover:bg-[#22252f]">
+        ● Start recording
+      </button>
+    </div>
+  </div>
+
+  <!-- dark console -->
+  <div id="studioPanel" class="mt-4 rounded-2xl border border-white/10 bg-[#0b0c12] p-4 shadow-[0_30px_70px_-30px_rgba(11,12,18,.7)] sm:p-6">
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="flex items-center gap-1.5 rounded-md bg-rose-500/15 px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-rose-300">
+          <span class="h-1.5 w-1.5 rounded-full bg-rose-400" id="recDot"></span> rec
+        </span>
+        <span class="mono text-[12px] tabular-nums text-slate-300"><span id="timerEl">00:00</span> <span class="text-slate-600">/ 00:30</span></span>
+        <div class="hidden h-1 w-24 overflow-hidden rounded-full bg-white/10 sm:block">
+          <div id="progressEl" class="h-full w-0 rounded-full bg-[#6d5efc] transition-[width] duration-100"></div>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="wave flex h-5 items-end gap-[2px]" id="waveEl">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <span id="framesEl" class="mono rounded-md bg-white/5 px-2 py-1 text-[11px] text-slate-400">0 frames</span>
+        <span class="rounded-md bg-[#6d5efc]/15 px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#b3a8ff]">Sample data</span>
+      </div>
+    </div>
+
+    <div class="grid gap-4 lg:grid-cols-[1.15fr_1fr]">
+      <!-- mock screen -->
+      <div id="mockWrap"></div>
+
+      <!-- transcript -->
+      <div class="flex flex-col rounded-xl border border-white/10 bg-white/[0.03] p-4">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Live transcript</span>
+          <span class="text-[10px] text-slate-500">on-device · Apple speech</span>
+        </div>
+        <ul id="transcriptList" class="scroll-thin mt-3 max-h-[300px] flex-1 space-y-2.5 overflow-y-auto pr-1">
+          <li id="emptyHint" class="text-[13px] leading-relaxed text-slate-500">
+            Press <span class="font-medium text-slate-300">Start recording</span> — you'll see the transcript build up live
+            the way it does when you talk over a real screen.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OUTPUT ============ -->
+<section id="outputWrap" class="mx-auto hidden max-w-6xl px-5 pb-8">
+  <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+    <h2 class="text-[19px] font-semibold tracking-tight">Your agent-ready take</h2>
+    <div class="flex items-center gap-2">
+      <span class="rounded-md bg-[#6d5efc]/10 px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#5b4de8]">Sample data</span>
+      <span class="text-[12px] text-slate-500">generated in the browser</span>
+    </div>
+  </div>
+
+  <!-- key moments -->
+  <div class="mb-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Key moments · frames extracted</div>
+  <div id="momentsGrid" class="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"></div>
+
+  <!-- agent picker -->
+  <div class="mb-3 flex flex-wrap items-center gap-2">
+    <span class="mr-1 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Hand off to</span>
+    <button type="button" data-agent="claude" class="agent-chip rounded-full border px-3.5 py-1.5 text-[12.5px] font-medium transition">Claude Code</button>
+    <button type="button" data-agent="cursor" class="agent-chip rounded-full border px-3.5 py-1.5 text-[12.5px] font-medium transition">Cursor</button>
+    <button type="button" data-agent="codex" class="agent-chip rounded-full border px-3.5 py-1.5 text-[12.5px] font-medium transition">Codex CLI</button>
+    <button type="button" data-agent="chatgpt" class="agent-chip rounded-full border px-3.5 py-1.5 text-[12.5px] font-medium transition">ChatGPT</button>
+  </div>
+
+  <div class="grid gap-4 lg:grid-cols-2">
+    <!-- arec file -->
+    <div class="overflow-hidden rounded-2xl border border-slate-800 bg-[#0b0c12] shadow-sm">
+      <div class="flex items-center justify-between border-b border-white/10 px-4 py-2.5">
+        <div class="flex items-center gap-2 text-[12px] text-slate-300">
+          <span>📄</span>
+          <span class="font-medium text-white">recording.arec</span>
+          <span class="text-slate-500">· Markdown · spec 1.4</span>
+        </div>
+        <button id="copyBtn" type="button" class="rounded-md border border-white/15 px-2.5 py-1 text-[11px] text-slate-300 transition hover:border-white/30 hover:text-white">Copy</button>
+      </div>
+      <pre id="arecPre" class="scroll-thin mono max-h-[430px] overflow-auto p-4 text-[11.5px] leading-relaxed text-slate-300"></pre>
+    </div>
+
+    <!-- agent answer -->
+    <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <div class="flex items-center justify-between border-b border-slate-100 px-4 py-3">
+        <div class="flex items-center gap-2">
+          <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+          <span id="agentName" class="text-[13px] font-semibold text-slate-900">Claude Code</span>
+        </div>
+        <span class="rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500">reads recording.arec</span>
+      </div>
+      <div id="answerBody" class="space-y-3 p-4 text-[13.5px] leading-relaxed text-slate-700"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="border-y border-black/5 bg-white">
+  <div class="mx-auto max-w-6xl px-5 py-12">
+    <h2 class="text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400">What happens in those 30 seconds</h2>
+    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <div class="mono text-[11px] text-[#6d5efc]">01</div>
+        <div class="mt-1.5 text-[14.5px] font-semibold">Record & talk</div>
+        <p class="mt-1.5 text-[13px] leading-relaxed text-slate-600">Screen, camera and voice captured locally. Nothing is uploaded to make the transcript.</p>
+      </div>
+      <div>
+        <div class="mono text-[11px] text-[#6d5efc]">02</div>
+        <div class="mt-1.5 text-[14.5px] font-semibold">Transcribe</div>
+        <p class="mt-1.5 text-[13px] leading-relaxed text-slate-600">On-device speech model turns your voice-over into a timestamped transcript.</p>
+      </div>
+      <div>
+        <div class="mono text-[11px] text-[#6d5efc]">03</div>
+        <div class="mt-1.5 text-[14.5px] font-semibold">Find key moments</div>
+        <p class="mt-1.5 text-[13px] leading-relaxed text-slate-600">Clicks, drawings, pointer rests and spoken cues like "right here" become moments.</p>
+      </div>
+      <div>
+        <div class="mono text-[11px] text-[#6d5efc]">04</div>
+        <div class="mt-1.5 text-[14.5px] font-semibold">Export <span class="mono">.arec</span></div>
+        <p class="mt-1.5 text-[13px] leading-relaxed text-slate-600">One plain-Markdown file with frames and timestamps. Any agent that reads files can read it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ USE CASES ============ -->
+<section id="uses" class="mx-auto max-w-6xl px-5 py-16">
+  <div class="max-w-2xl">
+    <h2 class="text-[26px] font-semibold tracking-tight sm:text-[32px]">Three ways teams actually use it</h2>
+    <p class="mt-3 text-[15px] leading-relaxed text-slate-600">Same 30-second habit, different handoffs. Every one of these ends with a file an agent can act on.</p>
+  </div>
+  <div class="mt-8 grid gap-4 md:grid-cols-3">
+    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div class="text-[22px]">🐞</div>
+      <h3 class="mt-3 text-[15px] font-semibold">Engineering: a repro your agent can fix</h3>
+      <p class="mt-2 text-[13.5px] leading-relaxed text-slate-600">
+        Record the broken flow while narrating. Hand <span class="mono text-[12px] text-slate-800">recording.arec</span> to Claude Code
+        and get a patch instead of a Slack thread full of screenshots.
+      </p>
+      <div class="mt-4 rounded-lg bg-slate-50 px-3 py-2 mono text-[11.5px] text-slate-600">/watch ./recording.arec what is broken?</div>
+    </div>
+    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div class="text-[22px]">🎨</div>
+      <h3 class="mt-3 text-[15px] font-semibold">Product & design: review without a meeting</h3>
+      <p class="mt-2 text-[13.5px] leading-relaxed text-slate-600">
+        Walk through the new onboarding, say what feels heavy, and the frames capture exactly which step you pointed at.
+        Async, but nobody has to scrub a 12-minute video.
+      </p>
+      <div class="mt-4 rounded-lg bg-slate-50 px-3 py-2 mono text-[11.5px] text-slate-600">3 moments · 52s transcript</div>
+    </div>
+    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div class="text-[22px]">🎧</div>
+      <h3 class="mt-3 text-[15px] font-semibold">Support: escalate with evidence</h3>
+      <p class="mt-2 text-[13.5px] leading-relaxed text-slate-600">
+        Reproduce the customer's steps on your screen. Attach the <span class="mono text-[12px] text-slate-800">.arec</span> to the ticket and
+        tier two — or a triage agent — reads the steps and the error frame in seconds.
+      </p>
+      <div class="mt-4 rounded-lg bg-slate-50 px-3 py-2 mono text-[11.5px] text-slate-600">SUP-8841 · 4 frames · 00:41</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section id="pricing" class="border-t border-black/5 bg-white">
+  <div class="mx-auto max-w-6xl px-5 py-16">
+    <div class="mx-auto max-w-2xl text-center">
+      <h2 class="text-[26px] font-semibold tracking-tight sm:text-[32px]">Simple pricing, one file format</h2>
+      <p class="mt-3 text-[15px] leading-relaxed text-slate-600">
+        Local capture is free forever. Pay when you want the team library and the agent plugins managed for you.
+        Prices in USD.
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-4 lg:grid-cols-3">
+      <div class="rounded-2xl border border-slate-200 bg-white p-6">
+        <div class="text-[13px] font-semibold text-slate-500">Free</div>
+        <div class="mt-2 flex items-baseline gap-1"><span class="text-[34px] font-semibold tracking-tight">$0</span><span class="text-[13px] text-slate-500">/ forever</span></div>
+        <p class="mt-2 text-[13px] text-slate-600">For trying it on one bug.</p>
+        <ul class="mt-5 space-y-2.5 text-[13px] text-slate-700">
+          <li class="flex gap-2"><span class="text-emerald-500">✓</span> 10 recordings / month</li>
+          <li class="flex gap-2"><span class="text-emerald-500">✓</span> Up to 5 minutes each</li>
+          <li class="flex gap-2"><span class="text-emerald-500">✓</span> <span class="mono text-[12px]">.arec</span> export &amp; share link</li>
+          <li class="flex gap-2"><span class="text-emerald-500">✓</span> On-device transcription</li>
+        </ul>
+        <button type="button" data-toast="Free plan is a sample — nothing was created." class="mt-6 w-full rounded-xl border border-slate-300 py-2.5 text-[13.5px] font-medium transition hover:border-slate-400">Start free</button>
+      </div>
+
+      <div class="relative rounded-2xl border-2 border-[#6d5efc] bg-white p-6 shadow-[0_20px_50px_-25px_rgba(109,94,252,.6)]">
+        <div class="absolute -top-3 left-6 rounded-full bg-[#6d5efc] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">Most popular</div>
+        <div class="text-[13px] font-semibold text-[#5b4de8]">Pro</div>
+        <div class="mt-2 flex items-baseline gap-1"><span class="text-[34px] font-semibold tracking-tight">$12</span><span class="text-[13px] text-slate-500">/ month</span></div>
+        <p class="mt-2 text-[13px] text-slate-600">For people who live in Claude Code or Cursor.</p>
+        <ul class="mt-5 space-y-2.5 text-[13px] text-slate-700">
+          <li class="flex gap-2"><span class="text-emerald-500">✓</span> Unlimited recordings, 2-hour takes</li>
+          <li class="flex gap-2"><span class="text-emerald-500">✓</span> 4K frames &amp; spoken-cue detection</li>
+          <li class="flex gap-2"><span class="text-emerald-500">✓</span> Local model choice (Whisper, Parakeet, Ollama)</li>
+          <li class="flex gap-2"><span class="text-emerald-500">✓</span> Agent plugins for Claude Code, Cursor, Codex</li>
+        </ul>
+        <button type="button" data-toast="Pro checkout is disabled in this concept demo." class="mt-6 w-full rounded-xl bg-[#6d5efc] py-2.5 text-[13.5px] font-medium text-white transition hover:bg-[#5b4de8]">Get Pro</button>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 bg-white p-6">
+        <div class="text-[13px] font-semibold text-slate-500">Team</div>
+        <div class="mt-2 flex items-baseline gap-1"><span class="text-[34px] font-semibold tracking-tight">$29</span><span class="text-[13px] text-slate-500">/ seat / mo</span></div>
+        <p class="mt-2 text-[13px] text-slate-600">For support and product orgs sharing a library.</p>
+        <ul class="mt-5 space-y-2.5 text-[13px] text-slate-700">
+          <li class="flex gap-2"><span class="text-emerald-500">✓</span> Shared recording library &amp; search</li>
+          <li class="flex gap-2"><span class="text-emerald-500">✓</span> SSO + retention controls</li>
+          <li class="flex gap-2"><span class="text-emerald-500">✓</span> Webhooks on new <span class="mono text-[12px]">.arec</span> files</li>
+          <li class="flex gap-2"><span class="text-emerald-500">✓</span> Priority support</li>
+        </ul>
+        <button type="button" data-toast="Team plan is a sample — nothing was submitted." class="mt-6 w-full rounded-xl border border-slate-300 py-2.5 text-[13.5px] font-medium transition hover:border-slate-400">Talk to us</button>
+      </div>
+    </div>
+
+    <!-- waitlist -->
+    <div id="waitlist" class="mt-10 overflow-hidden rounded-2xl bg-[#0b0c12] px-6 py-9 sm:px-10">
+      <div class="grid items-center gap-6 md:grid-cols-[1.2fr_1fr]">
+        <div>
+          <h3 class="text-[20px] font-semibold tracking-tight text-white sm:text-[24px]">Want the desktop recorder first?</h3>
+          <p class="mt-2 text-[13.5px] leading-relaxed text-slate-400">
+            Talkframe Local runs entirely on your machine and writes <span class="mono text-slate-300">recording.arec</span> next to your project.
+            Join the waitlist and we'll send a build.
+          </p>
+        </div>
+        <form id="waitlistForm" class="flex flex-col gap-2 sm:flex-row">
+          <input id="emailInput" type="email" placeholder="you@company.com" autocomplete="off"
+            class="w-full rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-[13.5px] text-white placeholder-slate-500 outline-none transition focus:border-[#6d5efc] focus:ring-4 focus:ring-[#6d5efc]/25">
+          <button type="submit" class="shrink-0 rounded-xl bg-[#6d5efc] px-5 py-2.5 text-[13.5px] font-medium text-white transition hover:bg-[#5b4de8]">Join</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="border-t border-black/5 bg-white">
+  <div class="mx-auto max-w-6xl px-5 py-10">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <span class="grid h-7 w-7 place-items-center rounded-lg bg-[#0e1016] text-[10px] font-bold text-white">tf</span>
+        <span class="text-[13.5px] font-semibold tracking-tight">Talkframe</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-5 text-[12.5px] text-slate-500">
+        <a href="#studio" class="hover:text-slate-800">Demo</a>
+        <a href="#uses" class="hover:text-slate-800">Use cases</a>
+        <a href="#pricing" class="hover:text-slate-800">Pricing</a>
+        <a href="https://github.com/clipy-recorder/clipy" class="hover:text-slate-800">Upstream</a>
+      </div>
+    </div>
+    <p class="mt-6 text-[12px] leading-relaxed text-slate-500">
+      Concept demo, based on the open-source project <a href="https://github.com/clipy-recorder/clipy" class="underline decoration-slate-300 underline-offset-2 hover:text-slate-800">clipy-recorder/clipy</a> (Apache-2.0), unofficial, all data is sample data
+    </p>
+  </div>
+</footer>
+
+<!-- toast -->
+<div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 z-50 hidden -translate-x-1/2">
+  <div id="toastText" class="rounded-full bg-[#0e1016] px-5 py-2.5 text-[13px] text-white shadow-[0_18px_40px_-15px_rgba(0,0,0,.6)]"></div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- helpers ---------- */
+  var esc = function (s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  };
+  var fmt = function (t) {
+    var m = Math.floor(t / 60), s = Math.floor(t % 60);
+    return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+  };
+  var ts = function (t) {
+    return '<span class="mr-1 inline-flex items-center rounded bg-[#0e1016] px-1.5 py-0.5 align-middle text-[10px] font-semibold tabular-nums text-white">' + t + "</span>";
+  };
+
+  /* ---------- mock screen shell ---------- */
+  function mockShell(url, inner) {
+    return '' +
+      '<div class="overflow-hidden rounded-xl border border-white/10 bg-[#0f1118] shadow-[0_24px_60px_-25px_rgba(0,0,0,.9)]">' +
+        '<div class="flex items-center gap-1.5 border-b border-white/10 bg-white/[0.04] px-3 py-2">' +
+          '<span class="h-2 w-2 rounded-full bg-[#ff5f57]"></span>' +
+          '<span class="h-2 w-2 rounded-full bg-[#febc2e]"></span>' +
+          '<span class="h-2 w-2 rounded-full bg-[#28c840]"></span>' +
+          '<div class="ml-2 flex-1 truncate rounded bg-black/40 px-2 py-0.5 text-[10px] text-slate-400">' + esc(url) + '</div>' +
+        '</div>' +
+        '<div class="relative min-h-[262px] select-none bg-[#f7f7fa] p-4">' +
+          inner +
+          '<div class="cursor-bob pointer-events-none absolute" style="left:60%;top:74%">' +
+            '<svg width="17" height="17" viewBox="0 0 24 24" fill="none">' +
+              '<path d="M4 2l6.5 18 2.4-7.1L20 10.5 4 2z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/>' +
+            '</svg>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  /* ---------- scenes ---------- */
+  var SCENES = {
+
+    /* ============ BUG ============ */
+    bug: {
+      name: "Bug report",
+      ticket: "PROJ-1428 · Checkout regression",
+      url: "nimbuscart.io/checkout",
+      mock: function () {
+        return mockShell(this.url, '' +
+          '<div class="flex items-center justify-between">' +
+            '<span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Checkout · 2 of 3</span>' +
+            '<span class="text-[10px] text-slate-400">Safari 17</span>' +
+          '</div>' +
+          '<div class="mt-1.5 text-[13px] font-semibold text-slate-800">Shipping &amp; payment</div>' +
+          '<div class="mt-3 space-y-2">' +
+            '<div class="flex items-center justify-between rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-[11px]">' +
+              '<span class="text-slate-600">Aurora Desk Lamp</span><span class="font-medium text-slate-900">$189.00</span>' +
+            '</div>' +
+            '<div class="grid grid-cols-2 gap-2 text-[11px]">' +
+              '<div class="rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-slate-600">Jordan Lee</div>' +
+              '<div class="rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-slate-600">•••• 4242</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="mt-3 flex items-center justify-between text-[12px]">' +
+            '<span class="text-slate-500">Total</span><span class="font-semibold text-slate-900">$189.00</span>' +
+          '</div>' +
+          '<div class="relative mt-2">' +
+            '<div class="w-full rounded-lg bg-[#6d5efc] py-2 text-center text-[12px] font-medium text-white opacity-90">Pay now</div>' +
+            '<span class="ring-pulse pointer-events-none absolute -inset-1 rounded-[10px] ring-2 ring-rose-400/70"></span>' +
+          '</div>');
+      },
+      lines: [
+        { at: 0.5, text: "Recording — I'm signed in as a test user on Safari 17." },
+        { at: 4.5, text: "Adding the Aurora Desk Lamp to the cart. That part works fine." },
+        { at: 9.0, text: "Now I go to checkout and fill in the shipping form." },
+        { at: 14.0, text: "I hit Pay now… and nothing happens. No spinner, no error message." },
+        { at: 19.0, text: "Console shows a 500 coming back from POST /api/orders." },
+        { at: 24.0, text: "Only with the saved card. A brand-new card goes through fine." },
+        { at: 28.0, text: "That's it — this is blocking the release." }
+      ],
+      moments: [
+        { at: 9.5, title: "Cart → checkout", note: "1 item · $189.00 · shipping prefilled", kind: "cart" },
+        { at: 14.5, title: "Pay now · no response", note: "Click registers, no request leaves the browser", kind: "click" },
+        { at: 19.5, title: "Console 500", note: "POST /api/orders → saved_card_token_invalid", kind: "console" },
+        { at: 24.5, title: "New card path works", note: "Scopes the bug to saved cards, not checkout", kind: "card" }
+      ],
+      answer: function () {
+        return '' +
+          '<p>The <b>Pay now</b> button is not the problem. For saved cards the click handler bails before it ever fires the request — the 500 you see in the console comes from the manual retry.</p>' +
+          '<div><div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">What the recording shows</div>' +
+            '<ul class="mt-1.5 space-y-1.5">' +
+              '<li>' + ts("00:14") + ' Click registers, no network call leaves the page.</li>' +
+              '<li>' + ts("00:19") + ' <span class="mono text-[12px]">POST /api/orders</span> → 500 <span class="mono text-[12px]">saved_card_token_invalid</span> on retry.</li>' +
+              '<li>' + ts("00:24") + ' A new card succeeds, so the checkout route itself is healthy.</li>' +
+            '</ul>' +
+          '</div>' +
+          '<div><div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Suggested fix</div>' +
+            '<ol class="mt-1.5 list-decimal space-y-1.5 pl-4">' +
+              '<li>In <span class="mono text-[12px]">checkout.js</span>, guard the saved-card branch: <span class="mono text-[12px]">if (!vault.token) return refreshVaultToken()</span>.</li>' +
+              '<li>Surface the vault error in the UI instead of returning silently.</li>' +
+              '<li>Add a Safari-only test — the vault call relies on a third-party cookie.</li>' +
+            '</ol>' +
+          '</div>' +
+          '<p class="text-[11.5px] text-slate-400">Confidence: high · based on transcript + 4 frames</p>';
+      }
+    },
+
+    /* ============ DESIGN ============ */
+    design: {
+      name: "Design review",
+      ticket: "DESIGN-52 · Onboarding v3 review",
+      url: "app.nimbus.io/onboarding",
+      mock: function () {
+        return mockShell(this.url, '' +
+          '<div class="flex items-center justify-between">' +
+            '<span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Onboarding · step 2</span>' +
+            '<span class="rounded bg-amber-100 px-1.5 py-0.5 text-[9px] font-semibold text-amber-700">68% drop-off</span>' +
+          '</div>' +
+          '<div class="mt-1.5 text-[13px] font-semibold text-slate-800">Tell us about your team</div>' +
+          '<div class="mt-3 space-y-2">' +
+            '<div class="h-7 rounded-md border border-slate-200 bg-white px-2 text-[10px] leading-7 text-slate-400">Company name</div>' +
+            '<div class="grid grid-cols-2 gap-2">' +
+              '<div class="h-7 rounded-md border border-slate-200 bg-white px-2 text-[10px] leading-7 text-slate-400">Team size</div>' +
+              '<div class="h-7 rounded-md border border-slate-200 bg-white px-2 text-[10px] leading-7 text-slate-400">Role</div>' +
+            '</div>' +
+            '<div class="h-7 rounded-md border border-slate-200 bg-white px-2 text-[10px] leading-7 text-slate-400">What are you building?</div>' +
+          '</div>' +
+          '<div class="relative mt-3 flex items-end gap-1">' +
+            '<div class="w-6 rounded-t bg-[#6d5efc]/25" style="height:26px"></div>' +
+            '<div class="w-6 rounded-t bg-[#6d5efc]/25" style="height:20px"></div>' +
+            '<div class="ring-pulse absolute left-[54px] top-0 h-[34px] w-6 rounded bg-[#6d5efc]/40"></div>' +
+            '<div class="w-6 rounded-t bg-slate-200" style="height:10px"></div>' +
+            '<div class="ml-2 text-[9px] text-slate-400">step 2 is the cliff</div>' +
+          '</div>' +
+          '<div class="mt-3 w-2/5 rounded-lg bg-[#6d5efc] py-1.5 text-center text-[11px] font-medium text-white opacity-90">Continue</div>');
+      },
+      lines: [
+        { at: 0.5, text: "Walking through onboarding v3 as a brand-new account." },
+        { at: 5.0, text: "Step one is clean, one field, feels light." },
+        { at: 10.0, text: "Then step two hits six fields at once — take a look at this." },
+        { at: 15.0, text: "Right here is where we lose people, 68% never get past this screen." },
+        { at: 20.0, text: "My gut says split it: role first, then team size on its own step." },
+        { at: 25.5, text: "Also, the Continue button is the only thing above the fold — keep it, just lighter." }
+      ],
+      moments: [
+        { at: 10.5, title: "Step 2 as built", note: "Six inputs on a single screen, no grouping", kind: "form" },
+        { at: 15.5, title: "The drop-off cliff", note: "68% of new accounts exit on this step", kind: "chart" },
+        { at: 20.5, title: "Proposed split", note: "Role first, team size on a second light step", kind: "form" }
+      ],
+      answer: function () {
+        return '' +
+          '<p>The recording points at one screen: <b>step 2 of onboarding</b>, where six inputs land at once. Your own frame puts the drop-off at 68% on that step.</p>' +
+          '<div><div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">What the recording shows</div>' +
+            '<ul class="mt-1.5 space-y-1.5">' +
+              '<li>' + ts("00:10") + ' Step 2 renders six fields with no grouping or progress cue.</li>' +
+              '<li>' + ts("00:15") + ' Funnel frame confirms the cliff is that step, not step 1.</li>' +
+              '<li>' + ts("00:20") + ' Suggested split: role first, team size alone afterwards.</li>' +
+            '</ul>' +
+          '</div>' +
+          '<div><div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Suggested next step</div>' +
+            '<ol class="mt-1.5 list-decimal space-y-1.5 pl-4">' +
+              '<li>Draft a 2-field step 2 variant and ship it behind a flag.</li>' +
+              '<li>Keep Continue above the fold, reduce its visual weight so the form leads.</li>' +
+              '<li>Instrument per-field abandonment, then re-record the comparison and attach it here.</li>' +
+            '</ol>' +
+          '</div>' +
+          '<p class="text-[11.5px] text-slate-400">Confidence: medium · transcript-driven, 3 frames</p>';
+      }
+    },
+
+    /* ============ SUPPORT ============ */
+    support: {
+      name: "Support escalation",
+      ticket: "SUP-8841 · CSV export timeout",
+      url: "admin.acme.io/reports/export",
+      mock: function () {
+        return mockShell(this.url, '' +
+          '<div class="flex items-center justify-between">' +
+            '<span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Reports · export</span>' +
+            '<span class="text-[10px] text-slate-400">ACME workspace</span>' +
+          '</div>' +
+          '<div class="mt-2 space-y-1.5">' +
+            '<div class="flex items-center justify-between rounded border border-slate-200 bg-white px-2 py-1 text-[10px] text-slate-500"><span>January usage</span><span>4,812 rows</span></div>' +
+            '<div class="flex items-center justify-between rounded border border-slate-200 bg-white px-2 py-1 text-[10px] text-slate-500"><span>February usage</span><span>5,304 rows</span></div>' +
+            '<div class="flex items-center justify-between rounded border border-slate-200 bg-white px-2 py-1 text-[10px] text-slate-500"><span>March usage</span><span>6,190 rows</span></div>' +
+          '</div>' +
+          '<div class="relative mt-3 flex items-center justify-between rounded-lg border border-slate-200 bg-white px-2 py-1.5">' +
+            '<span class="text-[11px] text-slate-600">Export CSV</span>' +
+            '<span class="h-3 w-3 animate-spin rounded-full border-2 border-[#6d5efc] border-t-transparent"></span>' +
+            '<span class="ring-pulse pointer-events-none absolute -inset-1 rounded-xl ring-2 ring-amber-400/70"></span>' +
+          '</div>' +
+          '<div class="mt-2 rounded-md border border-rose-200 bg-rose-50 px-2 py-1.5 text-[10px] text-rose-600">504 Gateway Timeout · after 30s</div>');
+      },
+      lines: [
+        { at: 0.5, text: "Reproducing SUP-8841 on the ACME workspace as an admin." },
+        { at: 5.5, text: "Opening Reports, then Export, and picking January through March." },
+        { at: 11.0, text: "I hit Export CSV and the spinner just sits there…" },
+        { at: 17.0, text: "Thirty seconds later — 504 Gateway Timeout." },
+        { at: 22.0, text: "Works under five thousand rows, fails every time above it." },
+        { at: 27.0, text: "So the timeout is on the export worker, not the customer's browser." }
+      ],
+      moments: [
+        { at: 11.5, title: "Export triggered", note: "Date range Jan–Mar · ~16k rows requested", kind: "table" },
+        { at: 17.5, title: "Spinner at 30s", note: "No progress, no partial file, no cancel", kind: "click" },
+        { at: 22.5, title: "Row threshold", note: "Under 5k succeeds, above 5k always fails", kind: "console" }
+      ],
+      answer: function () {
+        return '' +
+          '<p>This is a server-side timeout on the export worker, not a browser problem. The 5k-row boundary in your recording makes that clear.</p>' +
+          '<div><div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">What the recording shows</div>' +
+            '<ul class="mt-1.5 space-y-1.5">' +
+              '<li>' + ts("00:11") + ' Export requested for ~16k rows across three months.</li>' +
+              '<li>' + ts("00:17") + ' No progress feedback for 30s, then a 504.</li>' +
+              '<li>' + ts("00:22") + ' Sub-5k exports succeed consistently — threshold, not flake.</li>' +
+            '</ul>' +
+          '</div>' +
+          '<div><div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Suggested reply to the customer</div>' +
+            '<p class="mt-1.5">You are hitting a known limit on large exports. As a workaround, export month by month — anything under 5,000 rows completes in a few seconds. We are moving large exports to a background job with an email delivery link.</p>' +
+          '</div>' +
+          '<p class="text-[11.5px] text-slate-400">Confidence: high · transcript + 3 frames</p>';
+      }
+    }
+  };
+
+  var AGENTS = {
+    claude: { name: "Claude Code", cmd: "/watch ./recording.arec what is broken and where?" },
+    cursor: { name: "Cursor", cmd: "@recording.arec where does this flow break?" },
+    codex: { name: "Codex CLI", cmd: "clipy context import ./recording.arec --explain" },
+    chatgpt: { name: "ChatGPT", cmd: "Attach recording.arec + frames · ask: what is broken?" }
+  };
+
+  /* ---------- elements ---------- */
+  var ticketInput = document.getElementById("ticketInput");
+  var sceneSelect = document.getElementById("sceneSelect");
+  var recordBtn = document.getElementById("recordBtn");
+  var studioPanel = document.getElementById("studioPanel");
+  var mockWrap = document.getElementById("mockWrap");
+  var transcriptList = document.getElementById("transcriptList");
+  var timerEl = document.getElementById("timerEl");
+  var progressEl = document.getElementById("progressEl");
+  var framesEl = document.getElementById("framesEl");
+  var recDot = document.getElementById("recDot");
+  var outputWrap = document.getElementById("outputWrap");
+  var momentsGrid = document.getElementById("momentsGrid");
+  var arecPre = document.getElementById("arecPre");
+  var answerBody = document.getElementById("answerBody");
+  var agentName = document.getElementById("agentName");
+  var copyBtn = document.getElementById("copyBtn");
+  var toast = document.getElementById("toast");
+  var toastText = document.getElementById("toastText");
+
+  /* ---------- state ---------- */
+  var state = {
+    scene: "bug",
+    agent: "claude",
+    recording: false,
+    done: false,
+    elapsed: 0,
+    li: 0,
+    mi: 0,
+    ticket: ""
+  };
+  var loop = null;
+  var toastTimer = null;
+
+  /* ---------- toast ---------- */
+  function showToast(msg) {
+    toastText.textContent = msg;
+    toast.classList.remove("hidden");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toast.classList.add("hidden");
+    }, 3400);
+  }
+
+  /* ---------- thumbnails ---------- */
+  function thumb(kind) {
+    function bar(w, cls) {
+      return '<div class="h-1.5 rounded ' + (cls || "bg-slate-200") + '" style="width:' + w + '%"></div>';
+    }
+    var map = {
+      cart: '<div class="space-y-1.5">' + bar(72) + bar(48) +
+        '<div class="mt-2 h-5 w-2/5 rounded border border-[#6d5efc]/40 bg-[#6d5efc]/20"></div></div>',
+      click: '<div class="space-y-1.5">' + bar(58) +
+        '<div class="relative mt-1.5 h-6 w-full rounded border border-[#6d5efc]/40 bg-[#6d5efc]/15">' +
+        '<span class="absolute inset-0 rounded ring-2 ring-rose-400/60"></span></div>' + bar(34) + '</div>',
+      console: '<div class="space-y-1.5">' + bar(84, "bg-rose-200") + bar(66, "bg-rose-200") +
+        bar(52, "bg-slate-200") + bar(38, "bg-slate-200") + '</div>',
+      card: '<div class="space-y-1.5">' + bar(56) +
+        '<div class="mt-1.5 h-5 w-3/5 rounded border border-emerald-300 bg-emerald-100"></div></div>',
+      form: '<div class="space-y-1.5">' + bar(62) + bar(46) +
+        '<div class="mt-1.5 h-4 w-full rounded border border-slate-300 bg-white"></div>' +
+        '<div class="h-4 w-2/3 rounded border border-slate-300 bg-white"></div></div>',
+      chart: '<div class="flex h-[58px] items-end gap-1.5 pt-1">' +
+        '<div class="w-3 rounded-t bg-[#6d5efc]/30" style="height:28px"></div>' +
+        '<div class="w-3 rounded-t bg-[#6d5efc]/30" style="height:22px"></div>' +
+        '<div class="w-3 rounded-t bg-[#6d5efc]/70" style="height:36px"></div>' +
+        '<div class="w-3 rounded-t bg-slate-200" style="height:10px"></div>' +
+        '<div class="w-3 rounded-t bg-slate-200" style="height:8px"></div></div>',
+      table: '<div class="space-y-1">' +
+        '<div class="h-3 w-full rounded bg-slate-200"></div>' +
+        '<div class="h-3 w-full rounded bg-slate-100"></div>' +
+        '<div class="h-3 w-full rounded bg-slate-100"></div>' +
+        '<div class="h-3 w-3/4 rounded bg-slate-100"></div></div>'
+    };
+    return '' +
+      '<div class="overflow-hidden rounded-lg border border-slate-200 bg-[#f7f7fa]">' +
+        '<div class="flex items-center gap-1 border-b border-slate-200 bg-slate-100 px-1.5 py-1">' +
+          '<span class="h-1 w-1 rounded-full bg-slate-300"></span>' +
+          '<span class="h-1 w-1 rounded-full bg-slate-300"></span>' +
+          '<span class="h-1 w-1 rounded-full bg-slate-300"></span>' +
+        '</div>' +
+        '<div class="h-[78px] p-2">' + (map[kind] || map.cart) + '</div>' +
+      '</div>';
+  }
+
+  function momentCard(m) {
+    return '' +
+      '<div class="fade-in overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">' +
+        '<div class="p-2 pb-0">' + thumb(m.kind) + '</div>' +
+        '<div class="p-3">' +
+          '<div class="flex items-center gap-2">' +
+            '<span class="mono rounded bg-[#0e1016] px-1.5 py-0.5 text-[10px] font-semibold tabular-nums text-white">' + fmt(m.at) + '</span>' +
+            '<span class="text-[10px] uppercase tracking-wider text-slate-400">frame</span>' +
+          '</div>' +
+          '<div class="mt-1.5 text-[13px] font-medium text-slate-900">' + esc(m.title) + '</div>' +
+          '<div class="mt-1 text-[11.5px] leading-snug text-slate-500">' + esc(m.note) + '</div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  /* ---------- transcript ---------- */
+  function appendLine(line) {
+    var hint = document.getElementById("emptyHint");
+    if (hint && hint.parentNode) hint.parentNode.removeChild(hint);
+    var li = document.createElement("li");
+    li.className = "fade-in flex gap-3";
+    li.innerHTML =
+      '<span class="mono w-9 shrink-0 pt-[3px] text-[11px] tabular-nums text-[#a99bff]">' + fmt(line.at) + "</span>" +
+      '<span class="text-[13px] leading-relaxed text-slate-200">' + esc(line.text) + "</span>";
+    transcriptList.appendChild(li);
+    transcriptList.scrollTop = transcriptList.scrollHeight;
+  }
+
+  /* ---------- AREC builder ---------- */
+  function buildArec() {
+    var s = SCENES[state.scene];
+    var agent = AGENTS[state.agent];
+    var out = "";
+    out += '<span class="text-slate-500"># recording.arec</span>\n';
+    out += '<span class="text-white">' + esc(state.ticket || s.ticket) + "</span>\n\n";
+    out += '<span class="text-slate-500">format 1.4 · duration 00:30 · ' + s.moments.length +
+      ' moments · ' + s.moments.length + ' frames · transcript on-device</span>\n\n';
+
+    out += '<span class="text-[#b3a8ff]">## Transcript</span>\n';
+    for (var i = 0; i < s.lines.length; i++) {
+      out += '<span class="text-[#a99bff]">' + fmt(s.lines[i].at) + "</span>  " + esc(s.lines[i].text) + "\n";
+    }
+
+    out += '\n<span class="text-[#b3a8ff]">## Key moments</span>\n';
+    for (var j = 0; j < s.moments.length; j++) {
+      var m = s.moments[j];
+      out += '\n<span class="text-white">### ' + fmt(m.at) + " · " + esc(m.title) + "</span>\n";
+      out += esc(m.note) + "\n";
+      out += '<span class="text-slate-500">frame: ' + fmt(m.at).replace(":", "-") + "-" + esc(m.kind) + ".png</span>\n";
+    }
+
+    out += '\n<span class="text-[#b3a8ff]">## Handoff</span>\n';
+    out += '<span class="text-slate-300">' + esc(agent.cmd) + "</span>\n";
+    return out;
+  }
+
+  /* ---------- output ---------- */
+  function renderOutput() {
+    var s = SCENES[state.scene];
+    momentsGrid.innerHTML = s.moments.map(momentCard).join("");
+    arecPre.innerHTML = buildArec();
+    answerBody.innerHTML = s.answer();
+    agentName.textContent = AGENTS[state.agent].name;
+  }
+
+  function setAgentChips() {
+    var chips = document.querySelectorAll(".agent-chip");
+    for (var i = 0; i < chips.length; i++) {
+      var on = chips[i].getAttribute("data-agent") === state.agent;
+      chips[i].className = "agent-chip rounded-full border px-3.5 py-1.5 text-[12.5px] font-medium transition " +
+        (on
+          ? "border-[#0e1016] bg-[#0e1016] text-white"
+          : "border-slate-300 bg-white text-slate-600 hover:border-slate-400");
+    }
+  }
+
+  /* ---------- recording loop ---------- */
+  function tick() {
+    var s = SCENES[state.scene];
+    while (state.li < s.lines.length && s.lines[state.li].at <= state.elapsed) {
+      appendLine(s.lines[state.li]);
+      state.li++;
+    }
+    while (state.mi < s.moments.length && s.moments[state.mi].at <= state.elapsed) {
+      state.mi++;
+      framesEl.textContent = state.mi + (state.mi === 1 ? " frame" : " frames");
+    }
+    timerEl.textContent = fmt(state.elapsed);
+    progressEl.style.width = Math.min(100, (state.elapsed / 30) * 100) + "%";
+  }
+
+  function startRecording() {
+    var s = SCENES[state.scene];
+    state.recording = true;
+    state.done = false;
+    state.elapsed = 0;
+    state.li = 0;
+    state.mi = 0;
+    state.ticket = (ticketInput.value || "").trim() || s.ticket;
+
+    transcriptList.innerHTML = "";
+    momentsGrid.innerHTML = "";
+    outputWrap.classList.add("hidden");
+    framesEl.textContent = "0 frames";
+    studioPanel.classList.add("recording");
+    recDot.classList.add("animate-pulse");
+    recordBtn.textContent = "■ Stop & build AREC";
+
+    tick();
+
+    if (loop) clearInterval(loop);
+    loop = setInterval(function () {
+      state.elapsed = Math.min(30, state.elapsed + 0.25);
+      tick();
+      if (state.elapsed >= 30) finishRecording();
+    }, 60);
+  }
+
+  function finishRecording() {
+    if (!state.recording) return;
+    state.recording = false;
+    if (loop) { clearInterval(loop); loop = null; }
+
+    state.elapsed = 30;
+    tick();
+
+    studioPanel.classList.remove("recording");
+    recDot.classList.remove("animate-pulse");
+    recordBtn.textContent = "● Re-record";
+    state.done = true;
+
+    renderOutput();
+    outputWrap.classList.remove("hidden");
+
+    setTimeout(function () {
+      var y = outputWrap.getBoundingClientRect().top + window.pageYOffset - 76;
+      window.scrollTo({ top: y, behavior: "smooth" });
+    }, 150);
+  }
+
+  /* ---------- events ---------- */
+  recordBtn.addEventListener("click", function () {
+    if (state.recording) finishRecording();
+    else startRecording();
+  });
+
+  sceneSelect.addEventListener("change", function () {
+    state.scene = sceneSelect.value;
+    var s = SCENES[state.scene];
+    ticketInput.value = s.ticket;
+    mockWrap.innerHTML = s.mock();
+
+    if (loop) { clearInterval(loop); loop = null; }
+    state.recording = false;
+    state.done = false;
+    state.elapsed = 0;
+    state.li = 0;
+    state.mi = 0;
+
+    studioPanel.classList.remove("recording");
+    recDot.classList.remove("animate-pulse");
+    recordBtn.textContent = "● Start recording";
+    framesEl.textContent = "0 frames";
+    timerEl.textContent = "00:00";
+    progressEl.style.width = "0%";
+    transcriptList.innerHTML =
+      '<li id="emptyHint" class="text-[13px] leading-relaxed text-slate-500">Press <span class="font-medium text-slate-300">Start recording</span> — you\'ll see the transcript build up live the way it does when you talk over a real screen.</li>';
+    outputWrap.classList.add("hidden");
+  });
+
+  ticketInput.addEventListener("input", function () {
+    state.ticket = ticketInput.value;
+    if (state.done) arecPre.innerHTML = buildArec();
+  });
+
+  var chips = document.querySelectorAll(".agent-chip");
+  for (var c = 0; c < chips.length; c++) {
+    chips[c].addEventListener("click", function () {
+      state.agent = this.getAttribute("data-agent");
+      setAgentChips();
+      if (state.done) renderOutput();
+    });
+  }
+
+  copyBtn.addEventListener("click", function () {
+    var s = SCENES[state.scene];
+    var text = "recording.arec — " + (state.ticket || s.ticket) + "\n\n## Transcript\n" +
+      s.lines.map(function (l) { return fmt(l.at) + "  " + l.text; }).join("\n") +
+      "\n\n## Key moments\n" +
+      s.moments.map(function (m) { return "### " + fmt(m.at) + " · " + m.title + "\n" + m.note; }).join("\n\n") +
+      "\n\n## Handoff\n" + AGENTS[state.agent].cmd;
+    var done = function () { showToast("Copied — sample .arec is on your clipboard."); };
+    var fail = function () { showToast("Sample only — copy is blocked in this preview."); };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fail);
+      } else {
+        fail();
+      }
+    } catch (e) {
+      fail();
+    }
+  });
+
+  var waitlistForm = document.getElementById("waitlistForm");
+  waitlistForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = (document.getElementById("emailInput").value || "").trim();
+    if (!v) { showToast("Add an email to see the confirmation state."); return; }
+    showToast("You're on the list — sample only, nothing was sent.");
+  });
+
+  var toastButtons = document.querySelectorAll("[data-toast]");
+  for (var b = 0; b < toastButtons.length; b++) {
+    toastButtons[b].addEventListener("click", function () {
+      showToast(this.getAttribute("data-toast"));
+    });
+  }
+
+  /* ---------- init ---------- */
+  state.ticket = ticketInput.value;
+  mockWrap.innerHTML = SCENES[state.scene].mock();
+  setAgentChips();
+
+})();
+</script>
+</body>
+</html>
