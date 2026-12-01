@@ -1,0 +1,81 @@
+{
+ "date": "2026-12-01",
+ "headline": "NVIDIA 驱动调参工具，一天千星真假难辨",
+ "summary_md": "**What it is.** Moth234-blip/nvidia-driver-profile-editor is a free, MIT-licensed Windows desktop app for editing NVIDIA driver profiles. You browse the profile database that ships with the driver, pick a game or application, and change settings the stock NVIDIA Control Panel usually hides: frame-rate limits, texture filtering, V-Sync behaviour, bitmask flags, and supported DLSS / Ray Reconstruction / Frame Generation overrides. Profiles can be exported and imported as `.nip` backups, and individual settings can be reset to driver defaults. Per the README, you download a zip from Releases and keep the `.exe` next to a bundled `libvlc.dll`.\n\n**Why it's taking off.** It scratches a real itch. PC tinkerers have used NVIDIA Profile Inspector for years, but that tool has a rough, dated interface. This one adds search, favourites, a bit editor, and a cleaner theme, which is exactly what people ask for in r/nvidia and DLSS-focused threads. The repo also collected around 1,000 stars within a day of creation, which is unusual enough that you should treat the traction as unverified rather than organic.\n\n**Where the product opportunity is.** Not in re-selling a better inspector. The defensible angle is safety: detect installed games, recommend known-good per-game settings, snapshot the driver profile database before every change, and offer one-click rollback. That is a paid convenience layer for people who are afraid of breaking their setup.",
+ "title_en": "NVIDIA Driver Profile Editor: A GUI for Hidden GPU Settings",
+ "tagline_en": "A free Windows GUI that exposes per-game NVIDIA driver settings, including DLSS overrides.",
+ "pick": {
+  "full_name": "Moth234-blip/nvidia-driver-profile-editor",
+  "url": "https://github.com/Moth234-blip/nvidia-driver-profile-editor",
+  "description": "Free Windows NVIDIA profile editor to customize game settings, GPU driver options, DLSS and application profiles.",
+  "license": "MIT",
+  "stars": 1056,
+  "daily_rate": 1056.0,
+  "category": "开发者工具",
+  "one_liner": "给NVIDIA显卡调游戏画质和DLSS开关的免费Windows小工具",
+  "one_liner_en": "A free Windows app to tweak NVIDIA driver game profiles, GPU settings and DLSS overrides",
+  "reason": "话题性和玩家痛点真实，但同类免费工具已多，付费天花板低；且刷星迹象明显，做内容要谨慎。",
+  "content": 6.67,
+  "startup": 6.65,
+  "final": 6.56,
+  "category_penalty": 0
+ },
+ "demo_path": "demos/2026-12-01-moth234-blip-nvidia-driver-profile-editor",
+ "top": [
+  {
+   "full_name": "Moth234-blip/nvidia-driver-profile-editor",
+   "url": "https://github.com/Moth234-blip/nvidia-driver-profile-editor",
+   "one_liner": "给NVIDIA显卡调游戏画质和DLSS开关的免费Windows小工具",
+   "reason": "话题性和玩家痛点真实，但同类免费工具已多，付费天花板低；且刷星迹象明显，做内容要谨慎。",
+   "one_liner_en": "A free Windows app to tweak NVIDIA driver game profiles, GPU settings and DLSS overrides",
+   "content": 6.67,
+   "startup": 6.65,
+   "final": 6.56,
+   "category_penalty": 0
+  },
+  {
+   "full_name": "nova3168-design/windows-gpu-frame-performance-monitor",
+   "url": "https://github.com/nova3168-design/windows-gpu-frame-performance-monitor",
+   "one_liner": "免费开源的 Windows 显卡帧率监控工具，可实时查看每一帧的卡顿",
+   "reason": "选题贴近 PC 玩家，易懂度高，但同类免费竞品强势、商业化空间小，且星标数据可疑，建议先做内容验证再谈产品。",
+   "one_liner_en": "Free open-source Windows GPU and frame-time monitor that shows stutter frame by frame",
+   "content": 6.0,
+   "startup": 6.3,
+   "final": 6.52,
+   "category_penalty": 0
+  },
+  {
+   "full_name": "alesha-pro/llm.asm",
+   "url": "https://github.com/alesha-pro/llm.asm",
+   "one_liner": "用纯汇编写的超小体积大模型推理与训练引擎",
+   "reason": "话题性和惊喜感极强，是极佳的内容素材；但受众极窄、商业变现路径模糊，更适合做爆款内容而非产品。",
+   "one_liner_en": "Run and train an LLM in pure assembly, smaller than a photo",
+   "content": 7.67,
+   "startup": 4.65,
+   "final": 6.44,
+   "category_penalty": 0
+  },
+  {
+   "full_name": "rust504/pc-game-save-backup-manager",
+   "url": "https://github.com/rust504/pc-game-save-backup-manager",
+   "one_liner": "一键备份和恢复 PC 游戏存档，换电脑、重装系统不丢进度",
+   "reason": "痛点是真实的，但目标人群付费意愿弱、免费竞品多；包装空间有（上云、跨平台、订阅），内容传播不错，商业化偏难。",
+   "one_liner_en": "Back up and restore PC game saves so you never lose progress again",
+   "content": 7.0,
+   "startup": 6.9,
+   "final": 6.41,
+   "category_penalty": 0.8
+  },
+  {
+   "full_name": "elkar116/windows-gamepad-xinput-emulator",
+   "url": "https://github.com/elkar116/windows-gamepad-xinput-emulator",
+   "one_liner": "把任意手柄、方向盘模拟成 Xbox 360 手柄的 Windows 小工具",
+   "reason": "需求真实但赛道拥挤且免费替代多，包装和变现空间有限；增长数据异常，适合做流量内容而非创业项目。",
+   "one_liner_en": "Turn any gamepad or racing wheel into an Xbox 360 controller on Windows.",
+   "content": 6.33,
+   "startup": 5.85,
+   "final": 6.29,
+   "category_penalty": 0
+  }
+ ]
+}

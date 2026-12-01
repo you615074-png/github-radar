@@ -251,6 +251,12 @@
    "full_name": "clipy-recorder/clipy",
    "category": "AI应用",
    "final": 7.49
+  },
+  {
+   "date": "2026-12-01",
+   "full_name": "Moth234-blip/nvidia-driver-profile-editor",
+   "category": "开发者工具",
+   "final": 6.56
   }
  ],
  "top": {
@@ -268,9 +274,7 @@
   "pbakaus/impeccable": "2026-11-06",
   "obra/superpowers": "2026-11-30",
   "ly05010419/MacNativeGames": "2026-11-07",
-  "thedotmack/claude-mem": "2026-10-31",
   "heydamir/unslop": "2026-11-24",
-  "jhaizhou-ops/d2r-mobile": "2026-10-31",
   "qybaihe/bla": "2026-11-11",
   "affaan-m/ECC": "2026-11-17",
   "patch-gg/pixelfx": "2026-11-01",
@@ -379,7 +383,12 @@
   "ProjectLeonida/mandy": "2026-11-29",
   "obsidianmd/obsidian-skills": "2026-11-29",
   "DeadInternetStudios/100x-engineer-skill": "2026-11-29",
-  "clipy-recorder/clipy": "2026-11-30"
+  "clipy-recorder/clipy": "2026-11-30",
+  "Moth234-blip/nvidia-driver-profile-editor": "2026-12-01",
+  "nova3168-design/windows-gpu-frame-performance-monitor": "2026-12-01",
+  "alesha-pro/llm.asm": "2026-12-01",
+  "rust504/pc-game-save-backup-manager": "2026-12-01",
+  "elkar116/windows-gamepad-xinput-emulator": "2026-12-01"
  },
  "scores": {
   "heydamir/unslop": {
@@ -470,157 +479,6 @@
      "设计系统本身难以直接向终端付费"
     ],
     "reason": "大厂官方设计系统，演示性强、话题尚可，但个人几乎无法在其上包装出差异化付费产品，商业化弱，更适合做内容而非创业。"
-   }
-  },
-  "ChromeDevTools/chrome-devtools-mcp": {
-   "date": "2026-11-23",
-   "v": 3,
-   "eval": {
-    "category": "开发者工具",
-    "one_liner": "让AI编程助手直接操控Chrome浏览器做调试和性能分析",
-    "one_liner_en": "Let AI coding agents debug and profile real Chrome pages via MCP",
-    "target_user": "美国/全球的独立开发者、前端工程师与AI编程工具重度用户（Cursor/Claude Code付费人群）",
-    "scores": {
-     "topicality": 9,
-     "accessibility": 7,
-     "wow": 8,
-     "pain": 7,
-     "packaging_room": 3,
-     "monetization": 3,
-     "license_safety": 10,
-     "demoability": 8
-    },
-    "product_idea": "在其上做前端性能体检SaaS：一键生成可分享的LCP/内存泄漏报告",
-    "demo_idea": "网页输入URL，AI自动录性能trace并高亮最慢请求与LCP瓶颈",
-    "attack_tool": false,
-    "red_flags": [
-     "Google官方项目，个人难以在其上做出差异化产品",
-     "包内默认上报使用统计到Google，商业化需说明数据处理",
-     "仅官方支持Chrome，跨浏览器兼容性受限",
-     "属于基础设施而非独立产品，包装空间小"
-    ],
-    "reason": "话题性和演示效果极强，适合做内容；但为Google官方MCP基础设施，产品化空间与收费路径都很薄。"
-   }
-  },
-  "backnotprop/plannotator": {
-   "date": "2026-11-23",
-   "v": 3,
-   "eval": {
-    "category": "开发者工具",
-    "one_liner": "给 AI 编码代理做批注和审查的本地浏览器工作台",
-    "one_liner_en": "A local browser workspace to annotate and review AI coding agents' work",
-    "target_user": "用 Claude Code / Codex 等 AI 编码代理的欧美独立开发者、小型工程团队",
-    "scores": {
-     "topicality": 9,
-     "accessibility": 6,
-     "wow": 7,
-     "pain": 8,
-     "packaging_room": 6,
-     "monetization": 6,
-     "license_safety": 9,
-     "demoability": 7
-    },
-    "product_idea": "托管版代理审阅工作台：云端同步批注、团队共享评审、按席位订阅",
-    "demo_idea": "网页里展示代理生成的方案文档，点击批注并一键回传代理，看它按意见修改",
-    "attack_tool": false,
-    "red_flags": [
-     "已有官网 plannotator.ai 和多种安装形态，开源版本身接近成品，包装空间有限",
-     "强绑定 Claude Code / Codex 等代理生态，平台规则或接口变化风险大",
-     "目标用户为开发者，付费意愿集中在团队协作，单人版难变现",
-     "依赖本地代理与本地端口，纯网页 demo 需模拟数据支撑"
-    ],
-    "reason": "切中 AI 代理'人在回路'真实痛点，话题性和增长强劲，许可证友好；但已商业化、受众偏开发者，变现要靠团队版。"
-   }
-  },
-  "vercel-labs/ui": {
-   "date": "2026-11-23",
-   "v": 3,
-   "eval": {
-    "category": "开发者工具",
-    "one_liner": "让AI代理自己写出无障碍前端组件的底层行为库",
-    "one_liner_en": "Behavior primitives that let AI agents build accessible UI components",
-    "target_user": "使用 AI 编码代理的独立开发者与小型前端团队（美国及全球英文市场）",
-    "scores": {
-     "topicality": 8,
-     "accessibility": 3,
-     "wow": 6,
-     "pain": 5,
-     "packaging_room": 4,
-     "monetization": 4,
-     "license_safety": 9,
-     "demoability": 4
-    },
-    "product_idea": "把 UI 行为库包装成给代理用的组件质量检查器，在生成代码时自动修复键盘与 ARIA 缺陷",
-    "demo_idea": "同一提示词让两个代理建下拉菜单，对比一个键盘可用、一个完全不可用",
-    "attack_tool": false,
-    "red_flags": [
-     "Vercel Labs 官方项目，属于大厂基础设施，个人在上面做差异化产品很难",
-     "目前是 beta 阶段，API 与行为可能随时变化，不适合作为产品依赖",
-     "项目本身免费开源，缺少天然的付费点",
-     "概念偏抽象，非技术用户难以看懂"
-    ],
-    "reason": "传播有话题但过于抽象，且由大厂主导、缺少包装与收费空间，更适合做内容而非产品。"
-   }
-  },
-  "Minireel/HGhub": {
-   "date": "2026-11-23",
-   "v": 3,
-   "eval": {
-    "category": "多媒体创作",
-    "one_liner": "一个靠插件接入片源的万能视频播放器",
-    "one_liner_en": "A universal video player that adds content sources via plugins",
-    "target_user": "全球想看聚合影视内容的普通用户（但项目禁止商用，几乎无法做正规付费产品）",
-    "scores": {
-     "topicality": 7,
-     "accessibility": 7,
-     "wow": 6,
-     "pain": 6,
-     "packaging_room": 3,
-     "monetization": 1,
-     "license_safety": 1,
-     "demoability": 5
-    },
-    "product_idea": "无法合法包装：许可证禁止商用，只能用只能自己做内容（评测/拆解）",
-    "demo_idea": "网页演示导入插件后聚合搜索与统一播放界面（用模拟数据）",
-    "attack_tool": false,
-    "red_flags": [
-     "PolyForm Noncommercial 1.0.0，明确禁止销售、广告、付费等一切商业用途，且作者不提供商业授权",
-     "项目本质是聚合第三方盗版影视内容的播放器壳，插件生态游走在版权灰色地带，在美国面临 DMCA 与版权诉讼风险",
-     "无内置内容源，所谓产品只是空壳，价值取决于第三方插件，无法作为合规产品售卖",
-     "早期开发阶段，仅重点支持 Windows/Android，插件协议仍在演进",
-     "README 含中文社区与国内交流渠道，主要受众偏国内市场"
-    ],
-    "reason": "传播话题性尚可但星标增长疑似刷量；许可证非商用加盗版内容生态，商业化与合规双双封死，只适合做内容吐槽，不值得做产品。"
-   }
-  },
-  "tradermonty/claude-trading-skills": {
-   "date": "2026-11-23",
-   "v": 3,
-   "eval": {
-    "category": "AI应用",
-    "one_liner": "用 Claude 帮你做市场复盘、风控和交易日志的流程工具包",
-    "one_liner_en": "Claude skills that structure your market review, risk checks and trade journal",
-    "target_user": "美国有时间压力的个人投资者、ETF/股息投资者，愿意为结构化交易流程和复盘工具付费",
-    "scores": {
-     "topicality": 8,
-     "accessibility": 7,
-     "wow": 6,
-     "pain": 6,
-     "packaging_room": 7,
-     "monetization": 6,
-     "license_safety": 10,
-     "demoability": 7
-    },
-    "product_idea": "做成网页版交易复盘工作台：上传持仓 CSV，自动生成风控姿态、交易日志和每周复盘报告",
-    "demo_idea": "前端加载虚构持仓数据，30 秒生成市场风险仪表盘和一条交易复盘摘要",
-    "attack_tool": false,
-    "red_flags": [
-     "金融投资类内容有合规风险，需免责声明，不能暗示投资建议",
-     "依赖 Anthropic Claude Skills 和第三方数据 API（FMP/Alpaca/FINVIZ），有平台与成本依赖",
-     "本质是提示词和流程清单集合，核心壁垒低，容易被复制",
-     "并非自动化交易或信号服务，付费意愿需验证"
-    ],
-    "reason": "话题性强、MIT 许可安全、包装空间不错；但壁垒低、商业化偏弱，更适合做内容而非重产品。"
    }
   },
   "ag-ui-protocol/ag-ui": {
@@ -1106,373 +964,6 @@
      "对标 IDM 的加速数据来自本地回环测试，宣传方式可能被质疑"
     ],
     "reason": "成熟且高人气，但已是完整产品、GPL 限制商业化、免费替代多，适合做内容而非做产品。"
-   }
-  },
-  "havenicec/google-qr-sms-helper": {
-   "date": "2026-11-23",
-   "v": 3,
-   "eval": {
-    "category": "开发者工具",
-    "one_liner": "Chrome 插件把 Google 强制扫码验证改回短信验证码",
-    "one_liner_en": "Chrome extension that switches Google's forced QR check back to SMS codes",
-    "target_user": "需要注册/登录 Google 账号的海外开发者、接码平台用户、被封号后重验证的用户",
-    "scores": {
-     "topicality": 8,
-     "accessibility": 8,
-     "wow": 7,
-     "pain": 7,
-     "packaging_room": 4,
-     "monetization": 2,
-     "license_safety": 9,
-     "demoability": 4
-    },
-    "product_idea": "做成 Chrome 商店一键安装的验证流程兼容助手，按次或订阅收费",
-    "demo_idea": "录屏演示二维码页一键降级到短信验证码输入框的全过程",
-    "attack_tool": false,
-    "red_flags": [
-     "核心依赖逆向 Google 内部 batchexecute RPC 和 UA 伪装，违反 Google 服务条款，随时可能失效或被封账号",
-     "本质是绕过平台风控/验证机制，属于灰产边缘，合规和上架风险极高",
-     "无法在 Chrome Web Store 或 Product Hunt 公开推广，商业化路径几乎被封死",
-     "中国作者中文 README，付费人群与目标市场不匹配"
-    ],
-    "reason": "传播性强但商业化几乎不可能，属于绕过平台风控的工具，只适合做内容不适合做产品"
-   }
-  },
-  "XinaTian/MROffice": {
-   "date": "2026-11-23",
-   "v": 3,
-   "eval": {
-    "category": "效率工具",
-    "one_liner": "浏览器里编辑 Word、Excel、PPT 的开源办公套件，内置 AI 帮你改文件",
-    "one_liner_en": "Open-source browser editors for Word, Excel and PowerPoint files, with AI that edits them for you",
-    "target_user": "需要把文档编辑器嵌进自己产品的 SaaS 开发者，以及不想用 Microsoft 365 的中小团队",
-    "scores": {
-     "topicality": 8,
-     "accessibility": 7,
-     "wow": 7,
-     "pain": 6,
-     "packaging_room": 4,
-     "monetization": 6,
-     "license_safety": 2,
-     "demoability": 7
-    },
-    "product_idea": "面向开发者的可嵌入 Office 编辑器 SDK，按用量收 API/嵌入费",
-    "demo_idea": "网页里打开一份 xlsx，让 AI 改公式和表格，实时预览改动后再确认",
-    "attack_tool": false,
-    "red_flags": [
-     "AGPL-3.0 商用嵌入有传染性风险，闭源产品几乎无法直接用",
-     "官方已运营商业站点 mroffice.ai 和 npm SDK，开源仓库更像获客入口，个人做差异化空间小",
-     "13 天 2740 星、日增 717，增长异常，需警惕刷星",
-     "Office 文件格式兼容是巨大工程量，自建维护成本极高"
-    ],
-    "reason": "AI+Office 话题性强、好演示，但官方已商业化，AGPL 又限制再包装，个人做成产品空间有限，更适合做内容拆解。"
-   }
-  },
-  "erkamyaman/safe-anything": {
-   "date": "2026-11-23",
-   "v": 3,
-   "eval": {
-    "category": "安全",
-    "one_liner": "一条命令扫出代码漏洞、泄露密钥和AI代理配置风险",
-    "one_liner_en": "One command finds vulns, leaked secrets, and risky AI agent configs in your repo",
-    "target_user": "美国/全球的中小SaaS团队与使用Claude Code/Cursor的独立开发者、DevOps工程师",
-    "scores": {
-     "topicality": 8,
-     "accessibility": 7,
-     "wow": 6,
-     "pain": 6,
-     "packaging_room": 5,
-     "monetization": 5,
-     "license_safety": 9,
-     "demoability": 7
-    },
-    "product_idea": "把CLI包装成GitHub App加网页仪表盘：PR自动评论漏洞和修复建议，按月订阅收费",
-    "demo_idea": "网页粘贴含SQL注入和泄露密钥的示例代码，30秒内标出问题行、原因和修复diff",
-    "attack_tool": false,
-    "red_flags": [
-     "安全扫描赛道已有Semgrep、Snyk、GitLeaks等成熟竞品，差异化空间窄",
-     "规则型静态扫描误报率高，检出质量未经独立验证，可信度是最大门槛",
-     "源码扫描类工具处理客户私有代码，涉及数据信任和SOC2类合规预期",
-     "Stars一天涨454、创建仅1天，热度真实性存疑，需警惕刷星"
-    ],
-    "reason": "定位清晰、MIT许可、痛点真实且可演示；但赛道拥挤、规则型扫描难建立信任壁垒，包装与变现需靠GitHub App分发和误报控制做差异化。"
-   }
-  },
-  "AFK-surf/xnulinux": {
-   "date": "2026-11-23",
-   "v": 3,
-   "eval": {
-    "category": "其他",
-    "one_liner": "把 macOS 内核塞进 Linux，让 macOS 应用和 Linux 进程同机运行",
-    "one_liner_en": "Run macOS apps natively inside Linux by loading the XNU kernel as a Linux module",
-    "target_user": "arm64 Linux 开发者和 DevOps 工程师、Apple 生态跨平台开发团队、CI/测试基础设施团队",
-    "scores": {
-     "topicality": 9,
-     "accessibility": 5,
-     "wow": 9,
-     "pain": 4,
-     "packaging_room": 5,
-     "monetization": 3,
-     "license_safety": 2,
-     "demoability": 3
-    },
-    "product_idea": "做成 arm64 Linux 上一键启动 macOS 开发环境托管服务，省去额外 Mac 硬件",
-    "demo_idea": "网页播放分屏录像：左边 macOS 桌面开 Safari，右边 SSH 进同机 Linux",
-    "attack_tool": false,
-    "red_flags": [
-     "许可证为 NOASSERTION，混入 APSL 与 GPL 模块，商业分发法律风险极高",
-     "依赖 Apple 私有安装盘与系统版权，无法合法打包分发",
-     "需要 arm64 + PAC + 16GB 内存，受众窄、安装门槛极高",
-     "README 未明确声明，但本质是跨内核互操作，稳定性与安全面存疑",
-     "三天 1800 星、日增 600，热度可疑，需警惕刷星"
-    ],
-    "reason": "技术上很炸裂，适合做爆款短视频内容；但许可混乱、依赖 Apple 版权物、受众窄，几乎无法包装成合规付费产品。"
-   }
-  },
-  "os6/nospeaker": {
-   "date": "2026-11-23",
-   "v": 3,
-   "eval": {
-    "category": "其他",
-    "one_liner": "让 MacBook 触控板用震动马达“发声”说话唱歌，不用扬声器",
-    "one_liner_en": "Make your MacBook trackpad talk and sing using its haptic motor, no speaker needed",
-    "target_user": "Mac 极客、Apple 生态爱好者、科技博主和硬件发烧友；以及想在活动或内容里做新奇演示的创作者",
-    "scores": {
-     "topicality": 8,
-     "accessibility": 8,
-     "wow": 9,
-     "pain": 3,
-     "packaging_room": 8,
-     "monetization": 3,
-     "license_safety": 10,
-     "demoability": 7
-    },
-    "product_idea": "做一个 macOS 小工具 App，把系统通知、语音提醒用触控板震动“说”出来，带可视化面板和多种声音预设",
-    "demo_idea": "网页里放一段触控板实际发声的录音配动画演示，并让用户输入一句话生成可下载的震动脚本",
-    "attack_tool": false,
-    "red_flags": [
-     "依赖未公开的私有框架 MultitouchSupport，macOS 更新可能直接失效，无法长期稳定支撑产品",
-     "核心价值是猎奇演示，音量小、音质机械，真实使用场景弱，用户难有持续付费理由",
-     "仅限 Force Touch 触控板和较新 macOS，受众被硬件条件进一步收窄",
-     "没有清晰付费人群和收费方式，商业化路径不明确"
-    ],
-    "reason": "惊艳的硬件玩法内容性强、易传播，但痛点弱、依赖私有 API、缺少可持续付费场景，更适合做爆款视频而非独立产品"
-   }
-  },
-  "imxieyi/Kernarium": {
-   "date": "2026-11-23",
-   "v": 3,
-   "eval": {
-    "category": "开发者工具",
-    "one_liner": "在 iPhone 上原生跑真实 Linux 内核，能开 Docker 和桌面",
-    "one_liner_en": "Run a real Linux kernel natively on iPhone, with Docker and desktop support",
-    "target_user": "iOS 上的开发者、极客和 homelab、自托管爱好者，以及想在手机上跑 Linux 工具的安全研究者",
-    "scores": {
-     "topicality": 8,
-     "accessibility": 6,
-     "wow": 9,
-     "pain": 5,
-     "packaging_room": 8,
-     "monetization": 4,
-     "license_safety": 4,
-     "demoability": 7
-    },
-    "product_idea": "做一款上架 App Store 的 iPhone Linux 终端应用，内置一键装好 Docker 和桌面环境",
-    "demo_idea": "网页录制 30 秒 iPhone 实机视频：开机加载内核、跑 docker ps、开一个 Linux 桌面",
-    "attack_tool": false,
-    "red_flags": [
-     "Apple 已明确以 2.5.2/1.1 条款下架同类 Android 模拟器应用，App Store 上架路径被封死，只能通过侧载安装，分销渠道受限",
-     "GPL-2.0 许可证会使闭源商业分发面临法律风险",
-     "侧载安装依赖免费的 Apple ID，7 天过期，必须用 AltStore 刷新，普通用户体验极差",
-     "项目本身偏工程 demo，商业化空间窄"
-    ],
-    "reason": "技术上很惊艳，传播性强；但苹果审核已封死 App Store 通道，GPL 许可证又限制闭源变现，因此更适合做内容而非做产品。"
-   }
-  },
-  "Meetsaini/emulator": {
-   "date": "2026-11-23",
-   "v": 3,
-   "eval": {
-    "category": "其他",
-    "one_liner": "号称能在PC上跑GTA6的模拟器，其实是空壳引流。",
-    "one_liner_en": "A supposed GTA 6 PC emulator that's really just a shell script funnel.",
-    "target_user": "不存在真实付费人群——受骗的玩家不是可持续付费客户。",
-    "scores": {
-     "topicality": 8,
-     "accessibility": 7,
-     "wow": 5,
-     "pain": 1,
-     "packaging_room": 1,
-     "monetization": 1,
-     "license_safety": 9,
-     "demoability": 1
-    },
-    "product_idea": "无可包装价值，不建议做产品。",
-    "demo_idea": "无法演示：项目并不存在核心功能。",
-    "attack_tool": true,
-    "red_flags": [
-     "虚假宣传：GTA 6 尚未发布，项目所谓的 PS5 或 PC 模拟器并不存在，只是靠热门话题引流",
-     "README 中出现了要求用户点击的“PowerShell 安装按钮”，这属于典型的恶意脚本或者安装诱导，存在巨大的安全风险",
-     "涉嫌侵犯 Rockstar 和 Take-Two 的商标与版权，而且分发渠道必然会被封禁",
-     "纯粹是蹭热点、把用户导向下载恶意脚本的骗局，根本无法做成合规的产品",
-     "代码以 HTML 为主，与所谓的模拟器功能严重不符"
-    ],
-    "reason": "这是蹭 GTA6 热点的虚假引流项目，很可能依靠 PowerShell 脚本投毒，完全没有产品化的可能，只能当作反面案例。"
-   }
-  },
-  "lenguyenkhang816792-arch/gta-6-pc-emulator": {
-   "date": "2026-11-23",
-   "v": 3,
-   "eval": {
-    "category": "其他",
-    "one_liner": "声称让 GTA 6 在 Windows 上运行，实际只是装机检查清单",
-    "one_liner_en": "Claims to bring GTA 6 to PC, but it's just a PC setup checklist",
-    "target_user": "没有明确付费人群；GTA 玩家会点进来，但不会为检查清单付费",
-    "scores": {
-     "topicality": 7,
-     "accessibility": 8,
-     "wow": 3,
-     "pain": 2,
-     "packaging_room": 2,
-     "monetization": 1,
-     "license_safety": 8,
-     "demoability": 2
-    },
-    "product_idea": "无可行产品形态：它既不是模拟器，也没有游戏，无法合法包装成产品",
-    "demo_idea": "网页演示只能展示硬件检测结果，无法演示“运行 GTA 6”，没有说服力",
-    "attack_tool": false,
-    "red_flags": [
-     "名不副实：自称 GTA 6 模拟器，实际只是 PowerShell 装机脚本和检查清单，涉嫌误导和标题党",
-     "GTA 6 尚未发布，项目承诺无法兑现，存在虚假宣传与商标侵权风险（Rockstar/Take 2）",
-     "可能是引流脚本，PowerShell 一键安装有供应链和恶意代码风险",
-     "Star 数 1 天内暴涨到 339，疑似刷 star 或营销操纵，数据不可信",
-     "README 大量空泛措辞，没有实际代码价值，属于蹭 IP 的 SEO 垃圾仓库",
-     "若宣称能分发游戏本体，则涉及盗版分发，触犯 DMCA"
-    ],
-    "reason": "蹭 GTA 6 热度的虚假项目，既非模拟器也无技术含量，只有话题性，不具备产品化和商业化价值，不建议做内容背书。"
-   }
-  },
-  "anhao/ai-pose-gallery-zh": {
-   "date": "2026-11-23",
-   "v": 3,
-   "eval": {
-    "category": "AI应用",
-    "one_liner": "中文AI绘画姿势、服装、人像参考图库，一键合成角色",
-    "one_liner_en": "A Chinese AI-art reference library for poses, outfits and portraits, with one-click character compositing",
-    "target_user": "使用 ComfyUI / Stable Diffusion 的 AI 绘画爱好者和独立创作者（全球英文兼中文社群）",
-    "scores": {
-     "topicality": 6,
-     "accessibility": 5,
-     "wow": 5,
-     "pain": 5,
-     "packaging_room": 5,
-     "monetization": 3,
-     "license_safety": 2,
-     "demoability": 6
-    },
-    "product_idea": "面向英文创作者的 AI 参考素材订阅库，加一键拼参考图导出 ControlNet 工作流",
-    "demo_idea": "网页选人像、服装、姿势三张图，实时合成拼图并生成提示词，导出 PNG",
-    "attack_tool": false,
-    "red_flags": [
-     "图片素材来自第三方作者（ギア、たきAI/CharaDB），仓库只是镜像和翻译，商用和转售权存疑",
-     "LICENSE 为 NOASSERTION，未给出明确开源许可，二次分发风险高",
-     "含 NSFW 成人向内容，美国市场需年龄门槛与合规处理",
-     "核心价值是别人的素材数据集，本质近资源列表，壁垒低",
-     "打包的是中文元数据，对美国英文市场反而是减分项"
-    ],
-    "reason": "传播尚可、演示直观，但素材版权不清、许可不明、内容为他人镜像，商业化空间被严重压缩。"
-   }
-  },
-  "NiazMorshed2007/reanimate": {
-   "date": "2026-11-23",
-   "v": 3,
-   "eval": {
-    "category": "开发者工具",
-    "one_liner": "让AI逐帧逆向网站动画，克隆到你的代码里并验证一致",
-    "one_liner_en": "A Claude Code skill that reverse-engineers any web animation and proves your copy matches",
-    "target_user": "美国/全球的前端工程师、独立开发者和设计工程师，尤其做 landing page 与官网动效的人",
-    "scores": {
-     "topicality": 8,
-     "accessibility": 6,
-     "wow": 9,
-     "pain": 7,
-     "packaging_room": 7,
-     "monetization": 5,
-     "license_safety": 9,
-     "demoability": 8
-    },
-    "product_idea": "做成网页版动效逆向工具：贴链接或录屏，生成可用的 CSS/Framer Motion 代码并给出逐帧对比",
-    "demo_idea": "左边原站动效、右边克隆件同步播放，叠加逐帧差异条和帧一致率数字",
-    "attack_tool": false,
-    "red_flags": [
-     "依赖 Claude Code 与 Bun，非 Claude 用户门槛高",
-     "粘贴他人网站动画存在版权与改头换面风险",
-     "首次安装约 250MB 依赖，Windows 未测",
-     "本质是 skill 脚本而非产品，需自建 UI 才算包装",
-     "商业化路径依赖开发者付费意愿，天花板有限"
-    ],
-    "reason": "逆向动效并逐帧自证一致是少见的亮点，传播性强；但当前形态是 skill 而非产品，收费人群窄，需包装成网页工具才有空间。"
-   }
-  },
-  "ivall/xcl": {
-   "date": "2026-11-23",
-   "v": 3,
-   "eval": {
-    "category": "其他",
-    "one_liner": "在 Windows 上直接运行 Xbox Series 主机的游戏",
-    "one_liner_en": "Run Xbox Series console games natively on your Windows PC",
-    "target_user": "美国/全球 PC 游戏玩家、复古/主机游戏爱好者、游戏保存与模拟器社区、PC 掌机用户",
-    "scores": {
-     "topicality": 9,
-     "accessibility": 8,
-     "wow": 9,
-     "pain": 7,
-     "packaging_room": 7,
-     "monetization": 4,
-     "license_safety": 4,
-     "demoability": 6
-    },
-    "product_idea": "做成一键安装的桌面应用：扫描游戏文件夹、自动配置、显示兼容性列表和性能面板",
-    "demo_idea": "网页播放《我的世界》预览版从主机版运行到可玩的对比录屏，加上着色器翻译数量实时滚动",
-    "attack_tool": false,
-    "red_flags": [
-     "GPL-2.0 许可证：如果产品闭源，就必须开源，或者要绕开这个许可",
-     "法律风险很高：需要绕过 DRM、破解主机游戏包，触及 DMCA 第 1201 条反规避条款，还可能被微软/游戏厂商起诉",
-     "商业模式不清晰：玩家不会为一个可能被下架的灰色工具长期付费",
-     "依赖用户自己合法持有主机游戏文件，传播和演示都受限",
-     "实际可用程度取决于具体游戏，兼容性列表很短"
-    ],
-    "reason": "技术上很惊艳，传播潜力大，但 GPL 许可、DMCA 反规避和主机厂商维权带来很高法律风险，商业空间也受限。"
-   }
-  },
-  "openvinotoolkit/openvino": {
-   "date": "2026-11-23",
-   "v": 3,
-   "eval": {
-    "category": "AI基础设施",
-    "one_liner": "英特尔官方开源工具，让 AI 模型在电脑 CPU 上跑得更快",
-    "one_liner_en": "Intel's open toolkit that makes AI models run faster on CPUs and GPUs",
-    "target_user": "做本地/边缘 AI 部署的开发者与集成商（Intel 硬件为主的 PC 厂商、工业视觉团队），一般不是个人付费用户",
-    "scores": {
-     "topicality": 7,
-     "accessibility": 4,
-     "wow": 4,
-     "pain": 6,
-     "packaging_room": 2,
-     "monetization": 2,
-     "license_safety": 10,
-     "demoability": 4
-    },
-    "product_idea": "给 Intel 硬件上的本地推理做一键模型转换+加速的桌面小工具，但差异化空间极小",
-    "demo_idea": "网页对比同一模型在浏览器里转换前后推理速度，但真实加速依赖本地 Intel NPU，难演示",
-    "attack_tool": false,
-    "red_flags": [
-     "英特尔大厂官方 SDK 与基础设施，个人很难在其上做差异化产品",
-     "价值高度依赖本地 Intel CPU/GPU/NPU 硬件，纯网页 demo 无法体现",
-     "安装、模型转换门槛高，但大厂已覆盖文档和工具链，包装空间小",
-     "开源免费且上游主导，商业化路径几乎不存在"
-    ],
-    "reason": "大厂官方推理优化基础设施，内容可讲但不适合做产品化，包装与商业价值都很低。"
    }
   },
   "Avaneesh-Inamdar/Stream-Tube-Desktop": {
@@ -4366,6 +3857,564 @@
      "依赖 Star Wars 与 Lucasfilm/Disney 商标及版权，商用极易收到下架函"
     ],
     "reason": "老游戏引擎维护类项目，懂的人会感兴趣但难变现、难演示，加上许可证矛盾、刷星和安全隐患等疑点，更适合当安全话题内容而非创业项目。"
+   }
+  },
+  "rowanbyte83/windows-volume-mixer": {
+   "date": "2026-12-01",
+   "v": 3,
+   "eval": {
+    "category": "效率工具",
+    "one_liner": "免费的 Windows 音量混音器，单独调节每个应用的声音",
+    "one_liner_en": "Free Windows volume mixer to control each app's audio separately",
+    "target_user": "Windows 桌面用户，尤其是游戏玩家、远程办公者，以及同时使用多台音频设备的用户",
+    "scores": {
+     "topicality": 5,
+     "accessibility": 8,
+     "wow": 4,
+     "pain": 5,
+     "packaging_room": 4,
+     "monetization": 3,
+     "license_safety": 9,
+     "demoability": 5
+    },
+    "product_idea": "做成微软商店里售价 $4.99 的托盘小工具，再增加一个付费 Pro 档以支持声音场景预设",
+    "demo_idea": "网页模拟 Windows 音量面板，拖动滑杆就能实时看到各应用音量各自变化",
+    "attack_tool": false,
+    "red_flags": [
+     "已有 EarTrumpet 等成熟免费同类产品，差异化空间小",
+     "已自带安装包和 exe，包装空间有限",
+     "首次提交即获 1112 stars，增长异常，疑似刷星",
+     "纯 Windows 桌面 WPF 应用，网页 demo 只能模拟，无法真实调音"
+    ],
+    "reason": "需求真实但被免费竞品充分满足，商业化弱；增长数据可疑，适合做选题而非做产品。"
+   }
+  },
+  "elkar116/windows-gamepad-xinput-emulator": {
+   "date": "2026-12-01",
+   "v": 3,
+   "eval": {
+    "category": "其他",
+    "one_liner": "把任意手柄、方向盘模拟成 Xbox 360 手柄的 Windows 小工具",
+    "one_liner_en": "Turn any gamepad or racing wheel into an Xbox 360 controller on Windows.",
+    "target_user": "美国/全球 PC 玩家、模拟赛车玩家、用老手柄或杂牌手柄玩只认 XInput 的游戏的用户",
+    "scores": {
+     "topicality": 6,
+     "accessibility": 8,
+     "wow": 5,
+     "pain": 6,
+     "packaging_room": 5,
+     "monetization": 4,
+     "license_safety": 9,
+     "demoability": 5
+    },
+    "product_idea": "封装成免驱一键安装的虚拟 Xbox 手柄向导，内置社区配置库",
+    "demo_idea": "网页模拟手柄映射界面，实时显示按键映射到虚拟 Xbox 手柄的效果",
+    "attack_tool": false,
+    "red_flags": [
+     "依赖虚拟手柄驱动，安装需管理员权限，易被杀软误报",
+     "README 出现过 libvlc.dll 等与核心功能无关的依赖，打包可信度存疑",
+     "竞品 x360ce、DS4Windows、JoyToKey 免费成熟，付费空间小",
+     "无主页无品牌，1 天 1105 星增长异常，需警惕刷星",
+     "Windows 桌面工具难以做成纯网页 demo，可演示性弱"
+    ],
+    "reason": "需求真实但赛道拥挤且免费替代多，包装和变现空间有限；增长数据异常，适合做流量内容而非创业项目。"
+   }
+  },
+  "rust923/windows-game-benchmark-frametime-analyzer": {
+   "date": "2026-12-01",
+   "v": 3,
+   "eval": {
+    "category": "开发者工具",
+    "one_liner": "免费 Windows 游戏帧率与帧时间分析工具，带游戏内悬浮窗",
+    "one_liner_en": "Free Windows FPS and frametime analyzer with in-game overlay for game benchmarking",
+    "target_user": "美国/全球 PC 游戏玩家、硬件评测 YouTuber、装机发烧友、游戏开发性能测试人员",
+    "scores": {
+     "topicality": 7,
+     "accessibility": 8,
+     "wow": 5,
+     "pain": 6,
+     "packaging_room": 3,
+     "monetization": 4,
+     "license_safety": 9,
+     "demoability": 3
+    },
+    "product_idea": "把命令行 PresentMon 数据变成一键录制、图形化对比和可分享的评测截图，做成游戏玩家版性能仪表盘。",
+    "demo_idea": "网页模拟两条帧时间曲线：平均 FPS 相同但 1% low 差距巨大，直观看到卡顿差异。",
+    "attack_tool": false,
+    "red_flags": [
+     "项目刚创建 1 天、star 增长异常（1089/天），疑似刷星，可信度需核实",
+     "本质是 PresentMon + 现成开源组件（libvlc 等）的桌面封装，技术护城河低",
+     "依赖 Windows + .NET 10 桌面环境，纯网页 demo 无法还原核心价值",
+     "英文市场已有 CapFrameX、MSI Afterburner/RTSS、NVIDIA/AMD 官方工具，竞品强势且免费",
+     "README 提到 BENCHLAB service integration，可能依赖第三方服务"
+    ],
+    "reason": "痛点真实但赛道拥挤，免费竞品成熟，包装空间和商业化都有限；适合做内容而非产品。"
+   }
+  },
+  "vigil-47/unified-game-library-launcher": {
+   "date": "2026-12-01",
+   "v": 3,
+   "eval": {
+    "category": "生活娱乐",
+    "one_liner": "把Steam、模拟器等所有游戏收进一个开源的Windows游戏库",
+    "one_liner_en": "One open-source Windows launcher for all your PC and emulated games",
+    "target_user": "重度PC玩家、模拟器玩家，特别是拥有多平台游戏库的美国玩家",
+    "scores": {
+     "topicality": 5,
+     "accessibility": 8,
+     "wow": 4,
+     "pain": 6,
+     "packaging_room": 3,
+     "monetization": 3,
+     "license_safety": 9,
+     "demoability": 6
+    },
+    "product_idea": "做成一款带云同步、自动抓取封面和多平台一键导入的付费桌面游戏库",
+    "demo_idea": "在同一页面里自动扫描三个平台的游戏，统一展示封面，点一下就能启动",
+    "attack_tool": false,
+    "red_flags": [
+     "仅支持Windows，由WPF实现，无法做成纯网页Demo",
+     "Playnite、GOG Galaxy、LaunchBox等成熟免费竞品占据市场，差异化空间小",
+     "项目创建仅1天，Stars增长异常，可能是刷量，真实维护存疑",
+     "安装方式只是解压zip并依赖libvlc，产品化门槛低，但用户付费意愿也低"
+    ],
+    "reason": "概念好懂、MIT友好，但赛道已被免费强竞品占领，用户付费意愿弱，项目创建时间与Star增长的异常也值得警惕，内容价值大于产品价值。"
+   }
+  },
+  "Dusk4906/heroes3-open-source-game-engine": {
+   "date": "2026-12-01",
+   "v": 3,
+   "eval": {
+    "category": "生活娱乐",
+    "one_liner": "免费开源引擎，让经典《英雄无敌3》在现代电脑和手机上跑起来",
+    "one_liner_en": "A free open-source engine that runs Heroes of Might and Magic III on modern devices",
+    "target_user": "美国/全球的 HoMM3 老玩家和复古回合制策略游戏爱好者（30-50 岁，Steam/GOG 付费习惯好）",
+    "scores": {
+     "topicality": 6,
+     "accessibility": 8,
+     "wow": 5,
+     "pain": 4,
+     "packaging_room": 5,
+     "monetization": 3,
+     "license_safety": 9,
+     "demoability": 4
+    },
+    "product_idea": "做成一键安装的跨平台启动器，自动导入玩家自己合法拥有的游戏数据，手机上也能玩",
+    "demo_idea": "网页录屏展示同一存档在桌面和手机上无缝运行、画面放大后的战斗场景",
+    "attack_tool": false,
+    "red_flags": [
+     "仓库创建仅 1 天却已有 1090 star，增速异常，疑似刷星或刚改名搬运，真实性和维护意愿要核实",
+     "引擎本身不含游戏素材，必须用户自备受版权保护的《英雄无敌3》原版数据，商业化极易撞上 Ubisoft 版权",
+     "无官方主页、无社区历史，发布包带 libvlc.dll，来路不明的预编译二进制有供应链风险",
+     "游戏引擎类项目已有成熟开源同类（如 VCMI），差异化空间窄，付费意愿弱"
+    ],
+    "reason": "情怀足、易懂，但版权依赖致命，难直接变现，只适合做情怀话题内容而非产品。"
+   }
+  },
+  "pixel273594/dungeon-keeper-open-source-rts": {
+   "date": "2026-12-01",
+   "v": 3,
+   "eval": {
+    "category": "生活娱乐",
+    "one_liner": "经典地牢经营游戏《地下城守护者》的开源重制版",
+    "one_liner_en": "An open-source remake of the classic dungeon management game Dungeon Keeper.",
+    "target_user": "美国及全球的 30-45 岁怀旧 RTS 玩家、Dungeon Keeper 老粉丝、复古游戏 mod 社区",
+    "scores": {
+     "topicality": 6,
+     "accessibility": 7,
+     "wow": 5,
+     "pain": 5,
+     "packaging_room": 4,
+     "monetization": 5,
+     "license_safety": 9,
+     "demoability": 3
+    },
+    "product_idea": "把它做成 Windows 和 Steam 上的一键安装整合包，预置兼容的原版素材，并加入创意工坊",
+    "demo_idea": "网页播放 30 秒游戏实录：挖地建地牢、招募怪物、击退英雄",
+    "attack_tool": false,
+    "red_flags": [
+     "必须先拥有正版原版游戏数据才能玩，不能直接分发",
+     "本质是粉丝重制项目，受原 IP 版权与商标限制，商业化受限",
+     "类似项目已有 Dungeon Keeper FX 社区版，名称和功能高度重合，存在归属争议",
+     "C 语言老引擎，难以做成纯 Web demo",
+     "仓库刚创建 1 天、star 数异常暴涨，真实性存疑"
+    ],
+    "reason": "怀旧情怀尚可，但依赖原版游戏数据、受 IP 限制，商业化空间小，也不适合做网页 demo，内容价值大于产品价值"
+   }
+  },
+  "rust504/pc-game-save-backup-manager": {
+   "date": "2026-12-01",
+   "v": 3,
+   "eval": {
+    "category": "效率工具",
+    "one_liner": "一键备份和恢复 PC 游戏存档，换电脑、重装系统不丢进度",
+    "one_liner_en": "Back up and restore PC game saves so you never lose progress again",
+    "target_user": "Steam/Epic 重度玩家、Steam Deck 用户、喜欢折腾 mod 和重装系统的美国 PC 玩家",
+    "scores": {
+     "topicality": 7,
+     "accessibility": 8,
+     "wow": 6,
+     "pain": 7,
+     "packaging_room": 7,
+     "monetization": 5,
+     "license_safety": 9,
+     "demoability": 7
+    },
+    "product_idea": "做一个跨平台游戏存档云备份订阅，自动检测存档位置、版本化存档、一键回滚",
+    "demo_idea": "网页模拟 Steam 游戏列表，点「备份」后展示存档文件快照，再点「恢复」回滚到上一版本",
+    "attack_tool": false,
+    "red_flags": [
+     "游戏存档路径检测依赖社区数据库，维护成本高且容易失效",
+     "Windows 桌面应用，网页演示只能模拟，无法真机体验",
+     "免费开源且同类免费工具多（如 Ludusavi、GameSave Manager），付费意愿存疑",
+     "README 提到 libvlc.dll 但未说明用途，打包略显粗糙",
+     "创建仅 1 天即 1000+ stars，增长异常，需警惕刷星或营销操作"
+    ],
+    "reason": "痛点是真实的，但目标人群付费意愿弱、免费竞品多；包装空间有（上云、跨平台、订阅），内容传播不错，商业化偏难。"
+   }
+  },
+  "QuixiAI/nvdriver": {
+   "date": "2026-12-01",
+   "v": 3,
+   "eval": {
+    "category": "AI基础设施",
+    "one_liner": "可替代英伟达闭源驱动的开源 Linux 显卡驱动，解锁被锁住的性能",
+    "one_liner_en": "An open-source Linux driver for NVIDIA GPUs that unlocks locked-away performance",
+    "target_user": "跑 CUDA 训练的 AI 实验室、云 GPU 服务商、算力租赁公司和做 GPU 虚拟化的基础设施团队",
+    "scores": {
+     "topicality": 9,
+     "accessibility": 5,
+     "wow": 9,
+     "pain": 6,
+     "packaging_room": 4,
+     "monetization": 4,
+     "license_safety": 9,
+     "demoability": 2
+    },
+    "product_idea": "做企业级 GPU 驱动托管面板：一键部署，带性能监控、合规审计和商用授权",
+    "demo_idea": "网页用数据看板对比官方驱动与开源驱动在 V100 上的带宽和 tok/s 数字，并模拟 nvidia-smi 实时读数",
+    "attack_tool": false,
+    "red_flags": [
+     "项目仅 3 天、2569 星且日增 1234，涨星异常，真实性存疑",
+     "解锁 NVIDIA 软件锁定、挖掘卡和 vGPU 功能，可能违反 NVIDIA 驱动 EULA，在美国面临法律与供应链风险",
+     "超频 HBM、改 ECC 等操作威胁硬件稳定性和保修，企业客户不敢用",
+     "CUDA 生态强绑定 NVIDIA，驱动每代架构都要跟进，长期维护成本极高",
+     "目标用户窄且技术能力强，付费意愿低，包装空间有限",
+     "需要真实多卡 GPU 硬件才能演示，纯网页 demo 展示力弱"
+    ],
+    "reason": "话题性和震撼感强，但法律风险高、目标用户窄、难做轻量产品化，更适合做内容而非生意。"
+   }
+  },
+  "Dev0518-eng/bee-swarm-macro-windows": {
+   "date": "2026-12-01",
+   "v": 3,
+   "eval": {
+    "category": "其他",
+    "one_liner": "一个在 Roblox 游戏里自动刷蜜蜂的 Windows 脚本工具",
+    "one_liner_en": "A free Windows macro that automates farming in the Roblox game Bee Swarm Simulator.",
+    "target_user": "玩 Roblox Bee Swarm Simulator 的青少年玩家，需要反复刷资源但不想手动操作",
+    "scores": {
+     "topicality": 5,
+     "accessibility": 7,
+     "wow": 3,
+     "pain": 3,
+     "packaging_room": 4,
+     "monetization": 2,
+     "license_safety": 9,
+     "demoability": 6
+    },
+    "product_idea": "做一个带云同步、模版市场和多游戏支持的自动挂机管理面板，订阅制收费。",
+    "demo_idea": "网页里播放游戏录制视频加模拟按键覆盖层，直观展示自动刷蜜蜂的路径。",
+    "attack_tool": false,
+    "red_flags": [
+     "违反 Roblox 服务条款，有封号风险，属于不鼓励的游戏作弊工具",
+     "1天1086星且每天增长1086，强烈疑似刷星或营销操作，数据可信度低",
+     "目标用户是未成年玩家，付费能力弱，COPPA 相关风险",
+     "商业模式脆弱：与游戏公司对抗必然导致持续兼容维护，随时可能被下架或法律函",
+     "同赛道已有大量免费 macro（Natro Macro 等），付费差异化空间极小"
+    ],
+    "reason": "典型游戏外挂脚本，违反平台条款、用户无付费能力、数据疑似刷星，内容可以蹭热度但绝不适合包装成付费产品。"
+   }
+  },
+  "nova3168-design/windows-gpu-frame-performance-monitor": {
+   "date": "2026-12-01",
+   "v": 3,
+   "eval": {
+    "category": "开发者工具",
+    "one_liner": "免费开源的 Windows 显卡帧率监控工具，可实时查看每一帧的卡顿",
+    "one_liner_en": "Free open-source Windows GPU and frame-time monitor that shows stutter frame by frame",
+    "target_user": "PC 游戏玩家、装机与超频爱好者、游戏开发者及图形工程师",
+    "scores": {
+     "topicality": 6,
+     "accessibility": 7,
+     "wow": 5,
+     "pain": 6,
+     "packaging_room": 6,
+     "monetization": 4,
+     "license_safety": 10,
+     "demoability": 6
+    },
+    "product_idea": "做成一键安装的 Windows 游戏性能分析器，自动生成卡顿报告并给出调优建议",
+    "demo_idea": "网页模拟一段帧时间曲线，实时标出长帧卡顿，并与平均 FPS 做对比",
+    "attack_tool": false,
+    "red_flags": [
+     "创建仅 1 天却已有 1085 stars，增长曲线疑似刷量，项目真实性存疑",
+     "README 中提及 libvlc.dll，暗示成分可疑，发布包安全性需核验",
+     "需要安装 Windows 原生 exe，用户在安全上信任门槛高",
+     "免费工具竞品极多（MSI Afterburner、CapFrameX、PresentMon、NVIDIA/AMD 自带），付费意愿低",
+     "功能描述非常宽泛，缺乏实测截图与数据，成熟度难判断"
+    ],
+    "reason": "选题贴近 PC 玩家，易懂度高，但同类免费竞品强势、商业化空间小，且星标数据可疑，建议先做内容验证再谈产品。"
+   }
+  },
+  "zero3664/steam-library-manager": {
+   "date": "2026-12-01",
+   "v": 3,
+   "eval": {
+    "category": "开发者工具",
+    "one_liner": "一个把模拟器游戏批量导入 Steam 并自动配封面的 Windows 工具",
+    "one_liner_en": "Bulk import emulator ROMs into Steam with automatic artwork",
+    "target_user": "美国/全球的复古游戏玩家、Steam Deck 用户、拥有大量 ROM 收藏的 PC 玩家",
+    "scores": {
+     "topicality": 6,
+     "accessibility": 8,
+     "wow": 5,
+     "pain": 6,
+     "packaging_room": 4,
+     "monetization": 4,
+     "license_safety": 10,
+     "demoability": 5
+    },
+    "product_idea": "做成带自动元数据与封面的果味一键导入器，卖一次性买断",
+    "demo_idea": "网页模拟扫描一个 ROM 文件夹，动画展示批量生成 Steam 快捷方式和封面",
+    "attack_tool": false,
+    "red_flags": [
+     "仓库才创建 1 天，Star 却一下涨了 1076，Star 数据不可信",
+     "和 Steam ROM Manager 这类成熟开源工具几乎重合，差异化空间小",
+     "可能涉及 ROM 版权和模拟器合法性的灰色地带",
+     "只支持 Windows、依赖本地桌面，很难做成纯网页 demo",
+     "只有 1 天历史，代码质量和真实维护情况没法验证"
+    ],
+    "reason": "传播不错，MIT 授权也干净，但同类开源替代品已经很多，变现难，Star 增长也可疑。"
+   }
+  },
+  "flux-3073/lua-code-formatter-windows": {
+   "date": "2026-12-01",
+   "v": 3,
+   "eval": {
+    "category": "开发者工具",
+    "one_liner": "Windows 上给 Lua 和 Roblox Luau 代码一键排版的桌面小工具",
+    "one_liner_en": "A free Windows desktop app that auto-formats Lua and Roblox Luau code with one click.",
+    "target_user": "Roblox 独立开发者、FiveM 服务器脚本作者、小型 Lua 游戏团队（美国/全球）",
+    "scores": {
+     "topicality": 4,
+     "accessibility": 7,
+     "wow": 3,
+     "pain": 4,
+     "packaging_room": 4,
+     "monetization": 4,
+     "license_safety": 9,
+     "demoability": 7
+    },
+    "product_idea": "面向 Roblox/FiveM 创作者的在线 Luau 格式化与风格检查网页，免安装、可接 CI。",
+    "demo_idea": "网页左右分栏贴一段乱格式 Luau，点一键格式化实时对比，再展示批量上传多文件。",
+    "attack_tool": false,
+    "red_flags": [
+     "核心能力其实是 StyLua 等成熟开源格式化器的 GUI 壳，差异化有限",
+     "仅 Windows 桌面 + 文件夹里混入 libvlc.dll，来源可疑、打包不规范",
+     "仓库 1 天涨 1081 星、版本号直接 4.2.2，存在刷星/重新上传嫌疑",
+     "编辑器内置格式化、pre-commit 钩子和 CI 已免费覆盖大部分场景，付费意愿弱",
+     "免费开源且无服务器成本，几乎没有可收费的护城河"
+    ],
+    "reason": "痛点窄、本质是现成格式化器的桌面壳，免费替代品多、付费意愿低；仅适合做轻量内容，产品化空间小。"
+   }
+  },
+  "Moth234-blip/nvidia-driver-profile-editor": {
+   "date": "2026-12-01",
+   "v": 3,
+   "eval": {
+    "category": "开发者工具",
+    "one_liner": "给NVIDIA显卡调游戏画质和DLSS开关的免费Windows小工具",
+    "one_liner_en": "A free Windows app to tweak NVIDIA driver game profiles, GPU settings and DLSS overrides",
+    "target_user": "美国/全球的PC游戏玩家、装机爱好者和超频玩家（18-35岁男性为主，愿意为画质和帧数折腾）",
+    "scores": {
+     "topicality": 7,
+     "accessibility": 7,
+     "wow": 6,
+     "pain": 7,
+     "packaging_room": 7,
+     "monetization": 4,
+     "license_safety": 9,
+     "demoability": 4
+    },
+    "product_idea": "做成PC玩家一键优化工具：自动检测游戏并推荐安全驱动配置，含备份和一键回滚",
+    "demo_idea": "网页模拟NVIDIA控制面板加DLSS开关，前后对比帧数数字变化",
+    "attack_tool": false,
+    "red_flags": [
+     "项目仅创建1天就已有1056 star，增长曲线异常，疑似刷星或营销操作",
+     "需调用未公开的NVIDIA驱动接口，驱动更新可能随时失效，法律上也有风险",
+     "依赖libvlc.dll等第三方二进制，安全性和供应链来源不透明",
+     "市场已有NVIDIA Profile Inspector等免费同类工具，付费意愿低",
+     "属于小众爱好者工具，商业化空间狭窄"
+    ],
+    "reason": "话题性和玩家痛点真实，但同类免费工具已多，付费天花板低；且刷星迹象明显，做内容要谨慎。"
+   }
+  },
+  "Lab27682/rimworld-mod-manager-windows": {
+   "date": "2026-12-01",
+   "v": 3,
+   "eval": {
+    "category": "生活娱乐",
+    "one_liner": "帮《边缘世界》玩家自动排好模组顺序的免费桌面工具",
+    "one_liner_en": "A free Windows app that auto-sorts RimWorld mods and fixes load orders for you.",
+    "target_user": "美国及全球重度 RimWorld 模组玩家（Steam 上订阅几十上百个 mod 的人），以及想省事的模组整合包作者",
+    "scores": {
+     "topicality": 4,
+     "accessibility": 7,
+     "wow": 3,
+     "pain": 5,
+     "packaging_room": 5,
+     "monetization": 3,
+     "license_safety": 9,
+     "demoability": 4
+    },
+    "product_idea": "做成 RimWorld 模组整合包托管与一键同步服务，按订阅收费",
+    "demo_idea": "网页上传模组列表，30 秒自动排出加载顺序并标出冲突",
+    "attack_tool": false,
+    "red_flags": [
+     "仓库仅创建 1 天即 1056 star，增长曲线异常，疑似刷star或搬运，需核实真实性",
+     "自称支持 Linux/macOS 但交付物是 Windows exe + libvlc.dll，描述与实现不一致，并含第三方二进制风险",
+     "垂直单一游戏工具，受众天花板低，已有 RimSort、Mod Manager 等成熟英文竞品",
+     "商业化空间窄：玩家习惯免费工具，付费意愿低",
+     "Python 打包 exe 易被 SmartScreen 拦截，分发信任成本高"
+    ],
+    "reason": "垂直游戏工具，人群精准但盘子小、竞品成熟、付费难；star异常需核实，内容话题性一般，包装空间有限。"
+   }
+  },
+  "onyx-411/discord-rich-presence-windows": {
+   "date": "2026-12-01",
+   "v": 3,
+   "eval": {
+    "category": "效率工具",
+    "one_liner": "把你的浏览器和音乐动态自动显示在 Discord 个人主页上",
+    "one_liner_en": "Show what you're browsing, watching or listening to on your Discord profile automatically",
+    "target_user": "美国及全球重度 Discord 用户、游戏玩家和流媒体内容创作者",
+    "scores": {
+     "topicality": 6,
+     "accessibility": 9,
+     "wow": 5,
+     "pain": 5,
+     "packaging_room": 5,
+     "monetization": 3,
+     "license_safety": 9,
+     "demoability": 7
+    },
+    "product_idea": "做成免安装的一键设置桌面小工具，加订阅制的自定义状态主题和网站活动库",
+    "demo_idea": "网页模拟 Discord 卡片，用户点不同网站标签，实时显示状态从看视频切到听歌",
+    "attack_tool": false,
+    "red_flags": [
+     "仅支持 Windows，跨平台覆盖受限",
+     "依赖 Discord 客户端和浏览器扩展的配合，链路较长",
+     "核心功能与 Discord 自带状态及 PreMiD 等免费竞品高度重叠，付费意愿低",
+     "创建仅 1 天、stars 异常暴涨，热度真实性存疑",
+     "浏览器活动抓取涉及隐私，需注意美国各州隐私法和 GDPR/PDPA",
+     "未上架应用商店，且无官方主页，品牌信任度低"
+    ],
+    "reason": "易懂易演示，但功能与免费的 PreMiD 重叠，商业化空间小，更适合做内容而非产品。"
+   }
+  },
+  "Wangdev0/ebti": {
+   "date": "2026-12-01",
+   "v": 3,
+   "eval": {
+    "category": "数据分析",
+    "one_liner": "把链上交易和券商记录统一成一句可验证的人话",
+    "one_liner_en": "Turn on-chain trades and brokerage files into one verifiable plain-language record",
+    "target_user": "美国的加密散户、DeFi 交易者、加密分析师和链上数据研究者",
+    "scores": {
+     "topicality": 7,
+     "accessibility": 6,
+     "wow": 5,
+     "pain": 4,
+     "packaging_room": 7,
+     "monetization": 3,
+     "license_safety": 9,
+     "demoability": 6
+    },
+    "product_idea": "做成网页版交易与链上活动归一化记录台，上传 CSV 并连接钱包，自动生成可验证的可读流水",
+    "demo_idea": "网页上导入 Solana、Robinhood 和 CSV 三份样例，实时输出统一事件句和哈希校验通过",
+    "attack_tool": false,
+    "red_flags": [
+     "加密 / 投机主题，属于扣分信号，付费人群窄",
+     "Robinhood Chain、Solana token 地址等信息真实性和项目可信度存疑",
+     "创建仅 1 天、star 增长 1049 且全部来自近期，刷星嫌疑大",
+     "verify 只校验自身哈希，不重新验证链上来源，宣传的 proof 价值被夸大",
+     "核心仍是命令行工具，用户价值偏小众"
+    ],
+    "reason": "概念清晰、MIT 许可干净、可包装成网页流水工具；但加密主题、付费意愿弱、刷星可疑，内容热度有限"
+   }
+  },
+  "helix398/discord-desktop-client": {
+   "date": "2026-12-01",
+   "v": 3,
+   "eval": {
+    "category": "生活娱乐",
+    "one_liner": "带插件和全局快捷键的第三方 Discord 桌面客户端",
+    "one_liner_en": "A free open-source Discord desktop client with plugins and global hotkeys",
+    "target_user": "美国及全球重度 Discord 用户、游戏玩家、主播和注重隐私的桌面用户",
+    "scores": {
+     "topicality": 6,
+     "accessibility": 7,
+     "wow": 4,
+     "pain": 4,
+     "packaging_room": 3,
+     "monetization": 2,
+     "license_safety": 9,
+     "demoability": 5
+    },
+    "product_idea": "在 Vencord 生态里做主题和插件商店，靠订阅变现",
+    "demo_idea": "网页模拟 Discord 界面，点一下切换主题并演示全局按键触发静音",
+    "attack_tool": false,
+    "red_flags": [
+     "仓库才创建 1 天就涨 981 星，明显是刷量，可信度存疑",
+     "第三方 Discord 客户端违反 Discord 服务条款，账号有被封风险",
+     "README 含糊，安装包里夹带 libvlc.dll 这类二进制文件，有供应链或恶意软件风险",
+     "核心功能依赖 Vencord 上游，自己几乎没有差异化",
+     "没有主页也看不到可验证的产品化路径，商业化空间很小"
+    ],
+    "reason": "刷量痕迹明显，产品只是 Discord 的封装，还违反平台规则；话题有但不适合做产品。"
+   }
+  },
+  "Rust517-hash/discord-client-customizer": {
+   "date": "2026-12-01",
+   "v": 3,
+   "eval": {
+    "category": "效率工具",
+    "one_liner": "给 Discord 桌面版换主题、装插件的 Windows 美化工具",
+    "one_liner_en": "Customize your Discord desktop with themes and plugins on Windows",
+    "target_user": "重度 Discord 用户、游戏玩家、想要个性化界面的年轻 Windows 用户",
+    "scores": {
+     "topicality": 6,
+     "accessibility": 8,
+     "wow": 6,
+     "pain": 5,
+     "packaging_room": 6,
+     "monetization": 3,
+     "license_safety": 9,
+     "demoability": 7
+    },
+    "product_idea": "做成一键安装的 Discord 主题商店，内置精选主题和插件，订阅制更新维护",
+    "demo_idea": "网页里左右对比默认 Discord 和美化后的界面，拖动切换主题颜色和布局",
+    "attack_tool": false,
+    "red_flags": [
+     "直接修改 Discord 客户端违反其服务条款，有账号封禁风险",
+     "分发 exe 且要求保留 libvlc.dll，存在捆绑恶意软件和供应链风险嫌疑",
+     "创建仅 1 天却 960 stars、每天近 960 增长，star 数疑似刷量",
+     "恶意插件可窃取 Discord token，安全责任大",
+     "依赖 Discord 频繁更新，维护成本高且不稳定",
+     "变现极难：用户习惯免费主题，BetterDiscord 等免费竞品已占据市场"
+    ],
+    "reason": "易懂好演示但违反 Discord 条款、安全与封号风险高，免费竞品成熟，变现和合规都难支撑成产品。"
    }
   }
  }

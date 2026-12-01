@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FrameForge — One-click NVIDIA profiles</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root { color-scheme: dark; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { background:#0b0e11; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+
+  .seg {
+    border-radius: .5rem;
+    padding: .55rem .25rem;
+    font-size: .75rem;
+    line-height: 1;
+    color: rgba(255,255,255,.55);
+    transition: background .15s, color .15s;
+    white-space: nowrap;
+  }
+  .seg:hover { color: #fff; background: rgba(255,255,255,.06); }
+  .seg.is-active { background:#76b900; color:#0b0e11; font-weight:700; }
+  .seg.is-active:hover { background:#76b900; }
+
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 42px;
+    height: 24px;
+    border-radius: 999px;
+    background: #2a3238;
+    transition: background .18s;
+  }
+  .knob {
+    position: absolute;
+    top: 3px; left: 3px;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform .18s;
+  }
+  [data-on="true"] .switch { background:#76b900; }
+  [data-on="true"] .knob { transform: translateX(18px); }
+
+  select.appearance {
+    -webkit-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237c8790' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right .75rem center;
+    background-size: 1rem 1rem;
+    padding-right: 2.25rem;
+  }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: #1e262c;
+    outline: none;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: #76b900;
+    border: 3px solid #0b0e11;
+    box-shadow: 0 0 0 1px #76b900;
+    cursor: pointer;
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 16px; height: 16px;
+    border: 3px solid #0b0e11;
+    border-radius: 50%;
+    background: #76b900;
+    cursor: pointer;
+  }
+  input[type="range"]::-moz-range-track {
+    height: 6px; border-radius: 999px; background: #1e262c;
+  }
+
+  .grid-fade {
+    background-image: radial-gradient(circle at 50% 0%, rgba(118,185,0,.10), transparent 60%);
+  }
+</style>
+</head>
+<body class="text-white antialiased">
+
+<!-- Header -->
+<header class="sticky top-0 z-40 border-b border-white/5 bg-[#0b0e11]/85 backdrop-blur">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
+    <a href="#top" class="flex items-center gap-2.5">
+      <span class="grid h-8 w-8 place-items-center rounded-lg bg-[#76b900] text-sm font-black text-[#0b0e11]">F</span>
+      <span class="text-[15px] font-bold tracking-tight">FrameForge</span>
+    </a>
+    <nav class="hidden items-center gap-7 text-sm text-white/55 md:flex">
+      <a href="#studio" class="transition hover:text-white">Studio</a>
+      <a href="#scenarios" class="transition hover:text-white">Use cases</a>
+      <a href="#pricing" class="transition hover:text-white">Pricing</a>
+    </nav>
+    <a href="#pricing" class="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium transition hover:bg-white/10 sm:text-sm">Join waitlist</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="grid-fade">
+    <div class="mx-auto max-w-6xl px-5 pb-4 pt-12 sm:pt-16">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[11px] text-white/60">
+          <span class="h-1.5 w-1.5 rounded-full bg-[#76b900]"></span>
+          Built on the open-source NVIDIA Driver Profile Inspector &middot; MIT
+        </div>
+        <h1 class="mt-5 text-4xl font-black leading-[1.05] tracking-tight sm:text-6xl">
+          One-click NVIDIA profiles.<br>
+          <span class="text-[#76b900]">More frames, zero guesswork.</span>
+        </h1>
+        <p class="mt-5 max-w-xl text-base leading-relaxed text-white/55 sm:text-lg">
+          FrameForge detects your game, recommends a safe driver profile for your GPU, and shows you
+          every change before it applies anything. Each tweak is backed up and reversible in one click.
+        </p>
+        <div class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-white/35">
+          <span>Windows 10 / 11</span><span class="text-white/15">·</span>
+          <span>No command line</span><span class="text-white/15">·</span>
+          <span>Free &amp; open source</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Studio (core interaction) -->
+  <section id="studio" class="mx-auto max-w-6xl px-5 py-10">
+    <div class="grid gap-5 lg:grid-cols-5">
+
+      <!-- Controls -->
+      <div class="rounded-2xl border border-white/10 bg-[#10151a] p-5 sm:p-6 lg:col-span-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-semibold tracking-wide text-white/80">Tune a profile</h2>
+          <span class="rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white/40">Sample data</span>
+        </div>
+
+        <div class="mt-5 grid gap-4 sm:grid-cols-2">
+          <label class="block">
+            <span class="mb-1.5 block text-[11px] font-medium uppercase tracking-wider text-white/35">Game profile</span>
+            <select id="gameSel" class="appearance w-full rounded-lg border border-white/10 bg-[#0b0e11] px-3 py-2.5 text-sm text-white outline-none transition focus:border-[#76b900]"></select>
+          </label>
+          <label class="block">
+            <span class="mb-1.5 block text-[11px] font-medium uppercase tracking-wider text-white/35">Graphics card</span>
+            <select id="gpuSel" class="appearance w-full rounded-lg border border-white/10 bg-[#0b0e11] px-3 py-2.5 text-sm text-white outline-none transition focus:border-[#76b900]"></select>
+          </label>
+        </div>
+
+        <div class="mt-5">
+          <span class="mb-1.5 block text-[11px] font-medium uppercase tracking-wider text-white/35">Resolution</span>
+          <div id="resSeg" class="grid grid-cols-3 gap-1 rounded-lg border border-white/10 bg-[#0b0e11] p-1"></div>
+        </div>
+
+        <div class="mt-5">
+          <div class="mb-1.5 flex items-center justify-between">
+            <span class="text-[11px] font-medium uppercase tracking-wider text-white/35">DLSS override</span>
+            <span class="text-[10px] text-white/25">driver entry 0x00A2F11C</span>
+          </div>
+          <div id="dlssSeg" class="grid grid-cols-3 gap-1 rounded-lg border border-white/10 bg-[#0b0e11] p-1 sm:grid-cols-5"></div>
+        </div>
+
+        <div class="mt-5 space-y-2">
+          <button id="fgToggle" type="button" data-on="false" class="flex w-full items-center justify-between gap-4 rounded-xl border border-white/10 bg-[#0b0e11] px-3.5 py-3 text-left transition hover:border-white/20">
+            <span class="min-w-0">
+              <span class="block text-sm text-white/85">Frame Generation</span>
+              <span id="fgHint" class="mt-0.5 block text-[11px] text-white/35">DLSS 3 frame generation &middot; RTX 40 series</span>
+            </span>
+            <span class="switch shrink-0"><span class="knob"></span></span>
+          </button>
+
+          <button id="reflexToggle" type="button" data-on="false" class="flex w-full items-center justify-between gap-4 rounded-xl border border-white/10 bg-[#0b0e11] px-3.5 py-3 text-left transition hover:border-white/20">
+            <span class="min-w-0">
+              <span class="block text-sm text-white/85">Low Latency Mode</span>
+              <span class="mt-0.5 block text-[11px] text-white/35">NVIDIA Reflex &middot; reduces render queue</span>
+            </span>
+            <span class="switch shrink-0"><span class="knob"></span></span>
+          </button>
+
+          <button id="texToggle" type="button" data-on="false" class="flex w-full items-center justify-between gap-4 rounded-xl border border-white/10 bg-[#0b0e11] px-3.5 py-3 text-left transition hover:border-white/20">
+            <span class="min-w-0">
+              <span class="block text-sm text-white/85">Texture Filtering &mdash; Performance</span>
+              <span class="mt-0.5 block text-[11px] text-white/35">Trades a little sharpness for extra frames</span>
+            </span>
+            <span class="switch shrink-0"><span class="knob"></span></span>
+          </button>
+        </div>
+
+        <div class="mt-5">
+          <div class="flex items-center justify-between">
+            <span class="text-sm text-white/85">Max frame rate</span>
+            <span id="capVal" class="rounded-md bg-white/5 px-2 py-0.5 text-xs font-medium tabular-nums text-white/70">Unlimited</span>
+          </div>
+          <input id="capRange" type="range" min="0" max="240" step="5" value="0" class="mt-3" aria-label="Max frame rate">
+          <div class="mt-1 flex justify-between text-[10px] text-white/25"><span>Unlimited</span><span>240 FPS</span></div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap gap-2">
+          <button id="applyBtn" type="button" class="flex-1 rounded-xl bg-[#76b900] px-4 py-3 text-sm font-semibold text-[#0b0e11] transition hover:bg-[#8ad600] sm:flex-none sm:px-6">Apply changes</button>
+          <button id="detectBtn" type="button" class="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-medium text-white/75 transition hover:bg-white/10">✨ Auto-detect game</button>
+          <button id="rollbackBtn" type="button" class="rounded-xl border border-white/10 px-4 py-3 text-sm font-medium text-white/50 transition hover:bg-white/5 hover:text-white/80">Rollback</button>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div class="self-start rounded-2xl border border-white/10 bg-gradient-to-b from-[#101a10] to-[#10151a] p-5 sm:p-6 lg:col-span-2 lg:sticky lg:top-20">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-semibold text-white/85">Estimated performance</h3>
+            <p id="profileLine" class="mt-0.5 text-[11px] text-white/35">&mdash;</p>
+          </div>
+          <span class="shrink-0 rounded-full border border-[#76b900]/30 bg-[#76b900]/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#a3e635]">Sample data</span>
+        </div>
+
+        <div class="mt-5 grid grid-cols-2 gap-4">
+          <div>
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-white/35">Stock profile</div>
+            <div id="baseFps" class="mt-1 text-3xl font-bold tabular-nums text-white/50">—</div>
+            <div class="text-[11px] text-white/25">avg FPS</div>
+          </div>
+          <div>
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-[#76b900]">With FrameForge</div>
+            <div class="mt-1 flex items-baseline gap-1.5">
+              <span id="tunedFps" class="text-4xl font-black leading-none tabular-nums text-white">—</span>
+              <span class="text-[11px] text-white/35">FPS</span>
+            </div>
+            <div id="deltaBadge" class="mt-1.5 inline-block rounded-full bg-white/5 px-2 py-0.5 text-[11px] font-semibold text-white/50">0% FPS</div>
+          </div>
+        </div>
+
+        <div class="mt-5 space-y-2">
+          <div class="h-2.5 w-full overflow-hidden rounded-full bg-white/5">
+            <div id="baseBar" class="h-full rounded-full bg-white/20 transition-all duration-300" style="width:0%"></div>
+          </div>
+          <div class="h-2.5 w-full overflow-hidden rounded-full bg-white/5">
+            <div id="tunedBar" class="h-full rounded-full bg-[#76b900] transition-all duration-300" style="width:0%"></div>
+          </div>
+        </div>
+        <p id="capNote" class="mt-2 text-[11px] text-[#a3e635]"></p>
+
+        <div class="mt-5 grid grid-cols-3 gap-2">
+          <div class="rounded-xl border border-white/5 bg-white/[0.03] p-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-white/30">1% lows</div>
+            <div id="lowStat" class="mt-1 text-base font-bold tabular-nums">—</div>
+            <div id="lowSub" class="text-[10px] text-white/30">—</div>
+          </div>
+          <div class="rounded-xl border border-white/5 bg-white/[0.03] p-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-white/30">Latency</div>
+            <div id="latStat" class="mt-1 text-base font-bold tabular-nums">—</div>
+            <div id="latSub" class="text-[10px] text-white/30">—</div>
+          </div>
+          <div class="rounded-xl border border-white/5 bg-white/[0.03] p-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-white/30">Image</div>
+            <div id="qualStat" class="mt-1 text-base font-bold tabular-nums">—</div>
+            <div id="qualSub" class="text-[10px] text-white/30">—</div>
+          </div>
+        </div>
+
+        <div class="mt-5">
+          <div class="flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider text-white/35">
+            <span>Profile changes</span>
+            <span id="changeCount" class="text-white/25">0 settings</span>
+          </div>
+          <ul id="diffList" class="mt-2 space-y-1.5"></ul>
+        </div>
+
+        <div class="mt-4 flex items-center gap-2 rounded-xl border border-white/5 bg-white/[0.02] px-3 py-2 text-[11px] text-white/35">
+          <span aria-hidden="true">🛟</span>
+          <span>Restore point saved automatically &middot; <span class="text-white/55">.nip</span> export &middot; rollback anytime</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="mx-auto mt-4 max-w-3xl text-center text-[11px] leading-relaxed text-white/25">
+      FPS, latency and quality values above are generated in your browser from sample benchmark data for illustration only —
+      they are not a real benchmark and no data leaves this page.
+    </p>
+  </section>
+
+  <!-- Scenarios -->
+  <section id="scenarios" class="mx-auto max-w-6xl px-5 py-14">
+    <div class="max-w-2xl">
+      <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">Where it actually saves you time</h2>
+      <p class="mt-3 text-sm leading-relaxed text-white/50">
+        Three things PC players do over and over — done in a couple of clicks instead of digging through
+        hidden driver entries.
+      </p>
+    </div>
+
+    <div class="mt-8 grid gap-4 md:grid-cols-3">
+      <div class="rounded-2xl border border-white/10 bg-[#10151a] p-5">
+        <div class="text-2xl" aria-hidden="true">🎯</div>
+        <h3 class="mt-3 text-sm font-semibold text-white/90">Lock in competitive frame times</h3>
+        <p class="mt-2 text-[13px] leading-relaxed text-white/45">
+          Cap the frame rate just under your monitor's refresh, turn on Reflex, and stop the 1% lows
+          from falling off a cliff mid-round.
+        </p>
+        <div class="mt-3 rounded-lg bg-white/[0.03] px-3 py-2 font-mono text-[11px] text-white/35">
+          CS2 &middot; 1440p &middot; Reflex + 240 cap
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-white/10 bg-[#10151a] p-5">
+        <div class="text-2xl" aria-hidden="true">🧊</div>
+        <h3 class="mt-3 text-sm font-semibold text-white/90">Go 4K without the mush</h3>
+        <p class="mt-2 text-[13px] leading-relaxed text-white/45">
+          FrameForge pairs a DLSS preset with frame generation and shows the image-quality cost before
+          you commit, so you know if it's worth it.
+        </p>
+        <div class="mt-3 rounded-lg bg-white/[0.03] px-3 py-2 font-mono text-[11px] text-white/35">
+          Cyberpunk 2077 &middot; 4K &middot; DLSS Quality + FG
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-white/10 bg-[#10151a] p-5">
+        <div class="text-2xl" aria-hidden="true">🧯</div>
+        <h3 class="mt-3 text-sm font-semibold text-white/90">Survive a driver update</h3>
+        <p class="mt-2 text-[13px] leading-relaxed text-white/45">
+          New driver wiped your profiles? Every apply creates a restore point. Import your
+          <span class="font-mono text-white/60">.nip</span> backup and you're back in seconds.
+        </p>
+        <div class="mt-3 rounded-lg bg-white/[0.03] px-3 py-2 font-mono text-[11px] text-white/35">
+          Backup &rarr; update &rarr; one-click restore
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing / waitlist -->
+  <section id="pricing" class="mx-auto max-w-6xl px-5 py-14">
+    <div class="text-center">
+      <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">Free core. Pro when you want the shortcuts.</h2>
+      <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-white/50">
+        The profile editor itself is open source under MIT and always will be. Pro is the convenience layer on top of it.
+      </p>
+    </div>
+
+    <div class="mt-9 grid gap-4 md:grid-cols-2">
+      <div class="rounded-2xl border border-white/10 bg-[#10151a] p-6">
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-white/40">Community</h3>
+        <div class="mt-2 flex items-baseline gap-1">
+          <span class="text-4xl font-black tracking-tight">$0</span>
+          <span class="text-sm text-white/35">forever</span>
+        </div>
+        <p class="mt-2 text-[13px] text-white/45">The full open-source app, exactly as it ships today.</p>
+        <ul class="mt-4 space-y-2 text-[13px] text-white/60">
+          <li class="flex gap-2"><span class="text-[#76b900]">✓</span> Per-game NVIDIA profile editing</li>
+          <li class="flex gap-2"><span class="text-[#76b900]">✓</span> Advanced + hidden driver settings</li>
+          <li class="flex gap-2"><span class="text-[#76b900]">✓</span> DLSS / Ray Reconstruction / FG overrides</li>
+          <li class="flex gap-2"><span class="text-[#76b900]">✓</span> Bit editor &amp; settings search</li>
+          <li class="flex gap-2"><span class="text-[#76b900]">✓</span> <span class="font-mono">.nip</span> import &amp; export</li>
+        </ul>
+        <a href="https://github.com/Moth234-blip/nvidia-driver-profile-editor" class="mt-6 block rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-center text-sm font-medium text-white/80 transition hover:bg-white/10">Get it on GitHub</a>
+      </div>
+
+      <div class="relative rounded-2xl border border-[#76b900]/35 bg-gradient-to-b from-[#132014] to-[#10151a] p-6">
+        <span class="absolute right-5 top-5 rounded-full bg-[#76b900]/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#a3e635]">Waitlist</span>
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-[#a3e635]">Pro</h3>
+        <div class="mt-2 flex items-baseline gap-1">
+          <span class="text-4xl font-black tracking-tight">$19</span>
+          <span class="text-sm text-white/35">one-time</span>
+        </div>
+        <p class="mt-2 text-[13px] text-white/45">For players who'd rather not read a wiki to get 40 more frames.</p>
+        <ul class="mt-4 space-y-2 text-[13px] text-white/70">
+          <li class="flex gap-2"><span class="text-[#76b900]">✓</span> Auto-detect running game &amp; recommend a safe profile</li>
+          <li class="flex gap-2"><span class="text-[#76b900]">✓</span> Curated per-game presets from sample benchmarks</li>
+          <li class="flex gap-2"><span class="text-[#76b900]">✓</span> One-click apply with automatic restore point</li>
+          <li class="flex gap-2"><span class="text-[#76b900]">✓</span> Cloud backup of your <span class="font-mono">.nip</span> profiles</li>
+          <li class="flex gap-2"><span class="text-[#76b900]">✓</span> Priority fixes after major driver releases</li>
+        </ul>
+        <a href="#waitlist" class="mt-6 block rounded-xl bg-[#76b900] px-4 py-3 text-center text-sm font-semibold text-[#0b0e11] transition hover:bg-[#8ad600]">Get early access</a>
+      </div>
+    </div>
+
+    <div id="waitlist" class="mt-5 grid items-center gap-5 rounded-2xl border border-white/10 bg-[#10151a] p-6 md:grid-cols-2">
+      <div>
+        <h3 class="text-base font-semibold">Be first when Pro opens up</h3>
+        <p class="mt-1.5 text-[13px] leading-relaxed text-white/45">
+          Drop your email and we'll ping you once the beta is ready. This is a concept demo — nothing is stored or sent.
+        </p>
+      </div>
+      <form id="waitlistForm" class="flex flex-col gap-2.5 sm:flex-row">
+        <input id="emailInput" type="email" placeholder="you@example.com" autocomplete="off"
+               class="w-full rounded-xl border border-white/10 bg-[#0b0e11] px-4 py-3 text-sm text-white placeholder-white/25 outline-none transition focus:border-[#76b900]">
+        <button type="submit" class="shrink-0 rounded-xl bg-[#76b900] px-5 py-3 text-sm font-semibold text-[#0b0e11] transition hover:bg-[#8ad600]">Join waitlist</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="border-t border-white/5 py-8">
+  <div class="mx-auto max-w-6xl px-5">
+    <p class="text-center text-[11px] leading-relaxed text-white/30">
+      Concept demo, based on the open-source project <a href="https://github.com/Moth234-blip/nvidia-driver-profile-editor" class="text-white/55 underline decoration-white/20 transition hover:text-[#76b900]">Moth234-blip/nvidia-driver-profile-editor</a> (MIT), unofficial, all data is sample data
+    </p>
+  </div>
+</footer>
+
+<!-- Toast -->
+<div id="toast" class="pointer-events-none fixed inset-x-0 bottom-6 z-50 flex translate-y-3 justify-center px-5 opacity-0 transition-all duration-300">
+  <div class="flex items-center gap-2.5 rounded-full border border-white/10 bg-[#161c21] px-4 py-2.5 text-[13px] text-white/85 shadow-2xl shadow-black/60">
+    <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#76b900]"></span>
+    <span id="toastText">Done</span>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- Sample data ---------- */
+  var GPUS = [
+    { id: "4090", name: "GeForce RTX 4090", tier: 1.00, fg: true },
+    { id: "4080", name: "GeForce RTX 4080 SUPER", tier: 0.80, fg: true },
+    { id: "4070", name: "GeForce RTX 4070 Ti SUPER", tier: 0.62, fg: true },
+    { id: "3080", name: "GeForce RTX 3080", tier: 0.52, fg: false },
+    { id: "3060", name: "GeForce RTX 3060", tier: 0.28, fg: false }
+  ];
+
+  var GAMES = [
+    { id: "cp2077", name: "Cyberpunk 2077: Phantom Liberty", base: 112 },
+    { id: "aw2", name: "Alan Wake 2", base: 86 },
+    { id: "wukong", name: "Black Myth: Wukong", base: 98 },
+    { id: "fh5", name: "Forza Horizon 5", base: 186 },
+    { id: "cs2", name: "Counter-Strike 2", base: 395 },
+    { id: "bg3", name: "Baldur's Gate 3", base: 158 }
+  ];
+
+  var RES = [
+    { id: "1080", label: "1080p", f: 1.00 },
+    { id: "1440", label: "1440p", f: 0.67 },
+    { id: "2160", label: "4K", f: 0.40 }
+  ];
+
+  var DLSS = [
+    { id: "off", label: "Off", m: 1.00, q: 0 },
+    { id: "quality", label: "Quality", m: 1.30, q: -3 },
+    { id: "balanced", label: "Balanced", m: 1.46, q: -6 },
+    { id: "performance", label: "Performance", m: 1.62, q: -11 },
+    { id: "ultra", label: "Ultra Perf", m: 1.78, q: -17 }
+  ];
+
+  var DEFAULTS = {
+    game: "cp2077",
+    gpu: "4070",
+    res: "1440",
+    dlss: "quality",
+    fg: true,
+    reflex: true,
+    texPerf: false,
+    cap: 0
+  };
+
+  var STOCK = { dlss: "off", fg: false, reflex: false, texPerf: false, cap: 0 };
+
+  var state = {};
+  Object.keys(DEFAULTS).forEach(function (k) { state[k] = DEFAULTS[k]; });
+
+  /* ---------- Helpers ---------- */
+  function byId(id) { return document.getElementById(id); }
+  function find(list, id) {
+    for (var i = 0; i < list.length; i++) { if (list[i].id === id) return list[i]; }
+    return list[0];
+  }
+  function clampNum(n) { return isNaN(n) ? 1 : Math.max(1, Math.round(n)); }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var el = byId("toast");
+    byId("toastText").textContent = msg;
+    el.classList.remove("opacity-0", "translate-y-3");
+    if (toastTimer) { clearTimeout(toastTimer); }
+    toastTimer = setTimeout(function () {
+      el.classList.add("opacity-0", "translate-y-3");
+    }, 2800);
+  }
+
+  /* ---------- Build segmented controls ---------- */
+  function buildSegments() {
+    var resSeg = byId("resSeg");
+    resSeg.innerHTML = RES.map(function (r) {
+      return '<button type="button" class="seg" data-value="' + r.id + '">' + r.label + '</button>';
+    }).join("");
+    resSeg.addEventListener("click", function (e) {
+      var btn = e.target.closest('button[data-value]');
+      if (!btn) { return; }
+      state.res = btn.getAttribute("data-value");
+      render();
+    });
+
+    var dlssSeg = byId("dlssSeg");
+    dlssSeg.innerHTML = DLSS.map(function (d) {
+      return '<button type="button" class="seg" data-value="' + d.id + '">' + d.label + '</button>';
+    }).join("");
+    dlssSeg.addEventListener("click", function (e) {
+      var btn = e.target.closest('button[data-value]');
+      if (!btn) { return; }
+      state.dlss = btn.getAttribute("data-value");
+      render();
+    });
+  }
+
+  /* ---------- Build selects ---------- */
+  function buildSelects() {
+    var gameSel = byId("gameSel");
+    gameSel.innerHTML = GAMES.map(function (g) {
+      return '<option value="' + g.id + '">' + g.name + '</option>';
+    }).join("");
+    gameSel.value = state.game;
+    gameSel.addEventListener("change", function () {
+      state.game = gameSel.value;
+      render();
+    });
+
+    var gpuSel = byId("gpuSel");
+    gpuSel.innerHTML = GPUS.map(function (g) {
+      return '<option value="' + g.id + '">' + g.name + '</option>';
+    }).join("");
+    gpuSel.value = state.gpu;
+    gpuSel.addEventListener("change", function () {
+      state.gpu = gpuSel.value;
+      syncFgSupport();
+      render();
+    });
+  }
+
+  /* ---------- Frame-generation support ---------- */
+  function syncFgSupport() {
+    var gpu = find(GPUS, state.gpu);
+    var btn = byId("fgToggle");
+    var hint = byId("fgHint");
+    if (gpu.fg) {
+      btn.disabled = false;
+      btn.classList.remove("opacity-40", "cursor-not-allowed");
+      hint.textContent = "DLSS 3 frame generation · RTX 40 series";
+    } else {
+      btn.disabled = true;
+      state.fg = false;
+      btn.setAttribute("data-on", "false");
+      btn.classList.add("opacity-40", "cursor-not-allowed");
+      hint.textContent = "Unavailable — requires an RTX 40 series GPU";
+    }
+  }
+
+  /* ---------- Toggle bindings ---------- */
+  function bindToggles() {
+    var fg = byId("fgToggle");
+    fg.addEventListener("click", function () {
+      if (fg.disabled) { return; }
+      state.fg = !state.fg;
+      fg.setAttribute("data-on", state.fg ? "true" : "false");
+      render();
+    });
+
+    var rf = byId("reflexToggle");
+    rf.addEventListener("click", function () {
+      state.reflex = !state.reflex;
+      rf.setAttribute("data-on", state.reflex ? "true" : "false");
+      render();
+    });
+
+    var tx = byId("texToggle");
+    tx.addEventListener("click", function () {
+      state.texPerf = !state.texPerf;
+      tx.setAttribute("data-on", state.texPerf ? "true" : "false");
+      render();
+    });
+
+    var cap = byId("capRange");
+    cap.addEventListener("input", function () {
+      state.cap = parseInt(cap.value, 10) || 0;
+      render();
+    });
+  }
+
+  /* ---------- Actions ---------- */
+  function bindActions() {
+    byId("applyBtn").addEventListener("click", function () {
+      toast("Profile applied — restore point saved (demo only).");
+    });
+
+    byId("rollbackBtn").addEventListener("click", function () {
+      state.dlss = STOCK.dlss;
+      state.fg = STOCK.fg;
+      state.reflex = STOCK.reflex;
+      state.texPerf = STOCK.texPerf;
+      state.cap = STOCK.cap;
+      byId("capRange").value = "0";
+      render();
+      toast("Restored NVIDIA driver defaults (demo only).");
+    });
+
+    byId("detectBtn").addEventListener("click", function () {
+      var gpu = find(GPUS, state.gpu);
+      var game = GAMES[Math.floor(Math.random() * GAMES.length)];
+      var res = RES[1 + Math.floor(Math.random() * 2)];
+
+      state.game = game.id;
+      state.res = res.id;
+      state.dlss = "quality";
+      state.fg = gpu.fg;
+      state.reflex = true;
+      state.texPerf = false;
+      state.cap = 0;
+
+      byId("gameSel").value = state.game;
+      byId("capRange").value = "0";
+      render();
+      toast("Detected " + game.name + " — recommended profile loaded (demo).");
+    });
+
+    var form = byId("waitlistForm");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var input = byId("emailInput");
+      var email = input.value.trim();
+      if (email.indexOf("@") < 1 || email.indexOf(".") < 0) {
+        toast("Enter a valid email first (demo only).");
+        return;
+      }
+      input.value = "";
+      toast("You're on the list — demo only, nothing was sent.");
+    });
+  }
+
+  /* ---------- Render ---------- */
+  function render() {
+    var game = find(GAMES, state.game);
+    var gpu = find(GPUS, state.gpu);
+    var res = find(RES, state.res);
+    var dlss = find(DLSS, state.dlss);
+    var fgOn = state.fg && gpu.fg;
+
+    /* FPS model */
+    var base = clampNum(game.base * gpu.tier * res.f);
+    var mult = dlss.m * (fgOn ? 1.52 : 1) * (state.texPerf ? 1.05 : 1);
+    var raw = base * mult;
+    var capped = state.cap > 0 && raw > state.cap;
+    if (capped) { raw = state.cap; }
+    var tuned = clampNum(raw);
+    var delta = Math.round((tuned / base - 1) * 100);
+
+    /* Latency model */
+    var latBase = Math.round((1000 / base) * 1.15 + 6);
+    var lat = (1000 / tuned) * 1.15 + 6;
+    if (state.reflex) { lat *= 0.6; }
+    if (fgOn) { lat += 7; }
+    lat = Math.round(lat);
+
+    /* Quality model */
+    var quality = Math.max(35, 100 + dlss.q + (fgOn ? -4 : 0) + (state.texPerf ? -5 : 0));
+
+    var lowBase = Math.round(base * 0.71);
+    var lowTuned = Math.round(tuned * 0.75);
+
+    /* Header line */
+    byId("profileLine").textContent = game.name + " · " + gpu.name + " · " + res.label;
+
+    /* Big numbers */
+    byId("baseFps").textContent = base;
+    byId("tunedFps").textContent = tuned;
+
+    var badge = byId("deltaBadge");
+    badge.textContent = (delta > 0 ? "+" : "") + delta + "% FPS";
+    badge.className = "mt-1.5 inline-block rounded-full px-2 py-0.5 text-[11px] font-semibold " +
+      (delta > 0 ? "bg-[#76b900]/15 text-[#a3e635]" : "bg-white/5 text-white/50");
+
+    /* Bars */
+    var maxV = Math.max(base, tuned, 1);
+    byId("baseBar").style.width = (base / maxV * 100) + "%";
+    byId("tunedBar").style.width = (tuned / maxV * 100) + "%";
+
+    byId("capNote").textContent = capped ? "Frame cap holding at " + state.cap + " FPS" : "";
+
+    /* Stat cards */
+    byId("lowStat").textContent = lowTuned;
+    var lowDiff = lowTuned - lowBase;
+    byId("lowSub").textContent = (lowDiff >= 0 ? "+" : "") + lowDiff + " vs stock";
+
+    byId("latStat").textContent = lat + " ms";
+    var latDiff = lat - latBase;
+    byId("latSub").textContent = (latDiff > 0 ? "+" : "") + latDiff + " ms vs stock";
+
+    byId("qualStat").textContent = quality;
+    byId("qualSub").textContent =
+      quality >= 95 ? "Visually identical" :
+      quality >= 85 ? "Slight softening" :
+      quality >= 70 ? "Noticeable softening" : "Soft image";
+
+    /* Segmented active states */
+    var resBtns = byId("resSeg").querySelectorAll("button[data-value]");
+    for (var i = 0; i < resBtns.length; i++) {
+      resBtns[i].classList.toggle("is-active", resBtns[i].getAttribute("data-value") === state.res);
+    }
+    var dlsBtns = byId("dlssSeg").querySelectorAll("button[data-value]");
+    for (var j = 0; j < dlsBtns.length; j++) {
+      dlsBtns[j].classList.toggle("is-active", dlsBtns[j].getAttribute("data-value") === state.dlss);
+    }
+
+    /* Toggles */
+    byId("fgToggle").setAttribute("data-on", fgOn ? "true" : "false");
+    byId("reflexToggle").setAttribute("data-on", state.reflex ? "true" : "false");
+    byId("texToggle").setAttribute("data-on", state.texPerf ? "true" : "false");
+
+    /* Cap label */
+    byId("capVal").textContent = state.cap > 0 ? state.cap + " FPS" : "Unlimited";
+
+    /* Diff list */
+    var rows = [];
+    if (state.dlss !== "off") { rows.push(["DLSS override", "0x00A2F11C", "Off", dlss.label]); }
+    if (fgOn) { rows.push(["Frame Generation", "0x00A2F34D", "Off", "On"]); }
+    if (state.reflex) { rows.push(["Low Latency Mode", "0x00A2F020", "Off", "Ultra"]); }
+    if (state.texPerf) { rows.push(["Texture filtering", "0x00A2E1B7", "Quality", "High Perf"]); }
+    if (state.cap > 0) { rows.push(["Max frame rate", "0x00A2C510", "Unlimited", state.cap + " FPS"]); }
+
+    var list = byId("diffList");
+    if (rows.length === 0) {
+      list.innerHTML = '<li class="rounded-lg bg-white/[0.04] px-3 py-2 text-xs text-white/35">Stock profile — nothing modified</li>';
+    } else {
+      list.innerHTML = rows.map(function (r) {
+        return '<li class="flex items-center justify-between gap-3 rounded-lg bg-white/[0.04] px-3 py-2">' +
+                 '<span class="min-w-0">' +
+                   '<span class="block truncate text-[13px] text-white/80">' + r[0] + '</span>' +
+                   '<span class="block font-mono text-[10px] text-white/25">' + r[1] + '</span>' +
+                 '</span>' +
+                 '<span class="shrink-0 text-[12px] text-white/35">' + r[2] +
+                   ' <span class="text-white/20">&rarr;</span> ' +
+                   '<span class="font-semibold text-[#a3e635]">' + r[3] + '</span></span>' +
+               '</li>';
+      }).join("");
+    }
+    byId("changeCount").textContent = rows.length + (rows.length === 1 ? " setting" : " settings");
+  }
+
+  /* ---------- Boot ---------- */
+  function init() {
+    buildSelects();
+    buildSegments();
+    bindToggles();
+    bindActions();
+    syncFgSupport();
+    byId("capRange").value = String(state.cap);
+    render();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
