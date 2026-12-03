@@ -1,0 +1,81 @@
+{
+ "date": "2026-12-03",
+ "headline": "给照片加陀螺仪视差的 WebComponent",
+ "summary_md": "**What it is**  \n`antfu/img-auto-parallax` is an MIT-licensed `<img>` web component that adds depth and parallax effects to any photo, rendered on-device. You wrap an image in `<img-auto-parallax>` and it estimates a depth map with WebGPU, then shifts foreground and background layers as the device tilts. Per the README, it requires HTTPS, uses WebGL fallback when WebGPU is unavailable (you can pass a precompiled depth map via `src-depth`), and on iOS Safari needs a tap or explicit `requestGyroPermission()` call before motion events work.\n\n**Why it's taking off**  \nThe demo is immediately shareable, and the API is as small as it gets: one import, one tag. It comes from antfu, a well-known open-source developer, so it reached 800+ stars quickly. The built-in depth estimation plus graceful fallback means most modern phones can run it without a build step or a server round-trip.\n\n**Where the product opportunity is**  ​  \nThe library is for developers; normal users can't touch it. A thin no-code layer could work: upload a photo, get a hosted embed link or an exported snippet for Webflow/Framer/Etsy listings. Charging per embed or a small monthly fee for hosting and analytics is plausible, but the pain is cosmetic, so expect low willingness to pay. The realistic path is a free demo that drives traffic to a paid embed/hosting tier, not a standalone SaaS.\n\nAlso worth a look today: `EL4CTEO/fast-anything` for selective Rust rewrites and `wrong-nebula/forma` for agent-friendly 3D modeling.",
+ "title_en": "img-auto-parallax: Tilt-Reactive 3D Photos",
+ "tagline_en": "Drop this WebComponent on any photo and it gains depth that responds to phone tilt.",
+ "pick": {
+  "full_name": "antfu/img-auto-parallax",
+  "url": "https://github.com/antfu/img-auto-parallax",
+  "description": "An <img> drop-in WebComponent that brings any photo to life with depth and parallax effects, right on the device.",
+  "license": "MIT",
+  "stars": 804,
+  "daily_rate": 268.0,
+  "category": "多媒体创作",
+  "one_liner": "给普通照片加上随手机倾斜的3D景深视差效果",
+  "one_liner_en": "A drop-in web component that turns any photo into a tilt-reactive 3D parallax image",
+  "reason": "视觉惊喜感强、演示性极佳、MIT 宽松，适合做爆款内容；但痛点轻、付费人群窄，包装成无代码小工具是唯一变现路径，天花板不高。",
+  "content": 8.0,
+  "startup": 6.0,
+  "final": 7.19,
+  "category_penalty": 0
+ },
+ "demo_path": "demos/2026-12-03-antfu-img-auto-parallax",
+ "top": [
+  {
+   "full_name": "antfu/img-auto-parallax",
+   "url": "https://github.com/antfu/img-auto-parallax",
+   "one_liner": "给普通照片加上随手机倾斜的3D景深视差效果",
+   "reason": "视觉惊喜感强、演示性极佳、MIT 宽松，适合做爆款内容；但痛点轻、付费人群窄，包装成无代码小工具是唯一变现路径，天花板不高。",
+   "one_liner_en": "A drop-in web component that turns any photo into a tilt-reactive 3D parallax image",
+   "content": 8.0,
+   "startup": 6.0,
+   "final": 7.19,
+   "category_penalty": 0
+  },
+  {
+   "full_name": "gokayfem/glsl-studies",
+   "url": "https://github.com/gokayfem/glsl-studies",
+   "one_liner": "454个可直接复用的程序化材质着色器库，覆盖布料、毛发、地形到VFX",
+   "reason": "素材质量高、MIT 友好、演示性极强，适合做内容爆款；但作为裸库商业化薄弱，须靠画廊+导出工具包装。",
+   "one_liner_en": "454 ready-to-use procedural shader studies for WebGL2 materials and VFX",
+   "content": 6.67,
+   "startup": 7.3,
+   "final": 7.1,
+   "category_penalty": 0
+  },
+  {
+   "full_name": "wrong-nebula/forma",
+   "url": "https://github.com/wrong-nebula/forma",
+   "one_liner": "给 AI 智能体用的极轻量 3D 建模引擎，一条命令生成可打印模型",
+   "reason": "技术亮点实打实：极小体积、快 70 倍、为 agent 设计，传播素材好；但 GPL 限制商用、赛道拥挤、付费人群偏窄，适合做内容多过做产品。",
+   "one_liner_en": "A tiny pure-Rust 3D modeling engine that lets AI agents build and export 3D models",
+   "content": 7.0,
+   "startup": 5.4,
+   "final": 6.93,
+   "category_penalty": 0
+  },
+  {
+   "full_name": "EL4CTEO/fast-anything",
+   "url": "https://github.com/EL4CTEO/fast-anything",
+   "one_liner": "只把最慢的那5%代码用AI改写成Rust，自动验证行为一致，提速可达百倍",
+   "reason": "痛点真实、定位锋利、许可证干净，增长凶猛；但工具属性强、结果依赖agent，需靠托管服务和团队版做出差异化。",
+   "one_liner_en": "Find the 5% of your code that's slow and let your AI agent port just that part to Rust, with proof it behaves the same",
+   "content": 8.0,
+   "startup": 7.7,
+   "final": 6.89,
+   "category_penalty": 0.8
+  },
+  {
+   "full_name": "XinaTian/MROffice",
+   "url": "https://github.com/XinaTian/MROffice",
+   "one_liner": "能在浏览器里用AI直接编辑Word、Excel、PPT和PDF的开源办公套件",
+   "reason": "项目话题性强、演示效果好，但AGPL加上它本身就是商业产品，开源版几乎没有留给第三方包装的空间，只适合做内容，不适合做成产品",
+   "one_liner_en": "Open-source office editors that let AI edit real Word, Excel, PowerPoint and PDF files in your browser",
+   "content": 8.0,
+   "startup": 5.5,
+   "final": 6.81,
+   "category_penalty": 0
+  }
+ ]
+}
