@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Blipforge — One sentence in, a playable game out</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink: '#060911',
+          panel: '#0b1120'
+        }
+      }
+    }
+  };
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .gradient-text {
+    background: linear-gradient(90deg, #7dd3fc 0%, #a78bfa 55%, #f0abfc 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .card {
+    background: linear-gradient(180deg, rgba(18, 26, 45, 0.92), rgba(8, 13, 24, 0.94));
+    border: 1px solid rgba(96, 130, 190, 0.16);
+    border-radius: 20px;
+    box-shadow: 0 24px 60px -32px rgba(0, 0, 0, 0.9);
+  }
+  .glow-btn {
+    background: linear-gradient(90deg, #22d3ee, #6366f1 55%, #a855f7);
+    box-shadow: 0 14px 34px -14px rgba(99, 102, 241, 0.85);
+  }
+  .glow-btn:hover { filter: brightness(1.08); }
+  #game {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+    background: #080d18;
+    touch-action: none;
+    cursor: crosshair;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .spin {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    vertical-align: -2px;
+    margin-right: 8px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .step { opacity: 0.35; transition: opacity 0.25s ease; }
+  .step.active { opacity: 1; }
+  .step.done { opacity: 0.95; }
+  #toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translate(-50%, 16px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    z-index: 60;
+    max-width: calc(100vw - 32px);
+  }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .chip {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.03);
+    transition: all 0.15s ease;
+  }
+  .chip:hover {
+    border-color: rgba(34, 211, 238, 0.5);
+    background: rgba(34, 211, 238, 0.08);
+    color: #e2f7ff;
+  }
+  select option { background: #0a1020; color: #e2e8f0; }
+  ::selection { background: rgba(34, 211, 238, 0.3); }
+</style>
+</head>
+<body class="bg-ink text-slate-200 antialiased">
+
+<!-- Header -->
+<header class="sticky top-0 z-40 border-b border-white/5 bg-[#060911]/85 backdrop-blur">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+    <a href="#top" class="flex items-center gap-2.5">
+      <span class="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-cyan-400 to-indigo-500 text-lg shadow-lg shadow-indigo-500/20">🎮</span>
+      <span class="text-[15px] font-semibold tracking-tight text-white">Blipforge</span>
+      <span class="hidden rounded-full border border-white/10 px-2 py-0.5 text-[10px] uppercase tracking-wider text-slate-400 sm:inline">beta</span>
+    </a>
+    <nav class="hidden items-center gap-7 text-sm text-slate-400 md:flex">
+      <a href="#studio" class="transition hover:text-white">Studio</a>
+      <a href="#usecases" class="transition hover:text-white">Use cases</a>
+      <a href="#pricing" class="transition hover:text-white">Pricing</a>
+    </nav>
+    <a href="#waitlist" class="rounded-full bg-white px-4 py-2 text-sm font-medium text-slate-900 transition hover:bg-slate-200">Join waitlist</a>
+  </div>
+</header>
+
+<main id="top" class="mx-auto max-w-6xl px-4 sm:px-6">
+
+  <!-- Hero -->
+  <section class="pb-6 pt-12 text-center sm:pt-16">
+    <div class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-300">
+      <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+      Hosted Game Studio for OpenGame · Concept demo
+    </div>
+    <h1 class="mt-5 text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-6xl">
+      One sentence in.
+      <span class="gradient-text">A playable game out.</span>
+    </h1>
+    <p class="mx-auto mt-5 max-w-2xl text-[15px] text-slate-400 sm:text-lg">
+      Blipforge wraps OpenGame's Super Game Agent in a browser studio. Describe an idea, get a playable
+      prototype in ~30 seconds, then remix the art and export a playable ad — no engine, no install.
+    </p>
+    <div class="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-500">
+      <span><b class="text-slate-300">25</b> playable templates</span>
+      <span class="hidden h-1 w-1 rounded-full bg-slate-700 sm:block"></span>
+      <span><b class="text-slate-300">22</b> coding agents</span>
+      <span class="hidden h-1 w-1 rounded-full bg-slate-700 sm:block"></span>
+      <span><b class="text-slate-300">8</b> stores</span>
+      <span class="hidden h-1 w-1 rounded-full bg-slate-700 sm:block"></span>
+      <span><b class="text-slate-300">9</b> ad networks</span>
+    </div>
+  </section>
+
+  <!-- Studio -->
+  <section id="studio" class="scroll-mt-24 pb-14">
+    <div class="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)]">
+
+      <!-- Input card -->
+      <div class="card p-5 sm:p-6">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-semibold text-white">1 · Describe your game</h2>
+          <span class="rounded-full bg-cyan-400/10 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-cyan-300">Sample data</span>
+        </div>
+
+        <label for="prompt" class="mt-4 block text-[11px] uppercase tracking-wider text-slate-500">One-sentence idea</label>
+        <textarea id="prompt" rows="3"
+          class="mt-2 w-full resize-none rounded-xl border border-white/10 bg-[#080d18] p-3 text-sm leading-relaxed text-slate-100 outline-none transition placeholder:text-slate-600 focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20">A neon cyberpunk hoverbike racer where you dodge traffic and collect coins</textarea>
+
+        <div id="chips" class="mt-3 flex flex-wrap gap-2"></div>
+
+        <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div>
+            <label for="agent" class="text-[11px] uppercase tracking-wider text-slate-500">Coding agent</label>
+            <select id="agent" class="mt-1.5 w-full rounded-xl border border-white/10 bg-[#080d18] px-3 py-2.5 text-sm text-slate-200 outline-none transition focus:border-cyan-400/60">
+              <option>Claude Code</option>
+              <option>Codex</option>
+              <option>DeepSeek V4</option>
+              <option>Gemini CLI</option>
+            </select>
+          </div>
+          <div>
+            <label for="target" class="text-[11px] uppercase tracking-wider text-slate-500">Ship to</label>
+            <select id="target" class="mt-1.5 w-full rounded-xl border border-white/10 bg-[#080d18] px-3 py-2.5 text-sm text-slate-200 outline-none transition focus:border-cyan-400/60">
+              <option>itch.io (WebGL)</option>
+              <option>TikTok playable ad (9:16)</option>
+              <option>Telegram mini game</option>
+              <option>TapTap</option>
+            </select>
+          </div>
+        </div>
+
+        <button id="generate"
+          class="glow-btn mt-5 w-full rounded-xl px-4 py-3.5 text-sm font-semibold text-white transition">
+          Generate playable prototype →
+        </button>
+        <p class="mt-2 text-center text-[11px] text-slate-500">Runs entirely in your browser · simulated build pipeline</p>
+
+        <ul id="steps" class="mt-4 hidden space-y-2 text-[13px] text-slate-300"></ul>
+      </div>
+
+      <!-- Preview card -->
+      <div class="card p-5 sm:p-6">
+        <div class="flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <div class="text-[11px] uppercase tracking-wider text-slate-500">Live preview</div>
+            <h2 id="gameTitle" class="truncate text-lg font-semibold text-white">Neon Drift</h2>
+            <p id="gameMeta" class="mt-0.5 text-xs text-slate-500">Three.js · 16:9 · waiting for a prompt</p>
+          </div>
+          <span id="skinBadge" class="shrink-0 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] text-slate-300">Neon Cyberpunk</span>
+        </div>
+
+        <div class="mt-4">
+          <div id="skeleton" class="flex aspect-video w-full items-center justify-center rounded-[14px] border border-dashed border-white/10 bg-[#080d18] px-6 text-center text-sm text-slate-600">
+            Your playable prototype renders here — hit Generate above.
+          </div>
+          <div id="stage" class="hidden">
+            <canvas id="game"></canvas>
+            <div class="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+              <span>Drag on the canvas or use ← → to move</span>
+              <span id="hintLine">Collect gold · avoid red</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="resultMeta" class="mt-4 hidden">
+          <div id="mechList" class="flex flex-wrap gap-1.5"></div>
+          <div class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+            <div class="rounded-xl border border-white/8 bg-white/[0.03] p-2.5">
+              <div class="text-[10px] uppercase tracking-wider text-slate-500">Build</div>
+              <div id="statsBuild" class="text-sm font-semibold text-white">—</div>
+            </div>
+            <div class="rounded-xl border border-white/8 bg-white/[0.03] p-2.5">
+              <div class="text-[10px] uppercase tracking-wider text-slate-500">Bundle</div>
+              <div id="statsBundle" class="text-sm font-semibold text-white">—</div>
+            </div>
+            <div class="rounded-xl border border-white/8 bg-white/[0.03] p-2.5">
+              <div class="text-[10px] uppercase tracking-wider text-slate-500">Win rate</div>
+              <div id="statsWin" class="text-sm font-semibold text-white">—</div>
+            </div>
+            <div class="rounded-xl border border-white/8 bg-white/[0.03] p-2.5">
+              <div class="text-[10px] uppercase tracking-wider text-slate-500">Est. CTR</div>
+              <div id="statsCtr" class="text-sm font-semibold text-white">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="actions" class="mt-4 hidden grid-cols-1 gap-2 sm:grid-cols-3">
+          <button id="remix" class="rounded-xl border border-white/12 bg-white/[0.04] px-3 py-2.5 text-sm font-medium text-slate-200 transition hover:border-fuchsia-400/50 hover:bg-fuchsia-400/10">🎨 Remix art</button>
+          <button id="export" class="rounded-xl border border-white/12 bg-white/[0.04] px-3 py-2.5 text-sm font-medium text-slate-200 transition hover:border-cyan-400/50 hover:bg-cyan-400/10">📦 Export ad</button>
+          <button id="publish" class="rounded-xl bg-white px-3 py-2.5 text-sm font-semibold text-slate-900 transition hover:bg-slate-200">🚀 Publish</button>
+        </div>
+
+        <div id="exportPanel" class="mt-3 hidden rounded-xl border border-white/10 bg-[#080d18] p-3 text-xs"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Use cases -->
+  <section id="usecases" class="scroll-mt-24 pb-14">
+    <div class="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <h2 class="text-2xl font-semibold tracking-tight text-white sm:text-3xl">What people ship with it</h2>
+        <p class="mt-1.5 text-sm text-slate-400">Three loops the hosted studio is built around.</p>
+      </div>
+      <span class="text-[11px] uppercase tracking-wider text-slate-500">Sample data</span>
+    </div>
+
+    <div class="grid gap-4 md:grid-cols-3">
+      <div class="card p-5">
+        <div class="text-2xl">🧑‍💻</div>
+        <h3 class="mt-3 text-base font-semibold text-white">Indie devs &amp; vibe coders</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-400">
+          Turn a shower thought into a prototype before the idea cools. Remix one of 25 playable templates,
+          swap the world and characters, keep the proven loop.
+        </p>
+        <div class="mt-4 rounded-lg border border-white/8 bg-white/[0.03] px-3 py-2 text-xs text-slate-400">
+          <b class="text-slate-200">Avg. first playable:</b> 28 seconds
+        </div>
+      </div>
+
+      <div class="card p-5">
+        <div class="text-2xl">📈</div>
+        <h3 class="mt-3 text-base font-semibold text-white">Playable-ad buyers</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-400">
+          Spin a dozen 9:16 ad variants from one mechanic, reskin per audience, and export MRAID bundles for
+          AppLovin, Meta, TikTok, Mintegral and the rest in one pass.
+        </p>
+        <div class="mt-4 rounded-lg border border-white/8 bg-white/[0.03] px-3 py-2 text-xs text-slate-400">
+          <b class="text-slate-200">12 variants</b> in a single afternoon
+        </div>
+      </div>
+
+      <div class="card p-5">
+        <div class="text-2xl">🏷️</div>
+        <h3 class="mt-3 text-base font-semibold text-white">Studios &amp; brand IP</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-400">
+          Drop your characters into a tested mechanic. Generate the cover art, trailer and localized build,
+          then publish to Telegram, Douyin, TapTap or itch.io.
+        </p>
+        <div class="mt-4 rounded-lg border border-white/8 bg-white/[0.03] px-3 py-2 text-xs text-slate-400">
+          <b class="text-slate-200">8 stores</b> from one source project
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="scroll-mt-24 pb-14">
+    <div class="mb-6 text-center">
+      <h2 class="text-2xl font-semibold tracking-tight text-white sm:text-3xl">Simple pricing, generous free tier</h2>
+      <p class="mt-1.5 text-sm text-slate-400">Bring your own agent and API keys, or let us run the queue for you.</p>
+    </div>
+
+    <div class="grid gap-4 md:grid-cols-3">
+      <div class="card p-6">
+        <div class="text-sm font-medium text-slate-300">Free</div>
+        <div class="mt-2 text-3xl font-semibold text-white">$0<span class="text-sm font-normal text-slate-500">/mo</span></div>
+        <p class="mt-2 text-xs text-slate-500">For trying the loop.</p>
+        <ul class="mt-4 space-y-2 text-sm text-slate-400">
+          <li>✓ 3 prototype builds / month</li>
+          <li>✓ All 25 templates</li>
+          <li>✓ Watermarked exports</li>
+        </ul>
+        <button data-plan="Free" class="plan-btn mt-5 w-full rounded-xl border border-white/12 px-3 py-2.5 text-sm font-medium text-slate-200 transition hover:bg-white/5">Start free</button>
+      </div>
+
+      <div class="card relative p-6 ring-1 ring-cyan-400/40">
+        <span class="absolute -top-3 left-6 rounded-full bg-gradient-to-r from-cyan-400 to-indigo-500 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-900">Most popular</span>
+        <div class="text-sm font-medium text-cyan-300">Studio</div>
+        <div class="mt-2 text-3xl font-semibold text-white">$29<span class="text-sm font-normal text-slate-500">/mo</span></div>
+        <p class="mt-2 text-xs text-slate-500">For solo devs shipping weekly.</p>
+        <ul class="mt-4 space-y-2 text-sm text-slate-400">
+          <li>✓ Unlimited prototype builds</li>
+          <li>✓ Playable ad exports (9 networks)</li>
+          <li>✓ Cover art + trailer generator</li>
+          <li>✓ BYOK agent keys</li>
+        </ul>
+        <button data-plan="Studio" class="plan-btn mt-5 w-full rounded-xl bg-white px-3 py-2.5 text-sm font-semibold text-slate-900 transition hover:bg-slate-200">Choose Studio</button>
+      </div>
+
+      <div class="card p-6">
+        <div class="text-sm font-medium text-slate-300">Team</div>
+        <div class="mt-2 text-3xl font-semibold text-white">$99<span class="text-sm font-normal text-slate-500">/mo</span></div>
+        <p class="mt-2 text-xs text-slate-500">For UA teams and studios.</p>
+        <ul class="mt-4 space-y-2 text-sm text-slate-400">
+          <li>✓ 5 seats, shared template library</li>
+          <li>✓ Private / branded templates</li>
+          <li>✓ Priority build queue</li>
+          <li>✓ Creative analytics dashboard</li>
+        </ul>
+        <button data-plan="Team" class="plan-btn mt-5 w-full rounded-xl border border-white/12 px-3 py-2.5 text-sm font-medium text-slate-200 transition hover:bg-white/5">Talk to us</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Waitlist -->
+  <section id="waitlist" class="scroll-mt-24 pb-16">
+    <div class="card overflow-hidden p-6 sm:p-9">
+      <div class="grid items-center gap-6 md:grid-cols-2">
+        <div>
+          <h2 class="text-2xl font-semibold tracking-tight text-white">Hosted beta opens soon</h2>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">
+            We're letting in 200 builders first. Drop your email and we'll send one invite — no newsletter,
+            no tracking pixels, nothing else.
+          </p>
+        </div>
+        <div>
+          <form id="waitlistForm" class="flex flex-col gap-2 sm:flex-row" novalidate>
+            <input id="email" type="email" placeholder="you@studio.com" autocomplete="off"
+              class="w-full rounded-xl border border-white/10 bg-[#080d18] px-4 py-3 text-sm text-slate-100 outline-none transition placeholder:text-slate-600 focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20" />
+            <button type="submit" class="glow-btn shrink-0 rounded-xl px-5 py-3 text-sm font-semibold text-white transition">Request invite</button>
+          </form>
+          <p id="waitlistMsg" class="mt-2 hidden text-xs text-emerald-300"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="border-t border-white/5 py-8">
+  <div class="mx-auto flex max-w-6xl flex-col items-center gap-3 px-4 text-center text-xs text-slate-500 sm:px-6">
+    <div class="flex items-center gap-2 text-slate-400">
+      <span class="grid h-6 w-6 place-items-center rounded-md bg-gradient-to-br from-cyan-400 to-indigo-500 text-[11px]">🎮</span>
+      <span class="font-medium text-slate-300">Blipforge</span>
+      <span>· a product concept</span>
+    </div>
+    <p>
+      Concept demo, based on the open-source project
+      <a href="https://github.com/nexu-io/opengame" class="text-slate-300 underline decoration-slate-600 underline-offset-2 hover:text-white">nexu-io/opengame</a>
+      (Apache-2.0), unofficial, all data is sample data
+    </p>
+  </div>
+</footer>
+
+<div id="toast" class="rounded-xl border border-white/12 bg-[#0d1424] px-4 py-3 text-sm text-slate-100 shadow-2xl">
+  <div id="toastTitle" class="font-medium"></div>
+  <div id="toastSub" class="mt-0.5 text-xs text-slate-400"></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ------------------------------------------------------------------ *
+   * Demo data
+   * ------------------------------------------------------------------ */
+  var SKINS = [
+    { name: 'Neon Cyberpunk', bg1: '#0b1226', bg2: '#161f42', accent: '#22d3ee', accent2: '#a78bfa', gem: '#fbbf24', hazard: '#fb7185', note: 'volumetric neon + wet asphalt' },
+    { name: 'Voxel Toybox',   bg1: '#0d1a2a', bg2: '#17273f', accent: '#34d399', accent2: '#fbbf24', gem: '#f472b6', hazard: '#f97316', note: 'chunky voxels, soft AO' },
+    { name: 'Anime Pastel',   bg1: '#171229', bg2: '#271c40', accent: '#f9a8d4', accent2: '#93c5fd', gem: '#fde68a', hazard: '#fb7185', note: 'cel shaded, heavy bloom' },
+    { name: 'Pixel Retro',    bg1: '#0a0f1a', bg2: '#141d2c', accent: '#4ade80', accent2: '#facc15', gem: '#facc15', hazard: '#ef4444', note: '16-bit dither, CRT scanlines' }
+  ];
+
+  var CHIPS = [
+    'A neon cyberpunk hoverbike racer where you dodge traffic and collect coins',
+    'Voxel farm defense: plant crops, hire cats, survive the raccoon raid',
+    '9:16 one-thumb space miner built for a TikTok playable ad',
+    'Cozy pixel cafe tycoon where you serve ghosts at 2am'
+  ];
+
+  var STEPS = [
+    'Parsing your prompt',
+    'Routing to the OpenGame agent · 12 MCP tools',
+    'Blocking out world, camera and mechanics',
+    'Baking art, SFX and UI skin',
+    'Balance sim · 10,000 headless playtests',
+    'Bundling itch.io build + 9:16 playable ad'
+  ];
+
+  var SUFFIX = ['Rush', 'Drift', 'Dash', 'Arena', 'Blitz', 'Tycoon', 'Loop', 'Rampage'];
+  var STOP = {};
+  ['a','an','the','where','with','and','of','in','to','that','this','for','on','is','are','your','my',
+   'while','which','you','at','it','as','by','from','into','one','thumb','built'].forEach(function (w) { STOP[w] = 1; });
+
+  /* ------------------------------------------------------------------ *
+   * Helpers
+   * ------------------------------------------------------------------ */
+  function hash(str) {
+    var h = 0;
+    for (var i = 0; i < str.length; i++) {
+      h = (h * 31 + str.charCodeAt(i)) | 0;
+    }
+    return Math.abs(h);
+  }
+
+  function makeTitle(prompt) {
+    var words = prompt.toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(function (w) {
+      return w.length > 3 && !STOP[w];
+    });
+    var base = words.length ? words[0].charAt(0).toUpperCase() + words[0].slice(1) : 'Untitled';
+    return base + ' ' + SUFFIX[hash(prompt) % SUFFIX.length];
+  }
+
+  function makeMechanics(prompt) {
+    var out = [];
+    var has = function (re) { return re.test(prompt); };
+    if (has(/collect|coin|gem|loot|pickup/i)) out.push('Collectible pickups');
+    if (has(/dodge|avoid|traffic|obstacle|hazard/i)) out.push('Obstacle dodging');
+    if (has(/shoot|gun|bullet|blast|combat|raid/i)) out.push('Combat waves');
+    if (has(/farm|grow|plant|crop|hire/i)) out.push('Resource growth loop');
+    if (has(/race|speed|drift|hover|bike|car|miner/i)) out.push('Speed ramp');
+    if (has(/tap|thumb|one-thumb|swipe|9:16/i)) out.push('One-thumb controls');
+    if (has(/cozy|cafe|shop|tycoon|serve|ghost/i)) out.push('Idle economy');
+    if (out.length < 2) out.push('Endless survival loop');
+    return out.slice(0, 4);
+  }
+
+  function makeStats(prompt, skinIdx) {
+    var h = hash(prompt + '|' + skinIdx);
+    return {
+      build: 22 + (h % 13),
+      bundle: (1.4 + (h % 90) / 100).toFixed(1),
+      win: 38 + (h % 40),
+      ctr: (1.6 + (h % 24) / 10).toFixed(1)
+    };
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Toast
+   * ------------------------------------------------------------------ */
+  var toastTimer = null;
+  function toast(title, sub) {
+    $('toastTitle').textContent = title;
+    $('toastSub').textContent = sub || '';
+    var el = $('toast');
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 3400);
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Quick-pick chips
+   * ------------------------------------------------------------------ */
+  (function buildChips() {
+    var wrap = $('chips');
+    CHIPS.forEach(function (text) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip rounded-full px-3 py-1.5 text-[11px] text-slate-400';
+      var label = text.length > 34 ? text.slice(0, 32) + '…' : text;
+      b.textContent = label;
+      b.title = text;
+      b.addEventListener('click', function () {
+        $('prompt').value = text;
+        $('prompt').focus();
+      });
+      wrap.appendChild(b);
+    });
+  })();
+
+  /* ------------------------------------------------------------------ *
+   * Mini-game engine (canvas, all front-end logic)
+   * ------------------------------------------------------------------ */
+  var cv = $('game');
+  var ctx = cv.getContext('2d');
+  var W = 640, H = 360, DPR = 1;
+
+  var G = {
+    running: false,
+    over: false,
+    score: 0,
+    lives: 3,
+    px: 0.5,
+    tx: 0.5,
+    items: [],
+    spawn: 0,
+    t: 0,
+    flash: 0,
+    skin: SKINS[0]
+  };
+
+  var STARS = [];
+  (function () {
+    for (var i = 0; i < 34; i++) {
+      STARS.push({
+        x: Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1,
+        y: Math.abs(Math.sin(i * 78.233) * 12345.6789) % 1,
+        r: 0.6 + ((i * 7) % 10) / 10
+      });
+    }
+  })();
+
+  function fit() {
+    var r = cv.getBoundingClientRect();
+    if (!r.width || r.width < 10) return;
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = r.width;
+    H = r.height;
+    cv.width = Math.round(W * DPR);
+    cv.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+
+  function playerSize() {
+    return Math.max(20, Math.min(W, H) * 0.14);
+  }
+
+  function resetGame() {
+    G.items = [];
+    G.score = 0;
+    G.lives = 3;
+    G.over = false;
+    G.running = true;
+    G.spawn = 0;
+    G.t = 0;
+    G.flash = 0;
+    G.px = 0.5;
+    G.tx = 0.5;
+  }
+
+  function update(dt) {
+    G.t += dt;
+    var difficulty = Math.min(1, G.t / 55);
+
+    G.spawn -= dt;
+    if (G.spawn <= 0) {
+      G.spawn = Math.max(0.28, 0.62 - difficulty * 0.3);
+      var hazardChance = 0.32 + difficulty * 0.22;
+      G.items.push({
+        x: 0.08 + Math.random() * 0.84,
+        y: -0.08,
+        v: 0.42 + difficulty * 0.5 + Math.random() * 0.2,
+        hazard: Math.random() < hazardChance
+      });
+    }
+
+    G.px += (G.tx - G.px) * Math.min(1, dt * 14);
+    var pSize = playerSize();
+    var minX = (pSize * 0.55) / W;
+    var maxX = 1 - minX;
+    if (G.px < minX) G.px = minX;
+    if (G.px > maxX) G.px = maxX;
+
+    var i, it, dx, dy, rad;
+    for (i = 0; i < G.items.length; i++) {
+      it = G.items[i];
+      it.y += it.v * dt;
+      dx = (it.x - G.px) * W;
+      dy = (it.y - 0.85) * H;
+      rad = pSize * 0.5 + (it.hazard ? pSize * 0.34 : pSize * 0.28);
+      if (dx * dx + dy * dy < rad * rad) {
+        it.dead = true;
+        if (it.hazard) {
+          G.lives -= 1;
+          G.flash = 0.32;
+          if (G.lives <= 0) {
+            G.over = true;
+            G.running = false;
+          }
+        } else {
+          G.score += 10;
+        }
+      }
+    }
+
+    G.items = G.items.filter(function (item) {
+      return !item.dead && item.y < 1.2;
+    });
+
+    if (G.flash > 0) G.flash = Math.max(0, G.flash - dt);
+  }
+
+  function rr(x, y, w, h, r) {
+    var rad = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rad, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rad);
+    ctx.arcTo(x + w, y + h, x, y + h, rad);
+    ctx.arcTo(x, y + h, x, y, rad);
+    ctx.arcTo(x, y, x + w, y, rad);
+    ctx.closePath();
+  }
+
+  function draw() {
+    if (W < 10 || H < 10) return;
+    var s = G.skin;
+    var now = performance.now() / 1000;
+
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, s.bg1);
+    g.addColorStop(1, s.bg2);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    // stars
+    var i;
+    for (i = 0; i < STARS.length; i++) {
+      var st = STARS[i];
+      ctx.fillStyle = 'rgba(255,255,255,0.10)';
+      ctx.beginPath();
+      ctx.arc(st.x * W, st.y * H, st.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // lanes
+    ctx.strokeStyle = 'rgba(255,255,255,0.07)';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([14, 22]);
+    ctx.lineDashOffset = -(now * 70) % 36;
+    for (i = 1; i < 6; i++) {
+      ctx.beginPath();
+      ctx.moveTo((i * W) / 6, 0);
+      ctx.lineTo((i * W) / 6, H);
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+
+    // items
+    var pSize = playerSize();
+    for (i = 0; i < G.items.length; i++) {
+      var it = G.items[i];
+      var x = it.x * W;
+      var y = it.y * H;
+      if (it.hazard) {
+        var hs = pSize * 0.7;
+        ctx.save();
+        ctx.shadowColor = s.hazard;
+        ctx.shadowBlur = 16;
+        ctx.fillStyle = s.hazard;
+        rr(x - hs / 2, y - hs / 2, hs, hs, hs * 0.3);
+        ctx.fill();
+        ctx.restore();
+      } else {
+        var gs = pSize * 0.5;
+        ctx.save();
+        ctx.shadowColor = s.gem;
+        ctx.shadowBlur = 18;
+        ctx.fillStyle = s.gem;
+        ctx.beginPath();
+        ctx.moveTo(x, y - gs);
+        ctx.lineTo(x + gs, y);
+        ctx.lineTo(x, y + gs);
+        ctx.lineTo(x - gs, y);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    // player
+    var px = G.px * W;
+    var py = 0.85 * H;
+    ctx.save();
+    ctx.shadowColor = s.accent;
+    ctx.shadowBlur = 22;
+    ctx.fillStyle = s.accent;
+    rr(px - pSize / 2, py - pSize / 2, pSize, pSize, pSize * 0.28);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.fillStyle = 'rgba(255,255,255,0.85)';
+    rr(px - pSize * 0.16, py - pSize * 0.16, pSize * 0.32, pSize * 0.32, pSize * 0.1);
+    ctx.fill();
+
+    // damage flash
+    if (G.flash > 0) {
+      ctx.fillStyle = 'rgba(244,63,94,' + Math.min(0.4, G.flash) + ')';
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    // HUD
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = 'rgba(255,255,255,0.92)';
+    ctx.font = '600 14px ui-sans-serif, system-ui, -apple-system, sans-serif';
+    ctx.fillText('Score ' + G.score, 14, 26);
+
+    ctx.font = '500 11px ui-sans-serif, system-ui, -apple-system, sans-serif';
+    ctx.fillStyle = 'rgba(255,255,255,0.45)';
+    ctx.fillText(s.name.toUpperCase(), 14, 44);
+
+    for (i = 0; i < G.lives; i++) {
+      ctx.beginPath();
+      ctx.arc(W - 20 - i * 20, 22, 6, 0, Math.PI * 2);
+      ctx.fillStyle = s.hazard;
+      ctx.fill();
+    }
+
+    // game over overlay
+    if (G.over) {
+      ctx.fillStyle = 'rgba(3,6,14,0.74)';
+      ctx.fillRect(0, 0, W, H);
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 22px ui-sans-serif, system-ui, -apple-system, sans-serif';
+      ctx.fillText('Run ended · ' + G.score + ' pts', W / 2, H / 2 - 6);
+      ctx.fillStyle = 'rgba(255,255,255,0.65)';
+      ctx.font = '400 12px ui-sans-serif, system-ui, -apple-system, sans-serif';
+      ctx.fillText('Click the canvas to run it back', W / 2, H / 2 + 20);
+    }
+  }
+
+  var lastTs = 0;
+  function loop(ts) {
+    if (!lastTs) lastTs = ts;
+    var dt = (ts - lastTs) / 1000;
+    lastTs = ts;
+    if (dt > 0.05) dt = 0.05;
+    if (dt < 0) dt = 0;
+    if (G.running) update(dt);
+    draw();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+
+  // controls
+  function setTarget(clientX) {
+    var r = cv.getBoundingClientRect();
+    if (!r.width) return;
+    var f = (clientX - r.left) / r.width;
+    G.tx = Math.max(0.06, Math.min(0.94, f));
+  }
+
+  cv.addEventListener('pointermove', function (e) {
+    if (!G.over) setTarget(e.clientX);
+  });
+
+  cv.addEventListener('pointerdown', function (e) {
+    if (G.over) {
+      resetGame();
+    } else {
+      setTarget(e.clientX);
+    }
+  });
+
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') {
+      G.tx = Math.max(0.06, G.tx - 0.09);
+      if (G.running) e.preventDefault();
+    } else if (e.key === 'ArrowRight') {
+      G.tx = Math.min(0.94, G.tx + 0.09);
+      if (G.running) e.preventDefault();
+    }
+  });
+
+  window.addEventListener('resize', function () {
+    fit();
+  });
+
+  /* ------------------------------------------------------------------ *
+   * Build pipeline simulation
+   * ------------------------------------------------------------------ */
+  var generating = false;
+  var current = { prompt: '', title: '', skinIdx: 0, variant: 0 };
+
+  function runSteps(done) {
+    var list = $('steps');
+    list.innerHTML = '';
+    STEPS.forEach(function (label, i) {
+      var li = document.createElement('li');
+      li.className = 'step flex items-center gap-2';
+      li.setAttribute('data-i', String(i));
+      var dot = document.createElement('span');
+      dot.className = 'dot w-4 text-center text-slate-500';
+      dot.textContent = '○';
+      var span = document.createElement('span');
+      span.textContent = label;
+      li.appendChild(dot);
+      li.appendChild(span);
+      list.appendChild(li);
+    });
+    list.classList.remove('hidden');
+
+    var i = 0;
+    function tick() {
+      if (i > 0) {
+        var prev = list.querySelector('[data-i="' + (i - 1) + '"]');
+        if (prev) {
+          prev.classList.remove('active');
+          prev.classList.add('done');
+          prev.querySelector('.dot').textContent = '✓';
+          prev.querySelector('.dot').classList.add('text-emerald-400');
+        }
+      }
+      if (i >= STEPS.length) {
+        done();
+        return;
+      }
+      var cur = list.querySelector('[data-i="' + i + '"]');
+      if (cur) {
+        cur.classList.add('active');
+        cur.querySelector('.dot').textContent = '◐';
+        cur.querySelector('.dot').classList.add('text-cyan-300');
+      }
+      i += 1;
+      setTimeout(tick, 300 + Math.random() * 170);
+    }
+    tick();
+  }
+
+  function paintResult() {
+    var skin = SKINS[current.skinIdx];
+    var promptText = current.prompt;
+
+    $('gameTitle').textContent = current.title;
+    $('gameMeta').textContent = 'Three.js · 16:9 · ' + skin.note;
+    $('skinBadge').textContent = skin.name;
+
+    var mech = makeMechanics(promptText);
+    var ml = $('mechList');
+    ml.innerHTML = '';
+    mech.forEach(function (m) {
+      var sp = document.createElement('span');
+      sp.className = 'rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] text-slate-300';
+      sp.textContent = m;
+      ml.appendChild(sp);
+    });
+
+    var st = makeStats(promptText, current.skinIdx);
+    $('statsBuild').textContent = st.build + 's';
+    $('statsBundle').textContent = st.bundle + ' MB';
+    $('statsWin').textContent = st.win + '%';
+    $('statsCtr').textContent = st.ctr + '%';
+  }
+
+  function generate() {
+    if (generating) return;
+    generating = true;
+
+    var prompt = $('prompt').value.trim();
+    if (!prompt) {
+      prompt = 'A neon cyberpunk hoverbike racer where you dodge traffic and collect coins';
+      $('prompt').value = prompt;
+    }
+
+    current.prompt = prompt;
+    current.title = makeTitle(prompt);
+    current.skinIdx = 0;
+    current.variant = 0;
+
+    var btn = $('generate');
+    btn.disabled = true;
+    btn.classList.add('opacity-80');
+    btn.innerHTML = '<span class="spin"></span>Building prototype…';
+
+    $('exportPanel').classList.add('hidden');
+    $('skeleton').classList.remove('hidden');
+    $('stage').classList.add('hidden');
+    $('resultMeta').classList.add('hidden');
+    $('actions').classList.add('hidden');
+
+    runSteps(function () {
+      $('steps').classList.add('hidden');
+      $('skeleton').classList.add('hidden');
+      $('stage').classList.remove('hidden');
+      $('resultMeta').classList.remove('hidden');
+      $('actions').classList.remove('hidden');
+      $('actions').classList.add('grid');
+
+      G.skin = SKINS[current.skinIdx];
+      paintResult();
+
+      requestAnimationFrame(function () {
+        fit();
+        resetGame();
+      });
+
+      generating = false;
+      btn.disabled = false;
+      btn.classList.remove('opacity-80');
+      btn.innerHTML = 'Regenerate prototype →';
+
+      toast('Prototype ready', current.title + ' · ' + SKINS[current.skinIdx].name + ' (sample build)');
+    });
+  }
+
+  $('generate').addEventListener('click', generate);
+
+  /* ------------------------------------------------------------------ *
+   * Remix / Export / Publish
+   * ------------------------------------------------------------------ */
+  $('remix').addEventListener('click', function () {
+    current.skinIdx = (current.skinIdx + 1) % SKINS.length;
+    current.variant += 1;
+    G.skin = SKINS[current.skinIdx];
+    paintResult();
+    toast('Re-skinned to ' + SKINS[current.skinIdx].name,
+      'Mechanics untouched · ad variant ' + 'ABCDEFGH'[current.variant % 8] + ' (sample data)');
+  });
+
+  $('export').addEventListener('click', function () {
+    var st = makeStats(current.prompt, current.skinIdx);
+    var panel = $('exportPanel');
+    var variantLetter = 'ABCDEFGH'[current.variant % 8];
+    panel.innerHTML =
+      '<div class="flex items-center justify-between">' +
+        '<span class="font-medium text-slate-200">Export bundles</span>' +
+        '<span class="text-[10px] uppercase tracking-wider text-cyan-300">Sample data</span>' +
+      '</div>' +
+      '<ul class="mt-2 space-y-1.5 text-slate-400">' +
+        '<li>✅ itch.io WebGL build — ' + st.bundle + ' MB</li>' +
+        '<li>✅ Playable ad 9:16 · variant ' + variantLetter + ' — MRAID 3.0</li>' +
+        '<li>✅ AppLovin · Meta · TikTok · Mintegral · Unity Ads · Moloco · Liftoff · Google Ads · Pangle</li>' +
+        '<li>✅ Telegram mini game package + cover art + 6s trailer</li>' +
+      '</ul>' +
+      '<p class="mt-2 text-[11px] text-slate-500">Downloads are simulated in this concept demo.</p>';
+    panel.classList.remove('hidden');
+    toast('Export queued', '4 bundles · variant ' + variantLetter + ' (nothing was downloaded)');
+  });
+
+  $('publish').addEventListener('click', function () {
+    toast('Publishing is gated in the concept demo',
+      current.title + ' would ship to itch.io + Telegram. Join the waitlist for the hosted beta.');
+    var el = $('waitlist');
+    if (el && el.scrollIntoView) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  });
+
+  /* ------------------------------------------------------------------ *
+   * Pricing buttons + waitlist
+   * ------------------------------------------------------------------ */
+  Array.prototype.forEach.call(document.querySelectorAll('.plan-btn'), function (b) {
+    b.addEventListener('click', function () {
+      var plan = b.getAttribute('data-plan') || 'Studio';
+      toast(plan + ' plan selected', 'Concept demo only — no account was created and no payment was taken.');
+    });
+  });
+
+  $('waitlistForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = $('email').value.trim();
+    var msg = $('waitlistMsg');
+    if (!email || email.indexOf('@') < 1 || email.indexOf('.') < 0) {
+      msg.textContent = 'Please enter a valid email address.';
+      msg.className = 'mt-2 text-xs text-rose-300';
+      msg.classList.remove('hidden');
+      return;
+    }
+    msg.textContent = "You're on the list — this is a demo, nothing was submitted.";
+    msg.className = 'mt-2 text-xs text-emerald-300';
+    msg.classList.remove('hidden');
+    $('email').value = '';
+    toast('Invite requested', "Demo only — no data left your browser.");
+  });
+})();
+</script>
+</body>
+</html>

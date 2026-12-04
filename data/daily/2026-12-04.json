@@ -1,0 +1,81 @@
+{
+ "date": "2026-12-04",
+ "headline": "OpenGame：让编程助手变成游戏工作室",
+ "summary_md": "OpenGame (nexu-io/opengame) is an open-source \"Super Game Agent\" that plugs Claude Code, Codex, DeepSeek, or any of about 20 local coding agents into a full game pipeline. Instead of just writing code, the agent drives 3D gameplay, art, music, voice, and SFX, then walks a game from idea to build. It ships with 25 playable Three.js/HTML5 templates under an Apache-2.0 license, all editable and remixable, so you can keep working mechanics and swap the theme, characters, and art.\n\nThe repo is getting attention for a practical reason: the output is monetization-shaped. Beyond itch.io, the README lists export targets like 9:16 playable ads for ad networks including AppLovin, Meta, TikTok/Pangle, and Mintegral, plus mini-game platforms. Playable ads are a real budget line for mobile studios, and generating variants from a working template is tedious manual work today. OpenGame packages that as a prompt-driven flow.\n\nWhere the product opportunity is: a hosted \"Game Studio\" web app. Type a prompt, get a playable mini-game or ad creative, preview it in-browser, and export a zip or a network-ready build. The buyers are small ad agencies and indie studios that need many ad variants cheaply, and vibe coders who want a shareable game without setting up Node, Git LFS, and a local toolchain. Per the README, the current local setup needs Node 22.18+, Git LFS, and a source build, which is a real barrier. A hosted layer removes that and is the obvious paid tier.",
+ "title_en": "OpenGame: Turn Coding Agents into a Game Studio",
+ "tagline_en": "Prompt your coding agent and get a publishable HTML5 mini-game or playable ad.",
+ "pick": {
+  "full_name": "nexu-io/opengame",
+  "url": "https://github.com/nexu-io/opengame",
+  "description": "The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ viral games to remix. Publish 3D & mini-games to TapTap, WeChat, Douyin, Telegram & itch.io, and playable ads to 9 networks (AppLovin, Meta, TikTok & more).",
+  "license": "Apache-2.0",
+  "stars": 5422,
+  "daily_rate": 602.4,
+  "category": "AI应用",
+  "one_liner": "把Claude、Codex等编程助手变成AI游戏工作室，一句话生成可发布的小游戏",
+  "one_liner_en": "Turn your coding agent into an AI game studio that ships playable games from one prompt",
+  "reason": "话题性与演示效果强，Apache 许可友好，可做英文可玩广告与 indie 生成工具；但增长与宣传水分大、渠道偏国内，需降预期。",
+  "content": 8.0,
+  "startup": 7.1,
+  "final": 7.63,
+  "category_penalty": 0
+ },
+ "demo_path": "demos/2026-12-04-nexu-io-opengame",
+ "top": [
+  {
+   "full_name": "nexu-io/opengame",
+   "url": "https://github.com/nexu-io/opengame",
+   "one_liner": "把Claude、Codex等编程助手变成AI游戏工作室，一句话生成可发布的小游戏",
+   "reason": "话题性与演示效果强，Apache 许可友好，可做英文可玩广告与 indie 生成工具；但增长与宣传水分大、渠道偏国内，需降预期。",
+   "one_liner_en": "Turn your coding agent into an AI game studio that ships playable games from one prompt",
+   "content": 8.0,
+   "startup": 7.1,
+   "final": 7.63,
+   "category_penalty": 0
+  },
+  {
+   "full_name": "baidu/Unlimited-SVG",
+   "url": "https://github.com/baidu/Unlimited-SVG",
+   "one_liner": "把任意图片一键转成可编辑的 SVG 矢量图",
+   "reason": "视觉冲击强、需求真实、MIT 宽松，但属大厂模型权重发布，产品化要靠托管推理与工作流包装，差异化空间中等。",
+   "one_liner_en": "Turn any image into an editable SVG vector file",
+   "content": 8.0,
+   "startup": 6.9,
+   "final": 7.5,
+   "category_penalty": 0
+  },
+  {
+   "full_name": "erkamyaman/unslop-anything",
+   "url": "https://github.com/erkamyaman/unslop-anything",
+   "one_liner": "找出并修掉App里一眼就像AI生成的界面",
+   "reason": "话题性和可读性极强，踩中AI slop浪潮；但产品本质是规则包，付费意愿和护城河都偏弱，适合做爆款内容而非重仓产品。",
+   "one_liner_en": "Find and fix UI that looks AI-generated in your app",
+   "content": 8.67,
+   "startup": 7.1,
+   "final": 6.93,
+   "category_penalty": 0.8
+  },
+  {
+   "full_name": "sarvarbekabdupattoyev/dictator-win",
+   "url": "https://github.com/sarvarbekabdupattoyev/dictator-win",
+   "one_liner": "把你语音说的话实时输入任意Windows程序的AI助手",
+   "reason": "语音听写加桌面代理是真实需求，界面已成熟，Apache许可证干净，但Windows限定、刷星疑点与安全责任是主要风险，适合做内容，产品化需重做分发与信任。",
+   "one_liner_en": "An AI agent for Windows that types your voice into any app and handles Telegram for you",
+   "content": 7.33,
+   "startup": 6.35,
+   "final": 6.87,
+   "category_penalty": 0
+  },
+  {
+   "full_name": "gelenmedya/rustyfiles",
+   "url": "https://github.com/gelenmedya/rustyfiles",
+   "one_liner": "号称永不卡顿的极速文件管理器",
+   "reason": "增长猛、README 数据扎实、MIT 安全，适合做内容；但已是成熟成品且赛道拥挤，变现天花板低。",
+   "one_liner_en": "A file manager that never freezes on huge folders",
+   "content": 7.33,
+   "startup": 6.05,
+   "final": 6.75,
+   "category_penalty": 0
+  }
+ ]
+}

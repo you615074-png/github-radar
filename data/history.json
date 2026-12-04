@@ -263,6 +263,12 @@
    "full_name": "antfu/img-auto-parallax",
    "category": "多媒体创作",
    "final": 7.19
+  },
+  {
+   "date": "2026-12-04",
+   "full_name": "nexu-io/opengame",
+   "category": "AI应用",
+   "final": 7.63
   }
  ],
  "top": {
@@ -368,7 +374,7 @@
   "pierridotite/mobile-agent-testers": "2026-11-26",
   "Moh4696/inkworks-skill": "2026-11-26",
   "valentderah/totk-pc-recomp": "2026-11-26",
-  "nexu-io/opengame": "2026-11-26",
+  "nexu-io/opengame": "2026-12-04",
   "Avaneesh-Inamdar/Stream-Tube-Desktop": "2026-11-26",
   "jingyaogong/minimind": "2026-11-27",
   "gary23w/f-ck_data_brokers": "2026-11-27",
@@ -391,39 +397,13 @@
   "antfu/img-auto-parallax": "2026-12-03",
   "gokayfem/glsl-studies": "2026-12-03",
   "wrong-nebula/forma": "2026-12-03",
-  "XinaTian/MROffice": "2026-12-03"
+  "XinaTian/MROffice": "2026-12-03",
+  "baidu/Unlimited-SVG": "2026-12-04",
+  "erkamyaman/unslop-anything": "2026-12-04",
+  "sarvarbekabdupattoyev/dictator-win": "2026-12-04",
+  "gelenmedya/rustyfiles": "2026-12-04"
  },
  "scores": {
-  "storytold/craft-anything": {
-   "date": "2026-11-26",
-   "v": 3,
-   "eval": {
-    "category": "开发者工具",
-    "one_liner": "用AI拆解任意网站或游戏，再照着生成一个你自己的版本",
-    "one_liner_en": "Inspect how any website, app or game works, then let AI rebuild your own version",
-    "target_user": "想快速复刻界面/玩法的独立开发者、独立游戏作者、学习逆向与前端的学生和爱好者",
-    "scores": {
-     "topicality": 9,
-     "accessibility": 7,
-     "wow": 9,
-     "pain": 6,
-     "packaging_room": 5,
-     "monetization": 5,
-     "license_safety": 9,
-     "demoability": 7
-    },
-    "product_idea": "浏览器里的\"复刻工作台\"：贴网址、截图对比相似度、一键导出可运行项目，按次或订阅收费",
-    "demo_idea": "网页里贴一个网站地址，30秒后并排展示原站和AI重建版，并给出相似度评分",
-    "attack_tool": false,
-    "red_flags": [
-     "Deep模式内置Ghidra反编译、反汇编、破解他人网站JS，复刻他人产品涉嫌侵犯版权/商业外观，法律风险高",
-     "项目自带同名商业站点ArtCraft、Discord与付费应用矩阵，并非纯开源冷启动项目",
-     "实际是编码Agent外壳+爬取工具链，核心能力依赖外部LLM，个人很难做出差异化",
-     "AI复刻出的\"山寨版\"在App Store/Product Hunt上易被拒稿或引发侵权投诉"
-    ],
-    "reason": "话题性和惊艳感强、增长猛，但法律灰色、商业化已被官方占位，适合做内容不适合做产品。"
-   }
-  },
   "meta/astryx": {
    "date": "2026-12-03",
    "v": 3,
@@ -455,13 +435,13 @@
    }
   },
   "google-labs-code/stitch-skills": {
-   "date": "2026-11-26",
+   "date": "2026-12-04",
    "v": 3,
    "eval": {
     "category": "开发者工具",
-    "one_liner": "让 AI 编程助手直接调用谷歌 Stitch 生成和修改界面设计",
-    "one_liner_en": "Agent skills that let coding agents generate and edit UI designs in Google Stitch",
-    "target_user": "使用 Claude Code、Cursor 的独立开发者与小型产品团队里的前端、全栈工程师",
+    "one_liner": "让 Claude Code 等编程助手直接调用 Google Stitch 生成和改写 UI 设计的技能包",
+    "one_liner_en": "Agent skills that let coding assistants design and edit UI through Google Stitch",
+    "target_user": "美国和全球使用 Claude Code、Cursor 的独立开发者、设计工程师和小型 SaaS 团队",
     "scores": {
      "topicality": 8,
      "accessibility": 5,
@@ -470,80 +450,49 @@
      "packaging_room": 2,
      "monetization": 2,
      "license_safety": 9,
-     "demoability": 6
+     "demoability": 5
     },
-    "product_idea": "没有独立产品形态；最多做 Stitch 提示词模板库或设计系统转 DESIGN.md 的轻量工具。",
-    "demo_idea": "网页输入一句话，展示 agent 调用 Stitch 生成三版手机界面并加主题，30 秒出图。",
+    "product_idea": "几乎没空间，这是 Google 官方 Stitch 生态的配套技能库，个人只能做托管/配置向导类小工具",
+    "demo_idea": "网页里模拟一段对话：agent 调 Stitch 生成登录页并导出到 Cursor，前后对比",
     "attack_tool": false,
     "red_flags": [
-     "谷歌官方团队项目，本质是 MCP 插件集合，个人难以在其上做差异化产品",
-     "强依赖 Stitch MCP 账号与凭证，无独立价值，无法自建付费闭环",
-     "README 大量安装配置说明，属于集成文档而非可包装的产品雏形",
-     "Agent Skills 生态尚早，跨 agent 兼容性反复变动，维护成本高"
+     "Google 官方实验室项目，用户会直接装原版，第三方难以差异化",
+     "强绑定 Stitch MCP 和 Google API key，依附大厂服务，随时可能被官方吸收",
+     "本质是技能说明和配置文档集合，不是可独立包装的产品",
+     "付费点很弱，用户不会为配置文件付费，只能靠教程或咨询变现"
     ],
-    "reason": "话题性和谷歌加持带来流量，适合做内容；但它是大厂官方集成插件，无产品化空间和收费路径，创业价值低。"
-   }
-  },
-  "valentderah/totk-pc-recomp": {
-   "date": "2026-11-26",
-   "v": 3,
-   "eval": {
-    "category": "生活娱乐",
-    "one_liner": "把《塞尔达：王国之泪》静态重编译成 PC 原生游戏，60帧 4K 运行",
-    "one_liner_en": "Play Tears of the Kingdom natively on PC with 60fps, 4K, DLSS and mods.",
-    "target_user": "拥有正版 Switch 游戏、追求高帧率/高画质的欧美 PC 玩家与 Steam Deck 用户（模拟器社区）",
-    "scores": {
-     "topicality": 9,
-     "accessibility": 7,
-     "wow": 9,
-     "pain": 6,
-     "packaging_room": 5,
-     "monetization": 3,
-     "license_safety": 9,
-     "demoability": 8
-    },
-    "product_idea": "做成图形化一键安装器加性能调优面板，面向不想折腾模拟器的 PC 玩家",
-    "demo_idea": "网页分屏对比：Switch 原版 30 帧 vs PC 原生 60 帧 4K 加 DLSS，滑动对比",
-    "attack_tool": false,
-    "red_flags": [
-     "需要用户自行导出正版游戏文件，法律上处于任天堂版权与 DMCA 灰色地带，商业分发风险极高",
-     "项目本身已是完整可用的成品安装器，几乎没有做产品化包装的空间",
-     "核心价值依赖任天堂作品，无法独立商业化，随时可能被 DMCA 下架，历史上类似项目如 Yuzu 已被起诉",
-     "项目依赖多种第三方重编译/模拟器代码，第三方许可证需仔细核查",
-     "早期开发阶段，存在视觉 bug 和崩溃"
-    ],
-    "reason": "话题性和惊喜感极强，演示效果好，但法律风险致命、只能做内容不能做产品，变现几乎为零"
+    "reason": "传播价值不错，MCP 与 Agent Skills 话题正热；但它只是大厂官方配套技能库，没有产品化和商业化空间，适合做内容不适合创业。"
    }
   },
   "Hut-hzf/ung220z-tool": {
-   "date": "2026-11-26",
+   "date": "2026-12-04",
    "v": 3,
    "eval": {
     "category": "安全",
-    "one_liner": "一键找回自家光猫管理员密码的小工具",
-    "one_liner_en": "A script that recovers your own ONT router's admin credentials via Telnet.",
-    "target_user": "美国/全球自建家庭网络、想迁移宽带配置或找回光猫密码的技术爱好者",
+    "one_liner": "从自己家的光猫里一键找回忘了的管理员密码",
+    "one_liner_en": "Recover your own forgotten router/ONT admin password in one click",
+    "target_user": "美国/全球用运营商光猫、需要改桥接/端口映射但被锁管理员权限的技术型家庭用户与小型 ISP 装维人员",
     "scores": {
-     "topicality": 5,
+     "topicality": 7,
      "accessibility": 5,
      "wow": 6,
-     "pain": 4,
-     "packaging_room": 4,
-     "monetization": 2,
+     "pain": 6,
+     "packaging_room": 6,
+     "monetization": 3,
      "license_safety": 9,
-     "demoability": 4
+     "demoability": 3
     },
-    "product_idea": "面向 ISP 用户的光猫自助管理网页，自动识别固件并导出宽带与 Wi-Fi 配置",
-    "demo_idea": "模拟一个光猫登录页，一键显示解密后的 Wi-Fi 密码与 PPPoE 账号",
+    "product_idea": "面向海外运营商光猫的本地密码自查桌面小工具，自动识别型号并导出配置备份",
+    "demo_idea": "网页模拟光猫后台界面，点一下自动填出被隐藏的 PPPoE 和 WiFi 密码",
     "attack_tool": true,
     "red_flags": [
-     "本质是提取他人设备凭据的自动化利用工具，README 强调查找漏洞路径（webFac 工厂模式、开 Telnet、读 /etc/shadow），攻击属性明显",
-     "目标设备是运营商（中国移动等）管理的 ONT，用户通常无所有权，法律与 CFAA 风险高",
-     "几乎无美国市场需求：UNG220Z、中兴、烽火、华为光猫主要在中国部署，与目标市场不匹配",
-     "无付费意愿与商业模式，只能做安全科普内容",
-     "在国外分发可能被视为帮助未授权访问设备"
+     "核心能力是读取设备配置库、破解 /etc/shadow 出厂口令、开启 Telnet，与入侵他人设备的 exploit 工具高度重合，README 的免责声明无法改变工具性质",
+     "海外（美国 Comcast/Xfinity、AT&T、Frontier）光猫几乎不开放 Telnet 且固件不同，多厂商适配只覆盖中国运营商机型，对目标市场几乎无用",
+     "商业化为零：用户一年用一次，且可免费获取，没有付费意愿",
+     "触碰美国 CFAA 与 DMCA 反规避条款（绕过设备访问控制）风险",
+     "严重依赖中国运营商定制固件与 CMCCAdmin 等默认口令，属于只在特定市场成立的场景"
     ],
-    "reason": "技术完成度不错，但它是针对国内运营商光猫的凭据提取利用工具，攻击属性明确，美国市场和商业化都站不住，只适合做安全科普选题。"
+    "reason": "技术和传播有热度，但本质上是设备入侵/提权工具，且适配的机型集中在国内运营商光猫，对美国市场几乎没有需求，商业化和包装空间都很低，只适合做安全科普内容，不适合做成产品。"
    }
   },
   "firecrawl/firecrawl": {
@@ -849,309 +798,67 @@
     "reason": "痛点真实、增长快、MIT 宽松，但完全寄生在 Antigravity 生态，产品差异化与长期价值有限。"
    }
   },
-  "lsernau/grh-lean": {
-   "date": "2026-11-26",
-   "v": 3,
-   "eval": {
-    "category": "其他",
-    "one_liner": "用 Lean 4 形式化证明黎曼猜想的 AI 生成代码仓库",
-    "one_liner_en": "A Lean 4 formal proof of the Riemann Hypothesis, generated with Claude",
-    "target_user": "数学研究者、形式化验证爱好者、AI 研究者（愿意付费的人群极少）",
-    "scores": {
-     "topicality": 9,
-     "accessibility": 6,
-     "wow": 9,
-     "pain": 2,
-     "packaging_room": 2,
-     "monetization": 1,
-     "license_safety": 8,
-     "demoability": 3
-    },
-    "product_idea": "把这份证明转成交互式讲解网站，逐段解释每个引理的作用，并标注出可能的漏洞",
-    "demo_idea": "网页左侧显示 Lean 代码，右侧逐条展开证明思路，并实时显示公理检查结果",
-    "attack_tool": false,
-    "red_flags": [
-     "本质是论文、研究产物，不是可产品化的软件",
-     "作者声明不维护、不接受贡献，也未经过数学家人工审阅",
-     "Anthropic 官方产物，个人无法在其上做差异化",
-     "没有用户痛点，也没有付费场景"
-    ],
-    "reason": "传播话题性和惊喜感很强，但不是产品：没有用户可以付费的痛点，而且是大厂研究产物，包装空间极小，只适合做一条内容。"
-   }
-  },
-  "alesha-pro/llm.asm": {
-   "date": "2026-11-26",
-   "v": 3,
-   "eval": {
-    "category": "AI基础设施",
-    "one_liner": "用纯汇编写的超小体积大模型推理与训练引擎",
-    "one_liner_en": "Run and train an LLM in pure assembly, smaller than a photo",
-    "target_user": "想炫技的极客开发者、嵌入式与边缘算力团队、技术内容创作者",
-    "scores": {
-     "topicality": 8,
-     "accessibility": 6,
-     "wow": 9,
-     "pain": 3,
-     "packaging_room": 5,
-     "monetization": 2,
-     "license_safety": 10,
-     "demoability": 7
-    },
-    "product_idea": "把 14KB 推理引擎做成一键跑起来的极简 CLI 或网页沙盒，展示体积与速度",
-    "demo_idea": "网页里并排跑同一模型，对比汇编引擎与普通方案的文件体积和生成速度",
-    "attack_tool": false,
-    "red_flags": [
-     "纯汇编维护成本极高，面向极客小众，付费意愿弱",
-     "对标 llama.cpp 属性能优化层，难以形成产品护城河",
-     "易被视作技术演示噱头，缺乏明确商业场景",
-     "创建仅 1 天、星标暴增，真实性与可持续性待观察"
-    ],
-    "reason": "话题性和惊喜感极强，是极佳的内容素材；但受众极窄、商业变现路径模糊，更适合做爆款内容而非产品。"
-   }
-  },
-  "avatarmanz/VIctory-7900XTX": {
-   "date": "2026-11-26",
-   "v": 3,
-   "eval": {
-    "category": "其他",
-    "one_liner": "在 PC 上原生跑 Xbox 主机游戏的兼容层，靠改渲染管线冲 30fps",
-    "one_liner_en": "Run your own Xbox Series game on PC, patching its renderer for 30+ fps",
-    "target_user": "拥有自购 Xbox 游戏备份、追求高帧率的 PC 硬件玩家（美国 / 欧洲高端显卡社区）",
-    "scores": {
-     "topicality": 9,
-     "accessibility": 7,
-     "wow": 8,
-     "pain": 6,
-     "packaging_room": 6,
-     "monetization": 3,
-     "license_safety": 4,
-     "demoability": 5
-    },
-    "product_idea": "打包成图形化启动器：一键检测硬件、预编译着色器、自动开兼容补丁，卖付费版预设",
-    "demo_idea": "网页对比同一场景开补丁前后 13fps 到 22fps 的帧时间曲线和画面闪烁问题",
-    "attack_tool": false,
-    "red_flags": [
-     "几乎无法合法商业化：依赖用户自持游戏转储，实际场景常与盗版、DRM 绕过纠缠",
-     "GPL-3.0 传染且项目自带法律灰区，商业包装空间受限",
-     "仅单机单卡实测，状态极早期（1 天），稳定性风险高",
-     "涉及主机游戏版权与逆向，DMCA 及发行商法律风险",
-     "受众极窄，付费意愿低，难做订阅或 SaaS"
-    ],
-    "reason": "话题性和技术硬核度极高，内容传播价值强；但法律与 GPL 双重限制，商业化几乎不可行，更适合做深度解析内容而非产品。"
-   }
-  },
   "Reukix/Reloc": {
-   "date": "2026-11-26",
+   "date": "2026-12-04",
    "v": 3,
    "eval": {
     "category": "开发者工具",
-    "one_liner": "让 iPhone 假装自己是外接 GPS，随意改定位",
-    "one_liner_en": "Make your iPhone believe an external GPS is feeding it any location you pick",
-    "target_user": "做 LBS / 打车 / 社交 App 的 iOS 开发者与 QA 团队，以及需要测试定位的自动化测试工程师",
+    "one_liner": "在 iPhone 上不用电脑就能模拟 GPS 定位的 App",
+    "one_liner_en": "Simulate your iPhone's GPS location with no computer or jailbreak",
+    "target_user": "做位置类 App 和 GPS 打卡工具的开发者、玩 AR 和位置游戏的 iOS 用户，以及需要测试定位 QA 的团队",
     "scores": {
-     "topicality": 7,
-     "accessibility": 6,
-     "wow": 8,
-     "pain": 7,
-     "packaging_room": 6,
-     "monetization": 4,
-     "license_safety": 2,
-     "demoability": 7
-    },
-    "product_idea": "给 iOS 测试团队的外设级定位模拟工具，做签名分发 + 一键配对向导 + 团队共享测试点",
-    "demo_idea": "网页地图点一个坐标，演示 iPhone 上打卡 App 立即显示新位置的对比画面",
-    "attack_tool": false,
-    "red_flags": [
-     "AGPL-3.0，商用或网络服务需开源，商业包装受限",
-     "依赖外部代理做 10.7.0.1 回环，且需自备 MFi 凭据，合规与获取门槛高",
-     "本质是欺骗系统定位，容易被用于签到打卡、游戏、约会 App 作弊，可能违反平台条款",
-     "需要未签名 IPA 侧载，难以上架 App Store，分发渠道受限",
-     "项目仅 1 天、539 星，真实性待验证"
-    ],
-    "reason": "技术极客感强、话题足，但许可证与平台合规是硬伤，商业化空间窄，适合做内容而非产品。"
-   }
-  },
-  "DoubleGhosty/cool_fox": {
-   "date": "2026-11-26",
-   "v": 3,
-   "eval": {
-    "category": "其他",
-    "one_liner": "让 Xbox 游戏在 Windows 电脑上原生运行的兼容层，还很快",
-    "one_liner_en": "A compatibility layer that runs an Xbox game natively on Windows PCs, fast",
-    "target_user": "有 Xbox 主机游戏完整备份、电脑配置较高的 PC 玩家和模拟器爱好者",
-    "scores": {
-     "topicality": 7,
-     "accessibility": 5,
-     "wow": 8,
-     "pain": 5,
-     "packaging_room": 4,
-     "monetization": 2,
-     "license_safety": 4,
-     "demoability": 3
-    },
-    "product_idea": "打包成一键安装的图形界面启动器，自动配置显卡、缓存和着色器，先做合法备份相关的合规引导",
-    "demo_idea": "并排展示同一场景在 280ms 与 50ms 每帧下的对比，配上帧率曲线和画面截图",
-    "attack_tool": false,
-    "red_flags": [
-     "本质是游戏模拟与兼容层，需要用户自备完整游戏备份，法律风险极高，涉及 DMCA 反规避条款",
-     "与版权游戏绑定，无法公开演示，也难以合法商业化收费",
-     "GPL-3.0 许可证，商业闭源包装受限",
-     "依赖特定 AMD 显卡和 Windows 环境，体验门槛高",
-     "仓库为镜像，且创建仅 1 天但已 450 星，热度数据可疑"
-    ],
-    "reason": "技术极客感强，传播有话题，但法律风险高、受众窄、无合法收费路径，更适合做内容而非产品"
-   }
-  },
-  "qianyiai/kurocat": {
-   "date": "2026-11-26",
-   "v": 3,
-   "eval": {
-    "category": "其他",
-    "one_liner": "桌面上会跟着你打字跳舞的3D小黑猫，还能当AI写代码的搭子",
-    "one_liner_en": "A tiny 3D desktop cat that reacts to your typing and vibes with your AI coding tools",
-    "target_user": "Twitch/YouTube 主播、写码直播的程序员、桌面美化爱好者，尤其是 OBS 直播和 coding stream 人群",
-    "scores": {
-     "topicality": 7,
-     "accessibility": 9,
+     "topicality": 8,
+     "accessibility": 7,
      "wow": 7,
-     "pain": 4,
-     "packaging_room": 5,
-     "monetization": 5,
-     "license_safety": 10,
-     "demoability": 9
-    },
-    "product_idea": "做 OBS/直播场景的『桌面宠物+打字可视化』付费皮肤包与订阅，猫形象按主播风格定制",
-    "demo_idea": "网页直接让访客敲键盘，小猫实时跟着打字动作和摸头互动，秒懂产品价值",
-    "attack_tool": false,
-    "red_flags": [
-     "对 Bongo Cat 的高度模仿，存在原创性和品牌差异化风险",
-     "宠物玩具类需求偏'有趣'而非高频刚需，付费转化弱",
-     "项目已自带完整官网、多平台安装包和 Homebrew，开源版完成度高，包装空间有限",
-     "受众大量在国内（豆包、国内高速源），英文市场付费意愿需验证",
-     "全局键鼠监听会触发 macOS 辅助功能/输入监控权限和用户隐私顾虑"
-    ],
-    "reason": "演示性和易懂度极强、MIT 干净，但本质是 Bongo Cat 类趣味玩具，痛点弱、打包空间小，做内容优于做产品，变现靠直播皮肤定制更现实。"
-   }
-  },
-  "Moh4696/inkworks-skill": {
-   "date": "2026-11-26",
-   "v": 3,
-   "eval": {
-    "category": "AI应用",
-    "one_liner": "让你的 AI 编程助手生成可交互的 3D 工程图纸式原理动画页",
-    "one_liner_en": "An agent skill that turns prompts into interactive 3D engineering-drawing explainer pages",
-    "target_user": "教育内容创作者、科普博主、工程与 STEM 教师、技术营销团队",
-    "scores": {
-     "topicality": 8,
-     "accessibility": 8,
-     "wow": 8,
-     "pain": 5,
-     "packaging_room": 7,
-     "monetization": 4,
-     "license_safety": 9,
-     "demoability": 8
-    },
-    "product_idea": "做成托管式网页生成器：输入机器名称，输出可嵌入的 3D 原理页或短视频",
-    "demo_idea": "网页输入'汽车发动机'，30 秒渲染出可拖动、可慢放、可单缸跟踪的工程图动画",
-    "attack_tool": false,
-    "red_flags": [
-     "本质是 agent skill 加代码模板，不是独立产品，容易被同类 skill 复制",
-     "受众偏小众，付费意愿集中在教育内容团队而非个人",
-     "依赖 Claude Code、Codex 等第三方 agent 生态，渠道受制于人",
-     "star 单日暴涨 380，疑似刷榜或短期热度，留存存疑"
-    ],
-    "reason": "视觉风格独特、演示性强、MIT 友好，适合做内容；但只是技能模板，商业化路径弱，需包装成托管生成器才有付费空间"
-   }
-  },
-  "sybil-solutions/inference-optimisation-skill": {
-   "date": "2026-11-26",
-   "v": 3,
-   "eval": {
-    "category": "AI基础设施",
-    "one_liner": "教 AI 代理自动调优本地大模型推理速度的技能包",
-    "one_liner_en": "An agent skill that auto-tunes local LLM serving speed on any hardware",
-    "target_user": "自建本地 LLM 推理的开发者、小型 AI 团队、边缘部署与私有化部署工程师（美国 / 全球）",
-    "scores": {
-     "topicality": 8,
-     "accessibility": 3,
-     "wow": 6,
-     "pain": 6,
-     "packaging_room": 5,
-     "monetization": 4,
-     "license_safety": 10,
+     "pain": 7,
+     "packaging_room": 3,
+     "monetization": 2,
+     "license_safety": 2,
      "demoability": 3
     },
-    "product_idea": "把技能包做成带界面的本地推理调优 SaaS：一键基准测试、自动搜索配置、生成加速报告",
-    "demo_idea": "网页上传硬件和模型信息，模拟跑出调优前后 tok/s 对比曲线和通过门禁的配置卡",
+    "product_idea": "把它做成合规的 iOS 定位调试工具，面向开发者和 QA，提供团队授权和按设备计费",
+    "demo_idea": "在网页上对比同一台手机的 GPS 位置变化和地图上移动的轨迹点",
     "attack_tool": false,
     "red_flags": [
-     "本质是 prompt / 技能文档加脚本，离成熟产品还远",
-     "受众极窄，需要自己的 GPU 和本地部署环境才能体验",
-     "核心价值依赖真实硬件测量，纯网页难演示",
-     "README 数据来源自建仓库，缺乏第三方验证"
+     "项目已官方停止更新，明确提到被倒卖和灰黑产滥用",
+     "可以通过修改位置绕过打卡、游戏和平台风控，处于灰产边缘，存在被苹果封禁和规避平台规则的风险",
+     "AGPL-3.0 对商业闭源产品不友好",
+     "iOS 16+ 必须自签或侧载，安装门槛高，上架 App Store 基本无望",
+     "依赖 MFi-v3 鉴权凭据，授权和合规来源不明",
+     "核心是修改系统定位，演示很难在纯前端 30 秒内呈现"
     ],
-    "reason": "话题热、许可证干净，但受众窄、无法网页演示、商业化弱，更适合做内容而非包装成产品。"
+    "reason": "技术很硬核，话题性强，但本质是修改系统定位，属于灰产边缘，且项目已停更、许可证受限，商业化和长期产品化空间很小，只适合做内容，不适合包装成产品"
    }
   },
   "nexu-io/opengame": {
-   "date": "2026-11-26",
+   "date": "2026-12-04",
    "v": 3,
    "eval": {
     "category": "AI应用",
-    "one_liner": "用AI编程助手一句话生成可发布的小游戏",
-    "one_liner_en": "Turn your coding agent into a game studio that builds playable games",
-    "target_user": "美国/全球的独立游戏开发者、vibe coding 爱好者、TikTok/itch.io 小游戏创作者",
-    "scores": {
-     "topicality": 8,
-     "accessibility": 7,
-     "wow": 7,
-     "pain": 5,
-     "packaging_room": 7,
-     "monetization": 5,
-     "license_safety": 10,
-     "demoability": 7
-    },
-    "product_idea": "浏览器版AI游戏工作室：选模板、一句话改主题、导出可玩链接和9:16广告素材",
-    "demo_idea": "网页里点一个模板，输入一句话换成太空主题，30秒后直接玩到新游戏",
-    "attack_tool": false,
-    "red_flags": [
-     "仓库仅创建1天、星数增长异常，需警惕刷星和营销水分",
-     "重度依赖微信小游戏/抖音发布链路，对美区用户价值有限",
-     "明确内嵌商业导流（OpenDesign Go、黑五折扣），开源与变现边界模糊",
-     "AAA级3D游戏的宣称大概率夸大，实际效果需验证",
-     "核心依赖用户自备API Key和本地22种agent安装，上手门槛不低"
-    ],
-    "reason": "题材热、许可证干净、模板可演示，但星数异常、宣传夸大、国内渠道偏重，产品化需聚焦美区模板改皮+导出。"
-   }
-  },
-  "pierridotite/mobile-agent-testers": {
-   "date": "2026-11-26",
-   "v": 3,
-   "eval": {
-    "category": "开发者工具",
-    "one_liner": "20个AI测试员同时在20台虚拟手机上帮你找App的bug",
-    "one_liner_en": "20 AI testers run your mobile app on 20 virtual phones in parallel and report bugs",
-    "target_user": "欧美独立开发者、小型移动App团队（Flutter/React Native/Expo）、QA负责人",
+    "one_liner": "把Claude、Codex等编程助手变成AI游戏工作室，一句话生成可发布的小游戏",
+    "one_liner_en": "Turn your coding agent into an AI game studio that ships playable games from one prompt",
+    "target_user": "全球独立游戏开发者、vibe coding 爱好者、做 playable ads 买量的手游发行商与广告投放团队",
     "scores": {
      "topicality": 9,
-     "accessibility": 8,
-     "wow": 9,
-     "pain": 8,
-     "packaging_room": 8,
+     "accessibility": 7,
+     "wow": 8,
+     "pain": 6,
+     "packaging_room": 7,
      "monetization": 7,
-     "license_safety": 10,
+     "license_safety": 9,
      "demoability": 8
     },
-    "product_idea": "托管式移动AI众测服务：接上仓库即自动多设备跑测，出可视化bug报告和回归测试",
-    "demo_idea": "网页上传演示App，实时看20台手机并行点击找bug，地图热力图高亮发现的11个bug",
+    "product_idea": "托管版 Game Studio：网页里一句话生成小游戏，一键导出可玩广告和 itch.io 包",
+    "demo_idea": "网页输入一句创意，30 秒内生成可玩 3D 小游戏，点击 Remix 换皮并导出 playable ad",
     "attack_tool": false,
     "red_flags": [
-     "依赖GitHub Actions免费runner和Anthropic兼容模型，成本与稳定性受平台政策影响",
-     "依赖Claude等模型读截图，结果质量不稳定，误报可能影响信任",
-     "同一作者、9天2457星增长异常快，可能有营销助推",
-     "移动端多设备并发测试涉及App内数据，需注意隐私与客户代码保密"
+     "仓库仅创建 9 天、日增 600 星，增长可疑，疑似营销刷量",
+     "README 大量篇幅用于推销 OpenDesign Go 商业订阅与折扣，开源版实为引流",
+     "发布渠道偏中国平台（TapTap、微信、抖音、小红书），对美区价值有限",
+     "宣称 AAA 级 3D 与首款 100K 美元游戏，宣传明显夸大，demo 期望需下调",
+     "游戏生成质量与资产 LFS 体积、本地 Node/LFS 安装门槛高，普通用户上手难"
     ],
-    "reason": "痛点和演示性都很强，MIT许可、包装空间大；商业化路径清晰但依赖外部模型与CI平台，需做托管服务建立壁垒。"
+    "reason": "话题性与演示效果强，Apache 许可友好，可做英文可玩广告与 indie 生成工具；但增长与宣传水分大、渠道偏国内，需降预期。"
    }
   },
   "erkamyaman/rust-anything": {
@@ -4202,6 +3909,524 @@
      "1139 stars 且 6 天建库、日增 189，增长异常需警惕刷星"
     ],
     "reason": "素材质量高、MIT 友好、演示性极强，适合做内容爆款；但作为裸库商业化薄弱，须靠画廊+导出工具包装。"
+   }
+  },
+  "RX-003/g1-multiline-research": {
+   "date": "2026-12-04",
+   "v": 3,
+   "eval": {
+    "category": "其他",
+    "one_liner": "绕过平台限制低价开通 Google One 高阶会员的操作手册",
+    "one_liner_en": "A step-by-step guide to unlocking higher Google One tiers through subscription loopholes",
+    "target_user": "想低价用 Google One 的普通消费者，或研究订阅链路的安全研究者",
+    "scores": {
+     "topicality": 6,
+     "accessibility": 7,
+     "wow": 6,
+     "pain": 5,
+     "packaging_room": 2,
+     "monetization": 1,
+     "license_safety": 8,
+     "demoability": 2
+    },
+    "product_idea": "不适合做成产品：本质是在钻平台订阅规则的空子",
+    "demo_idea": "无法做成合规的前端 demo，只能靠录屏展示操作流程",
+    "attack_tool": false,
+    "red_flags": [
+     "利用 Google Play 订阅换购与取消顺序的漏洞来低价获取权益，属于绕过平台规则",
+     "明显违反 Google 服务条款，账号随时可能被封禁或追缴",
+     "README 自带免责声明，作者本人也不愿为使用后果负责",
+     "方法论依托特定时间点的平台行为，极不稳定，无法支撑产品化",
+     "涉及支付套利，在美国可能触及平台反欺诈政策与消费者保护风险"
+    ],
+    "reason": "内容猎奇有传播度，但本质是订阅漏洞套利，违反平台条款、无法产品化、商业化空间几乎为零，只适合做风险提示类内容而非创业项目。"
+   }
+  },
+  "stablyai/orca": {
+   "date": "2026-12-04",
+   "v": 3,
+   "eval": {
+    "category": "开发者工具",
+    "one_liner": "帮你同时指挥一群 AI 编程机器人干活的开发台",
+    "one_liner_en": "Run a fleet of AI coding agents from one IDE, desktop, phone or remote server.",
+    "target_user": "美国/全球的独立开发者、初创团队和重度用 Claude Code/Codex 的工程师",
+    "scores": {
+     "topicality": 9,
+     "accessibility": 5,
+     "wow": 7,
+     "pain": 7,
+     "packaging_room": 3,
+     "monetization": 4,
+     "license_safety": 9,
+     "demoability": 5
+    },
+    "product_idea": "把 Orca 包装成托管式多智能体编排 SaaS，含云端运行时和团队协作面板",
+    "demo_idea": "网页里模拟一个 Slack 指令触发多个 agent 并行修 bug 并产出 PR 的动画",
+    "attack_tool": false,
+    "red_flags": [
+     "已是成熟商业产品且有官网、App Store 和 YC 背景，个人几乎无差异化空间",
+     "stars 增速异常（日增 2000+）疑似刷量或营销驱动",
+     "核心依赖 Claude Code/Codex 等第三方订阅，存在平台依赖风险",
+     "移动/远程运行时涉及用户代码和凭证，企业客户会对安全合规敏感"
+    ],
+    "reason": "话题性强、演示有爆点，但已是成熟商业产品，包装和变现空间极小，只适合做内容不适合做产品。"
+   }
+  },
+  "luka0x12/Lyra": {
+   "date": "2026-12-04",
+   "v": 3,
+   "eval": {
+    "category": "AI基础设施",
+    "one_liner": "用一张消费级显卡从零训练出的小型语言模型全套流水线",
+    "one_liner_en": "A 326M small language model fully pretrained from scratch on a single RTX 3060 Ti",
+    "target_user": "想学 LLM 训练的学生、独立开发者、做本地小模型的 AI 爱好者（全球英文市场）",
+    "scores": {
+     "topicality": 8,
+     "accessibility": 7,
+     "wow": 9,
+     "pain": 4,
+     "packaging_room": 4,
+     "monetization": 3,
+     "license_safety": 3,
+     "demoability": 5
+    },
+    "product_idea": "做成「消费级显卡从零训练 LLM」的交互式课程与训练看板，带可复现的失败案例库",
+    "demo_idea": "网页里加载量化后的 326M 模型，输入问题实时出字，旁边展示训练损失曲线",
+    "attack_tool": false,
+    "red_flags": [
+     "权重是 CC-BY-NC-4.0，且训练数据含非商用子集，不能用于商业产品",
+     "本质是模型权重加训练脚本，属「论文复现/模型权重」类，产品化空间有限",
+     "作者是 14 岁少年的个人项目，后续维护不确定",
+     "模型能力弱（perplexity 10、326M），实际使用价值低，卖点主要是故事和教学"
+    ],
+    "reason": "故事性和教学价值极高，非常适合做内容，但非商用权重和弱模型能力让商业产品化几乎走不通，只适合内容加课程变现"
+   }
+  },
+  "mattpocock/skills": {
+   "date": "2026-12-04",
+   "v": 3,
+   "eval": {
+    "category": "开发者工具",
+    "one_liner": "给 AI 编程助手用的提示词技能包，帮它先问清需求再写代码",
+    "one_liner_en": "Prompt skills that make AI coding agents ask what you want before writing code",
+    "target_user": "用 Claude Code / Codex 等 AI 编程工具的欧美专业开发者与小型工程团队",
+    "scores": {
+     "topicality": 9,
+     "accessibility": 6,
+     "wow": 5,
+     "pain": 8,
+     "packaging_room": 3,
+     "monetization": 4,
+     "license_safety": 9,
+     "demoability": 5
+    },
+    "product_idea": "做成团队级 AI 编码规范平台：技能库+共享术语表+对齐审查，按席位订阅",
+    "demo_idea": "网页模拟同一需求：无技能直接乱写代码，加技能后先反问 5 个问题再产出",
+    "attack_tool": false,
+    "red_flags": [
+     "本质是 Markdown 提示词集合，非软件产品，无技术壁垒",
+     "作者本人已是头部技术网红，自带 6 万订阅，内容与个人品牌强绑定",
+     "官方已维护 skills.sh 分发渠道，第三方包装空间窄",
+     "各模型厂商正在原生内化此类能力，长期被平台吞并风险高",
+     "付费意愿弱：MIT 免费可复制"
+    ],
+    "reason": "话题热、痛点真实、传播性强，但形态是个人提示词库，商业化靠作者品牌而非产品，适合做内容不适合包装。"
+   }
+  },
+  "nvdriver/nvdriver": {
+   "date": "2026-12-04",
+   "v": 3,
+   "eval": {
+    "category": "开发者工具",
+    "one_liner": "用Rust重写英伟达显卡驱动的开源项目，能解锁被官方锁住的性能",
+    "one_liner_en": "A clean-room open-source Rust Linux driver for NVIDIA GPUs that unlocks locked performance",
+    "target_user": "Linux 数据中心运维、AI 算力/矿卡玩家、开源内核开发者、研究实验室",
+    "scores": {
+     "topicality": 8,
+     "accessibility": 5,
+     "wow": 8,
+     "pain": 4,
+     "packaging_room": 3,
+     "monetization": 3,
+     "license_safety": 9,
+     "demoability": 3
+    },
+    "product_idea": "面向 Linux GPU 集群的驱动健康监控与调优面板，封装遥测和 HBM 超频预设",
+    "demo_idea": "模拟两张 V100 卡，用一个滑块把 HBM 调到 1107MHz，实时显示带宽从 877 升到 1107GB/s",
+    "attack_tool": false,
+    "red_flags": [
+     "内核驱动，安装和维护门槛极高，几乎不可能做成纯网页产品",
+     "6 天 6572 星、日增 1000+，增长异常，需核实真实性",
+     "解锁 vGPU/免 GRID 授权、解除矿卡限制，存在 NVIDIA EULA、DMCA 及法律风险",
+     "需要真实 NVIDIA 硬件，无法在网页 demo 里演示核心价值",
+     "目标用户小众且技术强，付费意愿低；大厂官方驱动免费，竞争压力大",
+     "仅覆盖 Linux，Windows 版另立仓库，受众更窄"
+    ],
+    "reason": "技术含量高、话题性强，但面向极客小众，难产品化，只能做内容或咨询，商业化空间很小。"
+   }
+  },
+  "sarvarbekabdupattoyev/dictator-win": {
+   "date": "2026-12-04",
+   "v": 3,
+   "eval": {
+    "category": "效率工具",
+    "one_liner": "把你语音说的话实时输入任意Windows程序的AI助手",
+    "one_liner_en": "An AI agent for Windows that types your voice into any app and handles Telegram for you",
+    "target_user": "英语市场的知识工作者、写作者、程序员和 ADHD 用户，以及需要快速口述替代键盘输入的职场用户",
+    "scores": {
+     "topicality": 7,
+     "accessibility": 8,
+     "wow": 7,
+     "pain": 6,
+     "packaging_room": 5,
+     "monetization": 6,
+     "license_safety": 9,
+     "demoability": 6
+    },
+    "product_idea": "跨平台语音听写加桌面AI代理，按订阅收费，面向美国用户主打隐私本地化",
+    "demo_idea": "网页模拟器：对着麦说话，文字实时出现在邮件和文档，再展示AI代理在Telegram回复消息",
+    "attack_tool": false,
+    "red_flags": [
+     "仓库仅1天就750星，增长异常，可能存在刷星或营销推广，需要核实真实性",
+     "仅支持Windows，且是macOS Telegram版本的移植，代码尚不成熟，安装过程依赖下载多个外部组件，体验粗糙",
+     "未做代码签名，安装时触发SmartScreen警告，作为to-C产品可信度受损",
+     "同时要求用户登录个人Telegram账号并提供api_id/api_hash，安全隐私责任重，一旦泄露风险高",
+     "依赖ChatGPT/Claude等第三方模型配额，成本和条款受制于人"
+    ],
+    "reason": "语音听写加桌面代理是真实需求，界面已成熟，Apache许可证干净，但Windows限定、刷星疑点与安全责任是主要风险，适合做内容，产品化需重做分发与信任。"
+   }
+  },
+  "krisgfx9/Wireless-Device-Battery-Monitor": {
+   "date": "2026-12-04",
+   "v": 3,
+   "eval": {
+    "category": "效率工具",
+    "one_liner": "在Windows任务栏直接显示无线鼠标、耳机、键盘的电量",
+    "one_liner_en": "See battery levels of your wireless mouse, headset and keyboard right on the Windows taskbar",
+    "target_user": "Windows 桌面玩家、远程办公用户、多设备外设爱好者（美国/全球）",
+    "scores": {
+     "topicality": 7,
+     "accessibility": 9,
+     "wow": 6,
+     "pain": 6,
+     "packaging_room": 6,
+     "monetization": 4,
+     "license_safety": 4,
+     "demoability": 7
+    },
+    "product_idea": "做成签名安装包加可选付费Pro（多设备历史、低电量提醒推送），免费版保持开源",
+    "demo_idea": "网页模拟Windows任务栏，动态展示各品牌设备电量变化与低电量红色告警",
+    "attack_tool": false,
+    "red_flags": [
+     "GPL-3.0，闭源商业化需另谈授权或做开源加服务模式",
+     "仅Windows本地小工具，付费意愿低，Ko-fi打赏说明变现难",
+     "依赖各厂商私有协议，设备兼容性维护成本高、易被官方驱动变更打破",
+     "项目已相对成熟（安装包、多语言），包装空间有限"
+    ],
+    "reason": "传播性强、易懂好用，但只是免费小工具，商业化弱且GPL限制明显，适合做内容不宜重投入做产品。"
+   }
+  },
+  "gelenmedya/rustyfiles": {
+   "date": "2026-12-04",
+   "v": 3,
+   "eval": {
+    "category": "效率工具",
+    "one_liner": "号称永不卡顿的极速文件管理器",
+    "one_liner_en": "A file manager that never freezes on huge folders",
+    "target_user": "Windows/macOS 上处理大量文件的开发者、设计师、摄影师、重度办公用户",
+    "scores": {
+     "topicality": 7,
+     "accessibility": 8,
+     "wow": 7,
+     "pain": 6,
+     "packaging_room": 5,
+     "monetization": 4,
+     "license_safety": 10,
+     "demoability": 7
+    },
+    "product_idea": "免费开源基础版加付费 Pro：极速搜索索引、云盘挂载、批量重命名模板",
+    "demo_idea": "网页并排播放 10 万文件文件夹加载对比视频，Explorer 1.1 秒 vs 本项目 0.1 秒",
+    "attack_tool": false,
+    "red_flags": [
+     "已有官网和安装包，接近成品商业产品，个人做二次包装差异化空间小",
+     "文件管理器是红海，Finder/Explorer 免费且够用，付费意愿弱",
+     "单人项目，未说明可持续维护与更新承诺",
+     "Windows/macOS 桌面应用，纯前端 demo 只能放视频不可交互"
+    ],
+    "reason": "增长猛、README 数据扎实、MIT 安全，适合做内容；但已是成熟成品且赛道拥挤，变现天花板低。"
+   }
+  },
+  "DEEIX-AI/cpui": {
+   "date": "2026-12-04",
+   "v": 3,
+   "eval": {
+    "category": "开发者工具",
+    "one_liner": "用 Rust 写桌面应用、完全靠 CPU 渲染的轻量界面框架",
+    "one_liner_en": "A Rust UI framework for native desktop apps that renders entirely on the CPU.",
+    "target_user": "用 Rust 做桌面/工具类应用的独立开发者和创业小团队，需要小体积、无 GPU 依赖的 native GUI",
+    "scores": {
+     "topicality": 7,
+     "accessibility": 4,
+     "wow": 7,
+     "pain": 6,
+     "packaging_room": 5,
+     "monetization": 4,
+     "license_safety": 9,
+     "demoability": 7
+    },
+    "product_idea": "做 CPUI 的可视化组件工作台 + 模板市场，让开发者选组件、调主题、导出可运行 Rust 代码",
+    "demo_idea": "网页里内嵌一个用 CPUI 渲染的实时组件目录，展示 10 万行列表丝滑滚动、27MB 内存和主题切换",
+    "attack_tool": false,
+    "red_flags": [
+     "纯开发者框架，普通用户无感，内容受众窄",
+     "0.1 版本刚发布 6 天，API 不稳定，生态和社区几乎为零",
+     "Rust GUI 赛道已有 egui、iced、Slint 等成熟竞品，差异化有限",
+     "作者是框架方本身，第三方在上面做产品容易与其官方组件目录/文档重叠"
+    ],
+    "reason": "技术上确实亮眼（CPU 渲染、体积小），但这是面向开发者的框架而非终端产品，包装变现空间有限，更适合作为内容选题而非创业标的。"
+   }
+  },
+  "erkamyaman/unslop-anything": {
+   "date": "2026-12-04",
+   "v": 3,
+   "eval": {
+    "category": "开发者工具",
+    "one_liner": "找出并修掉App里一眼就像AI生成的界面",
+    "one_liner_en": "Find and fix UI that looks AI-generated in your app",
+    "target_user": "用Cursor/Claude Code做vibe-coding的独立开发者、小型App工作室创始人",
+    "scores": {
+     "topicality": 9,
+     "accessibility": 9,
+     "wow": 8,
+     "pain": 7,
+     "packaging_room": 7,
+     "monetization": 5,
+     "license_safety": 10,
+     "demoability": 8
+    },
+    "product_idea": "做成网页版AI界面体检器：粘贴截图或仓库链接，出诊断报告和修复PR",
+    "demo_idea": "左右并排对比两个真实App截图：修复前是紫色渐变和空白卡片，修复后是品牌风格，并标注39条问题清零",
+    "attack_tool": false,
+    "red_flags": [
+     "本质是prompt/skill的规则包，核心资产是37条检测规则，容易被复制",
+     "依赖Claude Code等agent宿主，没有自己的体验闭环",
+     "商业化空间弱：开发者不愿为设计检查付月费，替代品包括免费lint和设计评审",
+     "README的5百万条评论研究是营销包装，实际方法学难以核验"
+    ],
+    "reason": "话题性和可读性极强，踩中AI slop浪潮；但产品本质是规则包，付费意愿和护城河都偏弱，适合做爆款内容而非重仓产品。"
+   }
+  },
+  "VRonGitHub/RustCord": {
+   "date": "2026-12-04",
+   "v": 3,
+   "eval": {
+    "category": "效率工具",
+    "one_liner": "用 Rust 写的超轻量 Discord 客户端，不用 Electron，内存占用只有 50MB",
+    "one_liner_en": "A lightweight native Discord client in Rust — no Electron, ~50MB RAM",
+    "target_user": "美国及全球对内存或性能敏感、日常高频使用 Discord 的桌面用户，包括游戏玩家、开发者、创作者",
+    "scores": {
+     "topicality": 7,
+     "accessibility": 9,
+     "wow": 7,
+     "pain": 6,
+     "packaging_room": 4,
+     "monetization": 3,
+     "license_safety": 2,
+     "demoability": 8
+    },
+    "product_idea": "可以做一个轻量桌面客户端的模板，卖给同类应用厂商或社区；也可以把它做成付费的 Discord 加速外壳，但需要先规避 ToS 风险。",
+    "demo_idea": "用网页并排对比同一个 Discord 页面在官方客户端和 RustCord 中的内存占用、启动耗时和 CPU 使用率；数据用模拟数据，只有动效是真实的。",
+    "attack_tool": false,
+    "red_flags": [
+     "项目已明确声明，第三方客户端违反 Discord 服务条款，账号可能被封，这在合规和商业化上是根本性障碍",
+     "License 为 NOASSERTION，授权不清晰，从法律上看无法安全地二次分发或收费",
+     "项目创建仅 1 天，却已获得 388 star 且每日增长约 388；数据异常，疑似刷量，可信度存疑",
+     "该项目直接依赖 Discord 平台和 API，平台一旦封禁某个 token 或接口，产品就会立刻失效",
+     "macOS 和 Linux 属于实验版本，功能不全，而且安装包没有做代码签名和公证，因此实际体验门槛高",
+     "第三方客户端领域已有 Vencord、BetterDiscord 等成熟社区方案，用户不愿付费"
+    ],
+    "reason": "演示效果极佳、话题性强，但它的前提是违反平台服务条款、授权不明，因此只能作为内容素材，不适合当成产品来包装。"
+   }
+  },
+  "andrewyng/openworker": {
+   "date": "2026-12-04",
+   "v": 3,
+   "eval": {
+    "category": "AI应用",
+    "one_liner": "在自己电脑上运行的AI同事，帮你查资料、写文档、审代码",
+    "one_liner_en": "A desktop AI coworker that researches, writes, and reviews code on your own machine",
+    "target_user": "美国/全球的知识工作者、开发者、安全工程师与中小团队；愿为本地运行、可控权限的AI代理付费",
+    "scores": {
+     "topicality": 9,
+     "accessibility": 8,
+     "wow": 8,
+     "pain": 7,
+     "packaging_room": 3,
+     "monetization": 6,
+     "license_safety": 9,
+     "demoability": 7
+    },
+    "product_idea": "不做通用代理，专做'网络安全审查同事'，预置扫描-修复-复审闭环，按席位订阅",
+    "demo_idea": "网页模拟一个含漏洞的仓库，AI提出修复补丁，人工批准后自动重扫并展示前后对比",
+    "attack_tool": false,
+    "red_flags": [
+     "吴恩达本人项目+官网+已签名安装包，本质已是成熟商业产品，个人包装空间极小",
+     "Windows构建未签名，SmartScreen警告影响分发",
+     "桌面App属本地执行型代理，权限与沙箱风险需向用户说明",
+     "通用AI代理赛道拥挤（Cursor/Claude Desktop/Open Interpreter）"
+    ],
+    "reason": "话题度高、演示直观，但已是自带官网与商业化的成熟产品，留给个人做差异化的空间很窄，适合做内容而非二次包装。"
+   }
+  },
+  "Koimsurai/Arke": {
+   "date": "2026-12-04",
+   "v": 3,
+   "eval": {
+    "category": "效率工具",
+    "one_liner": "永不卡顿的 Windows 文件资源管理器",
+    "one_liner_en": "A Windows file explorer that never freezes",
+    "target_user": "全球 Windows 高级用户、开发者、需要处理大量文件的创意工作者",
+    "scores": {
+     "topicality": 7,
+     "accessibility": 9,
+     "wow": 7,
+     "pain": 7,
+     "packaging_room": 5,
+     "monetization": 4,
+     "license_safety": 2,
+     "demoability": 7
+    },
+    "product_idea": "打包成付费 Windows 桌面应用，提供免费基础版和 Pro 版，Pro 版包含全局搜索服务和多工作区功能。",
+    "demo_idea": "网页模拟两个文件管理器在打开 10 万文件文件夹时对比卡顿与秒开的效果。",
+    "attack_tool": false,
+    "red_flags": [
+     "许可证为 AGPL-3.0，商业闭源打包存在法律风险，几乎无法安全地做成产品",
+     "仅支持 Windows 平台，市场局限于 Windows 用户",
+     "项目仅有 25 天历史，迭代极快，代码稳定性未知",
+     "所有功能都面向开发者，普通用户上手门槛较高",
+     "免费开源竞品（如 Files、Everything）已经很成熟"
+    ],
+    "reason": "项目本身做得不错，话题和传播价值高，但 AGPL 许可几乎封死了商业化路径，更适合只做内容而不做产品。"
+   }
+  },
+  "ChromeDevTools/chrome-devtools-mcp": {
+   "date": "2026-12-04",
+   "v": 3,
+   "eval": {
+    "category": "开发者工具",
+    "one_liner": "让 AI 编程助手直接操控真实 Chrome 浏览器调试网页",
+    "one_liner_en": "Let your AI coding agent control and debug a real Chrome browser",
+    "target_user": "美国/全球的前端与全栈工程师、Web 性能与可访问性顾问、AI 编程工具重度用户",
+    "scores": {
+     "topicality": 9,
+     "accessibility": 7,
+     "wow": 7,
+     "pain": 8,
+     "packaging_room": 3,
+     "monetization": 3,
+     "license_safety": 9,
+     "demoability": 7
+    },
+    "product_idea": "面向 Web 团队的「AI 性能/可访问性体检报告」SaaS，底层包这个 MCP",
+    "demo_idea": "网页输入一个 URL，30 秒生成 LCP 瓶颈与无障碍问题的可视化清单和修复建议",
+    "attack_tool": false,
+    "red_flags": [
+     "Google 官方项目，个人很难在其上做差异化，packaging_room 低",
+     "本质是 MCP 服务器+CLI，本身已是成熟官方工具，商业化空间小",
+     "默认收集使用统计并向 Google CrUX 发送数据，企业隐私需说明",
+     "浏览器内容全暴露给 MCP 客户端，敏感数据风险"
+    ],
+    "reason": "话题性强、痛点真实，但大厂官方基础设施，包装与变现空间有限，更适合做内容而非创业。"
+   }
+  },
+  "nihui/h3-ncnn-vulkan": {
+   "date": "2026-12-04",
+   "v": 3,
+   "eval": {
+    "category": "AI应用",
+    "one_liner": "在任何显卡上本地生成带立体声的视频",
+    "one_liner_en": "Generate videos with stereo audio locally on any GPU, no CUDA needed",
+    "target_user": "有独立显卡、注重隐私、想免云端费用本地跑视频生成的创作者和 AI 爱好者",
+    "scores": {
+     "topicality": 8,
+     "accessibility": 6,
+     "wow": 7,
+     "pain": 5,
+     "packaging_room": 8,
+     "monetization": 4,
+     "license_safety": 9,
+     "demoability": 4
+    },
+    "product_idea": "给这个命令行工具套个桌面 GUI，一键下载模型、填提示词、出带声音的视频",
+    "demo_idea": "网页放同一提示词的成品视频和音轨对比，展示无需 CUDA 也能跑",
+    "attack_tool": false,
+    "red_flags": [
+     "模型文件 128-206GB，纯命令行+手动下载模型，普通用户门槛极高",
+     "依赖 MiniMax-H3 官方模型权重，产品化受上游许可和模型更新牵制",
+     "视频生成赛道已被 Runway/Kling/Veo 等云端产品占据，本地版付费意愿有限",
+     "个人开发者维护，需跟进上游模型迭代，长期维护风险"
+    ],
+    "reason": "技术亮点强、增长快、许可证宽松，但模型体量大、只能命令行，适合做内容；产品化需重做体验且变现路径弱。"
+   }
+  },
+  "seeARMS/keystone": {
+   "date": "2026-12-04",
+   "v": 3,
+   "eval": {
+    "category": "安全",
+    "one_liner": "免费开源的 UniFi Protect AI 摄像头功能替代",
+    "one_liner_en": "Free open-source AI features for your UniFi Protect cameras, no vendor hardware needed",
+    "target_user": "美国自建安防摄像头的 homelab 用户、UniFi 家庭用户、小型企业 IT 管理员",
+    "scores": {
+     "topicality": 7,
+     "accessibility": 6,
+     "wow": 7,
+     "pain": 6,
+     "packaging_room": 6,
+     "monetization": 4,
+     "license_safety": 9,
+     "demoability": 5
+    },
+    "product_idea": "托管版 Keystone：云端 AI 推理替代本地 GPU，订阅制，一键接入 Protect",
+    "demo_idea": "网页演示输入“red Tesla today”，从模拟摄像头录像中秒搜出对应画面",
+    "attack_tool": false,
+    "red_flags": [
+     "依赖 UniFi Protect 非公开协议，Ubiquiti 更新即可能失效",
+     "目标人群极窄（仅 UniFi 用户），付费意愿低",
+     "项目仅 2 天历史，稳定性与长期维护存疑",
+     "人脸/车牌识别涉及美国各州生物识别隐私法律（如伊利诺伊 BIPA）",
+     "需要本地 GPU 或 Ollama，包装门槛和成本较高"
+    ],
+    "reason": "精准解决 UniFi 用户的痛点，开源模式和传播性都不错，但用户群窄、商业化空间有限；更适合作为内容选题，产品化风险较高。"
+   }
+  },
+  "thesysdev/openui": {
+   "date": "2026-12-04",
+   "v": 3,
+   "eval": {
+    "category": "AI应用",
+    "one_liner": "让AI直接生成可交互界面，而不只是文字",
+    "one_liner_en": "Let AI generate interactive UI, not just text",
+    "target_user": "面向全球英文市场的AI产品团队、独立开发者，以及用LLM做聊天或Copilot的SaaS公司",
+    "scores": {
+     "topicality": 8,
+     "accessibility": 5,
+     "wow": 5,
+     "pain": 7,
+     "packaging_room": 6,
+     "monetization": 5,
+     "license_safety": 9,
+     "demoability": 7
+    },
+    "product_idea": "做成无需写代码即可为聊天机器人生成界面的托管服务：上传组件库后自动生成Prompt并渲染页面",
+    "demo_idea": "在网页上输入一句话，右侧实时流式渲染出图表和表单，并对比JSON渲染的差异",
+    "attack_tool": false,
+    "red_flags": [
+     "官方团队本身在运营openui.com商业产品，开源部分只是引流入口，第三方在上面做产品很难差异化",
+     "框架抽象较厚，需要理解组件库和Prompt生成逻辑，普通用户门槛高",
+     "商业化路径依赖自己搭建托管服务或模板市场，这些领域已有Vercel AI SDK、CopilotKit等竞争对手"
+    ],
+    "reason": "生成式UI是当下热门方向，星标增长快；但项目背后已有商业公司，开源部分更像SDK，留给第三方包装产品的空间有限，适合做内容而非做产品。"
    }
   }
  }
