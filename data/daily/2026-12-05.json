@@ -1,0 +1,81 @@
+{
+ "date": "2026-12-05",
+ "headline": "开源脚本批量注销数据经纪商，隐私焦虑催生订阅服务",
+ "summary_md": "**What it is**\n\n`f*ck_data_brokers.py` is a free, open-source Python script from developer gary23w that automates sending opt-out and deletion requests to data brokers. It pulls a list of registered brokers, writes legal letters in your name citing the law where you live, sends them from your own email, and helps you handle replies and follow-ups. No dependencies, no account, and your details stay on your machine.\n\n**Why it's taking off**\n\nThe repo has gained about 580 stars per day and sits at 4.6k. Privacy anxiety is high, and the README speaks directly to it: data brokers have scaled up collection since GPT-4, and more than 700 have signed a government registry admitting data selling is their business. The tool turns a tedious, months-long chore into a menu-driven script. The author is also candid that he removes people's data as a part-time job, which gives the project credibility and a clear commercial path.\n\n**Where the product opportunity is**\n\nThe script is the free tier. The author already runs Agent Garrett, a paid service that handles everything end to end. For others, the gap is a hosted, set-and-forget removal service: connect your email, auto-send, parse replies, chase silent brokers, and re-submit monthly. Target privacy-conscious US consumers, identity theft victims, and small law firms. Pricing could be a monthly subscription. The main risk is that removal is hard to verify, and the author's own paid service competes with the open-source version. But the demand is real, and the CLI form leaves plenty of room for a polished product.",
+ "title_en": "f*ck_data_brokers.py: Open-Source Data Broker Opt-Out",
+ "tagline_en": "A Python script that sends deletion requests to hundreds of data brokers for you.",
+ "pick": {
+  "full_name": "gary23w/f-ck_data_brokers",
+  "url": "https://github.com/gary23w/f-ck_data_brokers",
+  "description": "f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf.",
+  "license": "MIT",
+  "stars": 4658,
+  "daily_rate": 582.2,
+  "category": "安全",
+  "one_liner": "一键向数百家数据经纪商发信，要求删除你的个人数据",
+  "one_liner_en": "Send legal opt-out and deletion letters to hundreds of data brokers on your behalf",
+  "reason": "隐私焦虑话题性强，痛点真实，命令行形态有明确的产品化包装空间；但作者已自营付费竞品，且效果不可验证是主要的商业化难点。",
+  "content": 8.0,
+  "startup": 7.95,
+  "final": 7.81,
+  "category_penalty": 0
+ },
+ "demo_path": "demos/2026-12-05-gary23w-f-ck-data-brokers",
+ "top": [
+  {
+   "full_name": "gary23w/f-ck_data_brokers",
+   "url": "https://github.com/gary23w/f-ck_data_brokers",
+   "one_liner": "一键向数百家数据经纪商发信，要求删除你的个人数据",
+   "reason": "隐私焦虑话题性强，痛点真实，命令行形态有明确的产品化包装空间；但作者已自营付费竞品，且效果不可验证是主要的商业化难点。",
+   "one_liner_en": "Send legal opt-out and deletion letters to hundreds of data brokers on your behalf",
+   "content": 8.0,
+   "startup": 7.95,
+   "final": 7.81,
+   "category_penalty": 0
+  },
+  {
+   "full_name": "Niko1221/Strata",
+   "url": "https://github.com/Niko1221/Strata",
+   "one_liner": "在自己电脑上的一键本地运行大模型",
+   "reason": "本地大模型一键跨硬件运行，话题性与痛点都真实；但安装形态已成熟、变现路径靠捐赠，包装和商业化空间有限，更像内容选题而非创业标的。",
+   "one_liner_en": "Run large AI models locally on your own PC with one click",
+   "content": 7.67,
+   "startup": 6.7,
+   "final": 7.12,
+   "category_penalty": 0
+  },
+  {
+   "full_name": "Nwflower/Reims-Go",
+   "url": "https://github.com/Nwflower/Reims-Go",
+   "one_liner": "在 Windows 上一键跑带 GPU 加速的 macOS 虚拟机",
+   "reason": "话题性和演示效果都很强，需求真实，但违反苹果许可、核心靠上游，难以合规收费，内容适合、产品化风险高。",
+   "one_liner_en": "Run a GPU-accelerated macOS VM on Windows in one click",
+   "content": 7.67,
+   "startup": 5.9,
+   "final": 6.96,
+   "category_penalty": 0
+  },
+  {
+   "full_name": "microsoft/FreeHand",
+   "url": "https://github.com/microsoft/FreeHand",
+   "one_liner": "微软开源的极简 AI 编程代理框架，只给模型一个命令行",
+   "reason": "话题性强、开源许可证宽松、基准亮眼，适合做内容；但大厂官方框架、无沙箱、商业化空间小，包装成产品很难。",
+   "one_liner_en": "Microsoft's minimal AI coding agent that gives the model just a shell",
+   "content": 8.0,
+   "startup": 5.3,
+   "final": 6.78,
+   "category_penalty": 0
+  },
+  {
+   "full_name": "AFK-surf/xnulinux",
+   "url": "https://github.com/AFK-surf/xnulinux",
+   "one_liner": "在 Linux 里直接运行 macOS 内核，让 Mac 应用和 Linux 程序共用同一颗 CPU。",
+   "reason": "技术震撼度极高、话题性强，但许可证和 Apple 版权是致命商业化障碍，只适合做内容不适合直接包装产品。",
+   "one_liner_en": "Run macOS userspace natively inside Linux by loading Apple's XNU kernel as a module.",
+   "content": 8.33,
+   "startup": 5.15,
+   "final": 6.42,
+   "category_penalty": 0
+  }
+ ]
+}

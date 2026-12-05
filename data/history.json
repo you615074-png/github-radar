@@ -269,18 +269,21 @@
    "full_name": "nexu-io/opengame",
    "category": "AI应用",
    "final": 7.63
+  },
+  {
+   "date": "2026-12-05",
+   "full_name": "gary23w/f-ck_data_brokers",
+   "category": "安全",
+   "final": 7.81
   }
  ],
  "top": {
   "wheresryan22/anatomy": "2026-11-08",
   "storytold/wordcraft": "2026-11-05",
   "cloudflare/security-audit-skill": "2026-11-07",
-  "simbasjungles/free-my-tv": "2026-11-04",
   "tangency-labs/solidcraft": "2026-11-07",
   "rddmwmddr/android-ad-cleaner": "2026-11-11",
-  "designfuchen/word-atlas": "2026-11-04",
   "seedds/nxnative": "2026-11-06",
-  "TauricResearch/TradingAgents": "2026-11-04",
   "Jakeschincariol/day-trader-skill": "2026-11-14",
   "pbakaus/impeccable": "2026-11-06",
   "obra/superpowers": "2026-11-30",
@@ -292,7 +295,6 @@
   "LNPANDY/NX2Apple": "2026-11-09",
   "pingdotgg/t3code": "2026-11-09",
   "Donchitos/Claude-Code-Game-Studios": "2026-11-12",
-  "JustVugg/colibri": "2026-11-04",
   "KKKKhazix/agent-autoloop": "2026-11-05",
   "brightsongwrath/personal-data-deletor-osint": "2026-11-05",
   "mromidev/claude-animated-shorts": "2026-11-05",
@@ -377,7 +379,7 @@
   "nexu-io/opengame": "2026-12-04",
   "Avaneesh-Inamdar/Stream-Tube-Desktop": "2026-11-26",
   "jingyaogong/minimind": "2026-11-27",
-  "gary23w/f-ck_data_brokers": "2026-11-27",
+  "gary23w/f-ck_data_brokers": "2026-12-05",
   "qianyiai/KuroCat": "2026-11-27",
   "n8n-io/nod": "2026-11-27",
   "hollow-445/windows-keyboard-manager": "2026-11-28",
@@ -401,7 +403,11 @@
   "baidu/Unlimited-SVG": "2026-12-04",
   "erkamyaman/unslop-anything": "2026-12-04",
   "sarvarbekabdupattoyev/dictator-win": "2026-12-04",
-  "gelenmedya/rustyfiles": "2026-12-04"
+  "gelenmedya/rustyfiles": "2026-12-04",
+  "Niko1221/Strata": "2026-12-05",
+  "Nwflower/Reims-Go": "2026-12-05",
+  "microsoft/FreeHand": "2026-12-05",
+  "AFK-surf/xnulinux": "2026-12-05"
  },
  "scores": {
   "meta/astryx": {
@@ -495,185 +501,65 @@
     "reason": "技术和传播有热度，但本质上是设备入侵/提权工具，且适配的机型集中在国内运营商光猫，对美国市场几乎没有需求，商业化和包装空间都很低，只适合做安全科普内容，不适合做成产品。"
    }
   },
-  "firecrawl/firecrawl": {
-   "date": "2026-11-27",
-   "v": 3,
-   "eval": {
-    "category": "AI基础设施",
-    "one_liner": "把任意网页变成干净的 Markdown，喂给 AI 用的抓取 API",
-    "one_liner_en": "Turn any website into clean markdown for your AI agents",
-    "target_user": "做 AI Agent / RAG 应用的美国独立开发者与小型 AI 初创团队",
-    "scores": {
-     "topicality": 9,
-     "accessibility": 7,
-     "wow": 6,
-     "pain": 8,
-     "packaging_room": 3,
-     "monetization": 3,
-     "license_safety": 2,
-     "demoability": 7
-    },
-    "product_idea": "做垂直场景的网页转知识库工具，比如竞品监控或文档问答",
-    "demo_idea": "输入任意网址，30 秒内左边显示原网页、右边显示干净 Markdown 对比",
-    "attack_tool": false,
-    "red_flags": [
-     "AGPL-3.0，商用二开有传染风险",
-     "已是成熟商业产品（firecrawl.dev Cloud），开源版更像获客漏斗",
-     "官方托管服务和 SDK 完善，个人很难在其上做差异化",
-     "自建需 Rust 和浏览器，纯本地体验仍有门槛"
-    ],
-    "reason": "热度和痛点都强，但大厂级商业项目且 AGPL，包装和变现空间小，更适合当内容素材而非创业底子。"
-   }
-  },
-  "kajisho5/ffmpeg-skill": {
-   "date": "2026-11-27",
-   "v": 3,
-   "eval": {
-    "category": "多媒体创作",
-    "one_liner": "让 AI 编程助手直接剪视频的本地工具箱",
-    "one_liner_en": "Give your coding agent a local FFmpeg video editor with 42 tools.",
-    "target_user": "美国/全球的独立创作者、播客与短视频制作者、以及用 Claude Code/Cursor 的开发者型内容创作者",
-    "scores": {
-     "topicality": 9,
-     "accessibility": 7,
-     "wow": 8,
-     "pain": 7,
-     "packaging_room": 7,
-     "monetization": 5,
-     "license_safety": 10,
-     "demoability": 8
-    },
-    "product_idea": "网页版：上传或本地选片，用自然语言让 Agent 剪片、加字幕、转竖屏，带审片页导出",
-    "demo_idea": "网页输入一句话，实时展示横屏转竖屏加卡拉OK字幕的前后对比和命令回放",
-    "attack_tool": false,
-    "red_flags": [
-     "本质是给 Agent 的 skill/MCP 封装，上游 ffmpeg 与 Agent 客户端都是免费生态，容易被复制",
-     "目标用户是开发者型，付费意愿集中在非技术创作者，但非技术用户装不上本地 MCP",
-     "缺乏云端协作、素材管理、模板库等留人能力",
-     "Whisper/字幕、转码等下游易被大厂 Agent 内置功能替代"
-    ],
-    "reason": "话题性强、增长猛、MIT 干净、演示直观，适合做内容；但商业模式需靠托管化与模板化把门槛降给非技术创作者，否则难收订阅。"
-   }
-  },
   "mjmirza/app-store-compliance": {
-   "date": "2026-11-27",
+   "date": "2026-12-05",
    "v": 3,
    "eval": {
     "category": "开发者工具",
-    "one_liner": "上架前扫一遍代码，提前发现 App Store 被拒的风险",
-    "one_liner_en": "Scan your app before submission to catch App Store rejection risks",
-    "target_user": "全球独立 iOS/Android 开发者和小型移动应用团队，尤其是靠 AI 编程工具做 App 的独立开发者",
+    "one_liner": "提交应用商店前，先扫一遍会不会被拒",
+    "one_liner_en": "Scan your iOS/Android app for App Store rejection risks before you submit",
+    "target_user": "独立 iOS/Android 开发者、小团队移动工程师、AI 编程工具用户，全球英文市场",
     "scores": {
      "topicality": 7,
-     "accessibility": 7,
-     "wow": 5,
+     "accessibility": 6,
+     "wow": 4,
      "pain": 7,
      "packaging_room": 6,
      "monetization": 5,
-     "license_safety": 3,
-     "demoability": 6
-    },
-    "product_idea": "把检查脚本做成上传前的 CI 与本地 pre-submit 守护，按团队月费收费，再配一个可视化合规面板",
-    "demo_idea": "在网页里粘贴一个有隐私清单缺失的示例项目，一键扫描，实时显示 BLOCKED 与修复建议",
-    "attack_tool": false,
-    "red_flags": [
-     "License 为 NOASSERTION，无法确认能否商用二次分发",
-     "本质是文档性 playbook、规则清单与 Shell 脚本，产品壁垒主要靠规则维护，容易被复制或平台官方文档替代",
-     "规则时效性强，Apple/Google 政策一变就要重维护，订阅模式需要持续投入",
-     "不保证过审，宣传上易踩虚假承诺风险"
-    ],
-    "reason": "痛点真实、话题热，脚本开源易演示，但本质是规则清单加 Shell 检查，壁垒低、变现弱，适合做内容而非重产品。"
-   }
-  },
-  "jingyaogong/minimind": {
-   "date": "2026-11-27",
-   "v": 3,
-   "eval": {
-    "category": "AI基础设施",
-    "one_liner": "花3块钱、2小时，从零亲手训出一个64M小语言模型",
-    "one_liner_en": "Train your own tiny 64M LLM from scratch in 2 hours for about $3",
-    "target_user": "美国/全球的 AI 学习者、想转 LLM 的软件工程师、教 AI 课程的讲师、面试备考者",
-    "scores": {
-     "topicality": 9,
-     "accessibility": 8,
-     "wow": 8,
-     "pain": 8,
-     "packaging_room": 7,
-     "monetization": 6,
-     "license_safety": 10,
-     "demoability": 6
-    },
-    "product_idea": "浏览器里一键训小模型的交互式课程，边跑边看 loss 曲线和每步原理",
-    "demo_idea": "网页上一键启动训练，实时曲线加生成效果对比\"训前乱码 vs 训后能对话\"",
-    "attack_tool": false,
-    "red_flags": [
-     "含国内推广链接和国内平台（ModelScope/Bilibili/SwanLab），面向美国市场需替换",
-     "本质是教程+复现项目，需包装成产品才有付费点",
-     "依赖 GPU，纯前端 demo 无法真跑训练，只能模拟"
-    ],
-    "reason": "话题性强、教学价值高、Apache 许可友好，但偏教程属性，要靠交互式课程或托管训练环境包装出付费价值。"
-   }
-  },
-  "XiaoYouChR/Ghost-Downloader-3": {
-   "date": "2026-11-27",
-   "v": 3,
-   "eval": {
-    "category": "效率工具",
-    "one_liner": "一个全能的下载器，HTTP、BT、磁力、视频网站内容都能下",
-    "one_liner_en": "One downloader app for HTTP, torrents, magnet links, and web videos",
-    "target_user": "全球重度下载用户：视频收藏党、BT 玩家、播客与课程囤积者、开发者",
-    "scores": {
-     "topicality": 6,
-     "accessibility": 8,
-     "wow": 6,
-     "pain": 7,
-     "packaging_room": 4,
-     "monetization": 3,
-     "license_safety": 3,
+     "license_safety": 2,
      "demoability": 7
     },
-    "product_idea": "做成跨平台桌面加手机的全能下载 App，带浏览器插件和云加速订阅",
-    "demo_idea": "网页模拟一个难以下载的视频链接，点击后多线程秒下、自动嗅探清晰度",
+    "product_idea": "做成网页或 CI 插件：上传项目或连 GitHub 仓库，自动扫被拒风险并给修复清单",
+    "demo_idea": "网页粘贴一个示例 Xcode 项目，几秒扫出红色 CRITICAL 问题并展示对应条款和修法",
     "attack_tool": false,
     "red_flags": [
-     "GPL-3.0，闭源商用或改自定义协议风险大",
-     "YouTube、Bilibili 下载涉版权，美国市场版权诉讼与 DMCA 风险",
-     "项目已近成熟桌面 App，包装空间有限",
-     "下载器品类免费竞品多，付费意愿低",
-     "README 含代理服务商广告，与绕过区域限制相关"
+     "License 标为 NOASSERTION，商用授权不明确，是最主要的商业风险",
+     "本质是规则文档、清单和 shell 扫描脚本，技术壁垒低，容易被复制",
+     "内容依赖 Apple、Google 政策更新，需要持续维护，否则规则包过期",
+     "不保证过审，付费承诺难以量化，退款和口碑有风险",
+     "部分检查涉及 COPPA、数据安全声明，误报可能吓跑用户"
     ],
-    "reason": "成熟且热门的全能下载器，传播和演示不错，但 GPL 许可叠加版权敏感，加上免费竞品挤压，商业化天花板低。"
+    "reason": "痛点真实，即被拒浪费一周，但只是规则知识库加扫描脚本，壁垒低，授权不明，商业化需靠订阅或 CI 集成验证。"
    }
   },
   "Eynnzerr/TelemetryCleaner": {
-   "date": "2026-11-27",
+   "date": "2026-12-05",
    "v": 3,
    "eval": {
-    "category": "安全",
-    "one_liner": "免 Root 卸载国产安卓预装的运营商数据收集模块",
+    "category": "效率工具",
+    "one_liner": "免 Root 一键卸载国产安卓手机里的运营商偷数据组件",
     "one_liner_en": "Remove carrier telemetry bloatware from Chinese Android phones without root",
-    "target_user": "使用国行安卓手机、关心隐私的技术爱好者与极客；对数据收集敏感、愿意动手折腾手机的用户",
+    "target_user": "使用国行安卓手机、关心隐私的海外华人及数码发烧友（市场极小，非美国主流用户）",
     "scores": {
      "topicality": 7,
-     "accessibility": 5,
+     "accessibility": 6,
      "wow": 6,
-     "pain": 6,
-     "packaging_room": 6,
+     "pain": 5,
+     "packaging_room": 5,
      "monetization": 2,
      "license_safety": 9,
-     "demoability": 5
+     "demoability": 4
     },
-    "product_idea": "打包成极简隐私清理 App：一键检测并移除运营商遥测组件，附带厂商追踪报告",
-    "demo_idea": "网页模拟手机界面：扫描出隐藏数据收集组件，点一下卸载，显示它曾读取了哪些隐私",
+    "product_idea": "做成隐私体检 App：扫描并一键清除手机内置遥测组件，附权限报告",
+    "demo_idea": "网页模拟手机扫描列表，红点标出偷数据组件，一键清除后变绿",
     "attack_tool": false,
     "red_flags": [
-     "目标用户几乎只在中国大陆，与美国/全球市场基本无关，海外用户买不到国行手机、也无此痛点",
-     "产品本质是卸载系统组件，无法在纯网页 demo 真机演示，演示价值有限",
-     "卸载系统组件存在变砖/功能异常风险，用户信任门槛高",
-     "商业化路径极窄：付费意愿低、无订阅场景，安卓清理类工具普遍免费或靠广告",
-     "依赖 Shizuku/Root/ADB，体验门槛高，海外用户群体几乎没有"
+     "目标设备是国行 ROM 和国内运营商，与美国 / 全球英文市场几乎无关",
+     "依赖 Shizuku、Dhizuku、ADB 无线调试，普通用户门槛高",
+     "卸载系统组件有变砖风险，难做成主流付费产品",
+     "付费意愿极低，隐私清理类 App 普遍难以变现"
     ],
-    "reason": "话题性和隐私价值不错，但用户群几乎全在中国，与英文市场脱节；变现弱、演示难，适合做内容不适合做产品"
+    "reason": "话题性不错、星标增长快，但场景完全绑定国行安卓，海外市场极小，商业化几乎无空间，更适合做内容而非产品。"
    }
   },
   "toeverything/AFFiNE": {
@@ -861,253 +747,34 @@
     "reason": "话题性与演示效果强，Apache 许可友好，可做英文可玩广告与 indie 生成工具；但增长与宣传水分大、渠道偏国内，需降预期。"
    }
   },
-  "erkamyaman/rust-anything": {
-   "date": "2026-11-27",
-   "v": 3,
-   "eval": {
-    "category": "开发者工具",
-    "one_liner": "把现有代码一块一块改写成 Rust，每步自动验证行为不变",
-    "one_liner_en": "Port your app to Rust piece by piece, verified against the original at every step",
-    "target_user": "美国/全球有性能瓶颈的 TS/JS、Python 后端团队的工程负责人与技术 CTO",
-    "scores": {
-     "topicality": 9,
-     "accessibility": 6,
-     "wow": 8,
-     "pain": 7,
-     "packaging_room": 5,
-     "monetization": 6,
-     "license_safety": 10,
-     "demoability": 5
-    },
-    "product_idea": "托管式迁移平台：上传仓库、自动录制行为基线、生成 Rust 移植 PR 并持续回归门禁",
-    "demo_idea": "网页演示一个慢 Python 函数被自动移植成 Rust，记录用例逐条比对通过并显示提速倍数",
-    "attack_tool": false,
-    "red_flags": [
-     "11 天 1 万星、日增近千，增长数据可疑，可能是炒作或刷星",
-     "已有官网 rustanything.ai 与咨询收费，作者本人已在商业化，包装空间有限",
-     "依赖外部 coding agent（Claude Code、Codex、Cursor），核心价值部分不可控",
-     "把源码交给第三方 agent 与云端服务，企业客户会顾虑代码安全",
-     "重写语言这一命题对多数团队来说风险高、周期长，真实付费转化不确定"
-    ],
-    "reason": "话题性强、许可干净、赛道真实，但增长数据可疑且作者已自建商业站，适合做内容选题，产品化空间中等偏上。"
-   }
-  },
-  "trustno1-coder/VIctory-NVIDIA": {
-   "date": "2026-11-27",
-   "v": 3,
-   "eval": {
-    "category": "生活娱乐",
-    "one_liner": "让 PC 用上 Xbox Series X 游戏兼容层，并给 NVIDIA 显卡加 DLSS 帧生成",
-    "one_liner_en": "A compatibility layer that runs Xbox Series X game builds on PC with DLSS frame generation",
-    "target_user": "拥有高端 NVIDIA 显卡、想在 PC 上以更高帧率玩 Xbox 独占游戏的硬核玩家",
-    "scores": {
-     "topicality": 7,
-     "accessibility": 4,
-     "wow": 7,
-     "pain": 5,
-     "packaging_room": 3,
-     "monetization": 2,
-     "license_safety": 4,
-     "demoability": 5
-    },
-    "product_idea": "做成一体化启动器：自动检测 GPU、下载依赖、调好画质预设，替玩家省去配置麻烦",
-    "demo_idea": "网页并排对比开关帧生成前后的帧率、延迟与画质，插入一段实机录屏",
-    "attack_tool": false,
-    "red_flags": [
-     "需要用户自备 Xbox 游戏的 dump，涉版权/DRM 灰区，美国市场 DMCA 风险高",
-     "依赖 NVIDIA/AMD/Microsoft 的官方 DLL，分发和商用授权不明",
-     "GPL-3.0 传染性强，闭源商业包装受限",
-     "仅支持 Windows 11 与特定 RTX 型号，硬件前提苛刻",
-     "本质是硬核玩家工具，面向大众的包装空间和付费意愿都低"
-    ],
-    "reason": "技术惊艳但受众窄，绕不开游戏 dump 与厂商 DLL 的版权风险，商业化路径几乎不存在，更适合当猎奇内容而非产品。"
-   }
-  },
-  "ZigZagBoi1/ScarlettPort": {
-   "date": "2026-11-27",
-   "v": 3,
-   "eval": {
-    "category": "其他",
-    "one_liner": "让 Xbox 游戏在你自己的 PC 上原生运行的兼容层",
-    "one_liner_en": "A compatibility layer that runs your own Xbox Series X|S game dump natively on a Windows PC.",
-    "target_user": "全球硬核 PC 游戏玩家、模拟器与移植社区（模拟器极客、RetroArch/Proton 用户）",
-    "scores": {
-     "topicality": 8,
-     "accessibility": 6,
-     "wow": 8,
-     "pain": 2,
-     "packaging_room": 6,
-     "monetization": 2,
-     "license_safety": 1,
-     "demoability": 4
-    },
-    "product_idea": "把开源版打包成一键启动器，帮助玩家自带合法游戏文件、自动配置着色器缓存并管理更新",
-    "demo_idea": "网页播放同一游戏的运行帧率对比和开机计时视频，并展示着色器重编译进度条",
-    "attack_tool": false,
-    "red_flags": [
-     "项目按“自带游戏 dump”模式分发主机游戏的兼容层，在美国市场涉及 DMCA 第 1201 条绕过技术保护措施的风险，原作者与分发者可能被追责",
-     "主仓库 License 标记为 NOASSERTION，其实质授权范围不明，商业包装和二次分发存在法律不确定性",
-     "属于主机游戏移植与模拟器灰色地带，微软与游戏发行商极可能发律师函要求下架",
-     "当前只有 7-8 fps，长时稳定性未验证，距离可用产品很远",
-     "强依赖用户自备游戏文件，获客渠道受平台条款限制（Steam、Epic、主机商店）",
-     "README 显示贡献者协作有限，单人或少数人维护，项目可持续性存疑"
-    ],
-    "reason": "这个项目话题性和技术演示都强，但法律风险极高，商业化几乎不可行，只适合做内容选题而不适合包装成产品"
-   }
-  },
-  "Pixel679-cmyk/windows-titlebar-blur-customizer": {
-   "date": "2026-11-27",
-   "v": 3,
-   "eval": {
-    "category": "其他",
-    "one_liner": "给 Windows 窗口标题栏加上 Aero、亚克力毛玻璃效果的桌面美化工具",
-    "one_liner_en": "A Windows tool that adds Aero, acrylic and Mica glass blur effects to app title bars",
-    "target_user": "喜欢折腾桌面的 Windows 重度用户和美化爱好者，全球市场（主要是美国、欧洲和东南亚的开发者与游戏玩家）",
-    "scores": {
-     "topicality": 6,
-     "accessibility": 8,
-     "wow": 7,
-     "pain": 5,
-     "packaging_room": 6,
-     "monetization": 4,
-     "license_safety": 10,
-     "demoability": 6
-    },
-    "product_idea": "做成一个可视化预设市场：用户只需一键应用现成的主题包，就能给窗口加上毛玻璃效果，并且支持购买高级主题包",
-    "demo_idea": "网页并排展示开、关两种效果：左边是普通标题栏，右边是毛玻璃标题栏，然后用滑块实时调节模糊强度",
-    "attack_tool": false,
-    "red_flags": [
-     "仓库创建只有 1 天，却已经有 1351 个 star，而且每天新增 1351 个，数据增长明显异常，疑似刷星，可信度存疑",
-     "只能运行在 Windows 上，纯前端网页 demo 无法真实展示 DWM 效果，只能播放模拟视频",
-     "需要修改系统级 DWM 的渲染行为，因此在反作弊、Windows 更新后可能崩溃和受安全软件误报方面存在风险",
-     "这个需求属于外观美化，付费意愿低，免费竞品（TranslucentTB、StartAllBack、WindowBlinds、Rainmeter）已经非常成熟",
-     "README 已宣称自己是免费开源工具，而且带一个 exe 发行包，与‘开源’标签不符，有分发捆绑软件的风险"
-    ],
-    "reason": "话题性和观感都不错，但属于 Windows 美化这一小众需求，免费替代品很多，变现能力弱；刷星迹象明显，需要先核实项目真实性再考虑做内容"
-   }
-  },
-  "RMvdesi/obsidian-prism": {
-   "date": "2026-11-27",
-   "v": 3,
-   "eval": {
-    "category": "开发者工具",
-    "one_liner": "给 Google Antigravity 编辑器换皮肤、加特效的主题插件",
-    "one_liner_en": "A visual theme and UI overlay suite for Google Antigravity IDE",
-    "target_user": "Google Antigravity 的重度个人开发者、较关注界面和自定义的开发者和技术博主",
-    "scores": {
-     "topicality": 5,
-     "accessibility": 5,
-     "wow": 6,
-     "pain": 3,
-     "packaging_room": 3,
-     "monetization": 2,
-     "license_safety": 4,
-     "demoability": 7
-    },
-    "product_idea": "把四套配色和动效抽成独立主题包，在 Gumroad 上按主题或捆绑卖几美元",
-    "demo_idea": "网页嵌入录制好的编辑器界面动图，用左右对比展示换肤前后效果",
-    "attack_tool": false,
-    "red_flags": [
-     "本质是 IDE 主题皮肤，属于大厂产品(GitHub)生态的附属插件，难以做出差异化产品",
-     "针对 Google Antigravity 的 IDE 视觉套件，依赖宿主内部接口，宿主一更新就可能失效，持续性风险高",
-     "GPL-3.0 许可证，商业化时若基于其修改并分发，需要开源衍生作品，风险较高",
-     "文档以中文为主，目标市场是印度英文市场时，本地化和留存都是问题",
-     "付费意愿低：主题皮肤类产品在 VS Code / 编辑器主题生态中多为免费，用户为皮肤付费的意愿弱",
-     "项目创建仅 10 天，大量更新频繁，稳定性存疑，可能不适合作为产品基础"
-    ],
-    "reason": "视觉效果好、演示性强、增长快，但本质是 IDE 皮肤插件，依赖大厂宿主接口，开源许可证严格，付费意愿低，更适合做内容素材而非产品底座。"
-   }
-  },
-  "n8n-io/nod": {
-   "date": "2026-11-27",
-   "v": 3,
-   "eval": {
-    "category": "AI应用",
-    "one_liner": "住在你电脑里的私人 AI 助理，帮你跑真实网站上的杂活",
-    "one_liner_en": "A personal AI agent that lives on your computer and does real tasks on real websites",
-    "target_user": "美国的独立顾问、自由职业者、小团队创始人、知识工作者（每天要处理发票、预约通话、取消订阅等重复网络操作的人）",
-    "scores": {
-     "topicality": 9,
-     "accessibility": 8,
-     "wow": 8,
-     "pain": 8,
-     "packaging_room": 3,
-     "monetization": 5,
-     "license_safety": 9,
-     "demoability": 5
-    },
-    "product_idea": "个人助理托管服务：代管运行本地 agent、按任务收费，帮用户处理发票、通话准备、取消试用等日常事务",
-    "demo_idea": "网页模拟 Gmail 和订阅页：agent 自动追发票、取消试用，并在执行前弹出确认请求",
-    "attack_tool": false,
-    "red_flags": [
-     "n8n 官方项目，个人难以在其上做出差异化产品",
-     "桌面端 Electron 应用，依赖本机模型密钥和真实账号，纯网页 demo 很难复现",
-     "浏览器自动化涉及用户账号密码和支付信息，存在隐私与责任风险",
-     "取消试用、代发邮件等操作可能违反第三方平台服务条款",
-     "产品涉及处理财务与订阅数据，若面向美国用户需关注 FTC 和隐私法合规"
-    ],
-    "reason": "话题性强、品牌背书好、许可证干净，适合做内容；但官方成熟产品包装空间小，商业化难由个人主导。"
-   }
-  },
   "gary23w/f-ck_data_brokers": {
-   "date": "2026-11-27",
+   "date": "2026-12-05",
    "v": 3,
    "eval": {
     "category": "安全",
-    "one_liner": "一条命令帮600多家数据经纪商发删除你的个人信息的法律信",
-    "one_liner_en": "A free script that sends legal data-deletion requests to 600+ data brokers for you",
-    "target_user": "注重隐私的美国普通消费者和隐私爱好者，尤其是有数据删除需求但不想付费订 RemoveYourData 类服务的人",
+    "one_liner": "一键向数百家数据经纪商发信，要求删除你的个人数据",
+    "one_liner_en": "Send legal opt-out and deletion letters to hundreds of data brokers on your behalf",
+    "target_user": "关注隐私的美国消费者（尤其有被跟踪骚扰经历、身份盗用风险或高净值人群），以及小型律所和隐私顾问",
     "scores": {
-     "topicality": 8,
-     "accessibility": 9,
+     "topicality": 9,
+     "accessibility": 8,
      "wow": 7,
-     "pain": 7,
-     "packaging_room": 6,
-     "monetization": 5,
+     "pain": 8,
+     "packaging_room": 8,
+     "monetization": 7,
      "license_safety": 9,
      "demoability": 7
     },
-    "product_idea": "托管式自动删除服务：替你向600多家经纪商持续发送并跟进删除请求，按年订阅",
-    "demo_idea": "网页输入姓名邮箱，实时生成一封带法条引用的删除信并模拟发送进度条和回信分类",
+    "product_idea": "托管式自动删除服务：连接邮箱、自动发信、解析回复、持续跟进并每月重新提交，按月订阅收费",
+    "demo_idea": "网页输入姓名邮箱，即时生成发往三家数据经纪商的合法删除信，并动态展示已发出的信笺",
     "attack_tool": false,
     "red_flags": [
-     "项目本身已导流到作者的付费服务 Agent Garrett，独立产品空间被作者自营服务挤压",
-     "CCPA/GDPR 删除请求涉及法律合规与各州隐私法差异，用户自行发信可能出错",
-     "数据经纪商名单与法条需持续维护，否则过期失效",
-     "数据删除是持续订阅生意，价格战激烈（DeleteMe、Incogni 等已成熟）"
+     "作者自己在项目里通过付费订阅服务变现，存在与开源版竞争的问题",
+     "向数百个第三方发送邮件，可能触发邮箱被标记为垃圾邮件或被限制发送",
+     "无法保证每家经纪商真的删除数据，交付效果难以验证，用户的预期可能落空",
+     "作者自称职业是删除数据，项目带有营销成分，真实长期维护情况存疑"
     ],
-    "reason": "痛点真实、易懂易传播、MIT 可商用；但作者已自建付费服务，包装空间受限，商业化需靠持续运营和合规信任。"
-   }
-  },
-  "qianyiai/KuroCat": {
-   "date": "2026-11-27",
-   "v": 3,
-   "eval": {
-    "category": "生活娱乐",
-    "one_liner": "一只会随你打字敲键盘的桌面小黑猫，还能当AI编程搭子",
-    "one_liner_en": "A desktop cat that types along with you and doubles as an AI coding buddy",
-    "target_user": "美国/全球的开发者、程序员主播、VTuber 与桌面美化爱好者",
-    "scores": {
-     "topicality": 8,
-     "accessibility": 9,
-     "wow": 8,
-     "pain": 4,
-     "packaging_room": 6,
-     "monetization": 4,
-     "license_safety": 10,
-     "demoability": 9
-    },
-    "product_idea": "网页版虚拟桌面宠物：点击即玩、无需安装，订阅解锁皮肤与OBS直播模式",
-    "demo_idea": "打开网页敲键盘，猫咪实时跟着按键敲击，摸头会呼噜，输入密码时捂眼",
-    "attack_tool": false,
-    "red_flags": [
-     "依赖夸克网盘分发和国内下载源，海外用户体验割裂",
-     "核心是Bongo Cat的仿制/替代品，同质化竞争激烈",
-     "本身已是成熟成品且有官网、多平台安装包，包装空间有限",
-     "创始人偏国内生态，域名与渠道均面向中文用户，出海需重建",
-     "桌面宠物付费意愿低，免费替代品（Bongo Cat）已占据心智"
-    ],
-    "reason": "演示性和话题度强，易懂好玩，但痛点弱、变现难，已近成品且与Bongo Cat高度同质，做内容优于做产品。"
+    "reason": "隐私焦虑话题性强，痛点真实，命令行形态有明确的产品化包装空间；但作者已自营付费竞品，且效果不可验证是主要的商业化难点。"
    }
   },
   "leaf7684/windows-modern-media-player": {
@@ -4427,6 +4094,469 @@
      "商业化路径依赖自己搭建托管服务或模板市场，这些领域已有Vercel AI SDK、CopilotKit等竞争对手"
     ],
     "reason": "生成式UI是当下热门方向，星标增长快；但项目背后已有商业公司，开源部分更像SDK，留给第三方包装产品的空间有限，适合做内容而非做产品。"
+   }
+  },
+  "Infisical/infisical": {
+   "date": "2026-12-05",
+   "v": 3,
+   "eval": {
+    "category": "安全",
+    "one_liner": "把密钥、证书和 AI Agent 访问权限统一管在一个平台里",
+    "one_liner_en": "Open-source platform to manage secrets, certificates, and AI agent access in one place",
+    "target_user": "美国/全球的中小研发团队、DevOps/SecOps 工程师和 CISO",
+    "scores": {
+     "topicality": 8,
+     "accessibility": 5,
+     "wow": 6,
+     "pain": 8,
+     "packaging_room": 4,
+     "monetization": 7,
+     "license_safety": 3,
+     "demoability": 5
+    },
+    "product_idea": "面向小团队的托管版密钥管理，提供一键接入 GitHub/Vercel 和密钥泄露告警",
+    "demo_idea": "网页演示：提交代码时自动拦截含密钥的 commit，并展示告警与一键轮换",
+    "attack_tool": false,
+    "red_flags": [
+     "许可证为 NOASSERTION，需确认是否含商用限制，默认按低分处理",
+     "已是成熟商业产品（Infisical Cloud），个人包装空间小",
+     "安全类产品对信任和合规要求高，冷启动难",
+     "自托管部署复杂，纯前端 demo 只能演示扫描与告警片段"
+    ],
+    "reason": "真实痛点、增长快，但已是商业化的成熟大厂级项目，许可证不明确，适合做内容而非二次包装。"
+   }
+  },
+  "microsoft/FreeHand": {
+   "date": "2026-12-05",
+   "v": 3,
+   "eval": {
+    "category": "开发者工具",
+    "one_liner": "微软开源的极简 AI 编程代理框架，只给模型一个命令行",
+    "one_liner_en": "Microsoft's minimal AI coding agent that gives the model just a shell",
+    "target_user": "使用 Claude Code / Codex 的海外专业开发者、AI 工程团队、想降 token 成本的小型 SaaS 团队",
+    "scores": {
+     "topicality": 9,
+     "accessibility": 7,
+     "wow": 8,
+     "pain": 6,
+     "packaging_room": 3,
+     "monetization": 3,
+     "license_safety": 10,
+     "demoability": 7
+    },
+    "product_idea": "做成本对比看板：同一任务在多家 harness 上的分数、耗时、花费实时可视化",
+    "demo_idea": "网页并排跑同一道编程题，左边 Freehand 右边 Claude Code，实时显示 token 花费与耗时",
+    "attack_tool": false,
+    "red_flags": [
+     "微软官方大厂项目，个人难在上面做差异化产品",
+     "无沙箱，命令以用户权限直接执行，安全风险高",
+     "alpha 阶段、仅 macOS/Linux、依赖前沿模型（GPT-6 等），普通用户体验门槛高",
+     "宣传基于自家论文的基准结果，存在自评偏差",
+     "赛道拥挤，Claude Code / Codex 等已占据用户心智"
+    ],
+    "reason": "话题性强、开源许可证宽松、基准亮眼，适合做内容；但大厂官方框架、无沙箱、商业化空间小，包装成产品很难。"
+   }
+  },
+  "DimitriFourny/vibeOS": {
+   "date": "2026-12-05",
+   "v": 3,
+   "eval": {
+    "category": "其他",
+    "one_liner": "AI 花四天从零写出的 739KB 迷你操作系统",
+    "one_liner_en": "A tiny arm64 OS with a desktop, written entirely by LLMs in four days",
+    "target_user": "Hacker News / X 上的开发者、Rust 与系统编程爱好者、AI 编程话题围观者；以及想展示 AI 编码能力的模型厂商或教学机构",
+    "scores": {
+     "topicality": 9,
+     "accessibility": 6,
+     "wow": 9,
+     "pain": 3,
+     "packaging_room": 4,
+     "monetization": 3,
+     "license_safety": 10,
+     "demoability": 4
+    },
+    "product_idea": "做成网页版可交互的 QEMU 虚拟机博物馆，让人直接在浏览器里点开这个 AI 写的桌面",
+    "demo_idea": "网页内嵌 WebAssembly QEMU 启动内核，30 秒内看到桌面、终端和设置窗口拖拽",
+    "attack_tool": false,
+    "red_flags": [
+     "本质是技术演示/实验记录，不是解决真实痛点的产品",
+     "运行需要 QEMU 与 Rust 工具链，门槛高",
+     "作者明确表示由 LLM 生成，无持续维护与商业路线",
+     "内核跑在虚拟机上，无法日常使用，付费意愿弱",
+     "内容价值远大于产品化价值"
+    ],
+    "reason": "极强的传播素材：AI 四天写出完整桌面 OS，故事性拉满，MIT 许可干净；但缺乏真实付费场景，产品化空间小，适合做爆款视频和内容流量。"
+   }
+  },
+  "okimesem1983/blender-ai-mcp-addon": {
+   "date": "2026-12-05",
+   "v": 3,
+   "eval": {
+    "category": "多媒体创作",
+    "one_liner": "用聊天让 AI 帮你搭建和修改 Blender 3D 场景",
+    "one_liner_en": "Chat with AI to build and edit Blender 3D scenes",
+    "target_user": "美国/全球的 3D 艺术家、技术美术、独立游戏和产品可视化创作者",
+    "scores": {
+     "topicality": 8,
+     "accessibility": 6,
+     "wow": 7,
+     "pain": 6,
+     "packaging_room": 7,
+     "monetization": 6,
+     "license_safety": 9,
+     "demoability": 5
+    },
+    "product_idea": "上架 Blender 扩展市场，提供免费版加 Pro 订阅的工作流和多人协作代理",
+    "demo_idea": "网页播放一段 30 秒录屏：一句话生成带灯光相机的产品展示场景，再实时看到视口变化",
+    "attack_tool": false,
+    "red_flags": [
+     "仅支持 Windows x64 和 Blender 4.2+，跨平台体验受限",
+     "内置 execute_code 无真正沙箱，存在安全与信任风险",
+     "项目创建仅 1 天，作者和代码质量未经验证，同名生态竞争激烈",
+     "演示依赖本地 Blender，纯网页 demo 难还原核心价值"
+    ],
+    "reason": "方向贴合 AI+3D 热点且 MIT 许可友好，包装成 Blender 插件订阅有空间，但需本地 Blender、单平台和项目过新削弱传播与信任"
+   }
+  },
+  "ZiChuanLan/freebie-radar": {
+   "date": "2026-12-05",
+   "v": 3,
+   "eval": {
+    "category": "效率工具",
+    "one_liner": "把全网免费福利和好价信息自动聚合筛选后推送到你的手机",
+    "one_liner_en": "Auto-aggregates and AI-filters freebies and deals across the web, pushed to your Telegram",
+    "target_user": "美国的省钱爱好者、监控黑五折扣的购物党、需要自托管信息聚合的极客",
+    "scores": {
+     "topicality": 4,
+     "accessibility": 7,
+     "wow": 5,
+     "pain": 5,
+     "packaging_room": 6,
+     "monetization": 3,
+     "license_safety": 9,
+     "demoability": 6
+    },
+    "product_idea": "托管版省钱雷达：订阅感兴趣品类，AI 验真免费福利，只推送真折扣到 Telegram",
+    "demo_idea": "网页左侧滚动噪声信息流，AI 过滤后右侧只剩精选福利卡片，一键推送到 Telegram",
+    "attack_tool": false,
+    "red_flags": [
+     "116 个数据源以中国站点为主（LINUX DO、V2EX、B站、微博、NGA），对美国用户几乎无价值",
+     "推送渠道只有 Telegram，海外主流用户更习惯邮件、Discord、Slack",
+     "默认时区 Asia/Shanghai、中文界面为主，国际化不足",
+     "依赖抓取第三方站点并绕过 Cloudflare，存在 ToS 与版权合规风险",
+     "免费福利聚合类产品在美国变现困难，用户付费意愿低",
+     "大厂免费返利/优惠应用（Honey、Slickdeals、RetailMeNot）已占据市场"
+    ],
+    "reason": "工程完成度高、MIT 友好，但数据源和场景高度中国本地化，转做美国市场需重建源与渠道，商业化弱"
+   }
+  },
+  "rinbayconra1977/mit-institute-free-ai-api": {
+   "date": "2026-12-05",
+   "v": 3,
+   "eval": {
+    "category": "AI基础设施",
+    "one_liner": "号称MIT免费提供Claude、GPT等顶级模型的统一API接口",
+    "one_liner_en": "Claimed MIT-run free API bundling Claude, GPT and GLM models",
+    "target_user": "寻找免费 LLM API 的个人开发者与编程爱好者（但几乎不会付费）",
+    "scores": {
+     "topicality": 6,
+     "accessibility": 7,
+     "wow": 5,
+     "pain": 4,
+     "packaging_room": 2,
+     "monetization": 1,
+     "license_safety": 2,
+     "demoability": 3
+    },
+    "product_idea": "不建议产品化：该项目本身不可信，可作为反面教材拆解“免费API骗局”",
+    "demo_idea": "网页演示如何识别假冒机构API：核对域名、模型名、一键脚本风险",
+    "attack_tool": false,
+    "red_flags": [
+     "冒充 MIT 官方机构，域名 aimitlab.tech 非 mit.edu，疑似钓鱼/诈骗",
+     "README 要求执行 irm ... | iex 远程 PowerShell 脚本，典型供应链攻击手法",
+     "模型名（Claude Fable 5.2、GPT-6.2 Astra）均为虚构，真实性存疑",
+     "所谓“免费API”实为无授权转售或代理，存在盗用他人密钥风险",
+     "Star 一天暴涨 738，明显刷量",
+     "商业化与包装空间几乎为零，且法律与信誉风险高"
+    ],
+    "reason": "疑似冒充MIT的免费API骗局，含远程脚本执行风险，无真实产品价值，仅可作选题警示。"
+   }
+  },
+  "Niko1221/Strata": {
+   "date": "2026-12-05",
+   "v": 3,
+   "eval": {
+    "category": "AI基础设施",
+    "one_liner": "在自己电脑上的一键本地运行大模型",
+    "one_liner_en": "Run large AI models locally on your own PC with one click",
+    "target_user": "想本地跑开源模型、又不想配置环境的开发者与 AI 重度用户；隐私敏感的企业小团队",
+    "scores": {
+     "topicality": 8,
+     "accessibility": 7,
+     "wow": 8,
+     "pain": 8,
+     "packaging_room": 5,
+     "monetization": 5,
+     "license_safety": 9,
+     "demoability": 6
+    },
+    "product_idea": "跨硬件本地大模型运行器，做托管模型下载+订阅式企业部署支持",
+    "demo_idea": "网页播放 30 秒录屏：旧笔记本上装完即聊天，对比云端 API 延迟与隐私",
+    "attack_tool": false,
+    "red_flags": [
+     "它自称是“推理引擎”，但README大量引用GGUF、Unsloth、ISTA-DASLab，看起来是在llama.cpp或类似运行时外面包的壳，需要核实它实际的技术含量",
+     "桌面端安装包已经存在，且配套HuggingFace模型包，作者自己做产品的意愿很强，留给第三方包装的空间有限",
+     "72天5万星、日增787，增长曲线异常陡峭，可能有推广或刷星成分",
+     "项目完全靠捐赠（GitHub Sponsors、Buy Me a Coffee），没有清晰的付费漏斗，第三方很难从开源版迁移中收钱",
+     "支持模型为虚构或未来型号（Qwen4、Inkling 2），实用性需验证"
+    ],
+    "reason": "本地大模型一键跨硬件运行，话题性与痛点都真实；但安装形态已成熟、变现路径靠捐赠，包装和商业化空间有限，更像内容选题而非创业标的。"
+   }
+  },
+  "isaac-btw/AmericasLauncher": {
+   "date": "2026-12-05",
+   "v": 3,
+   "eval": {
+    "category": "生活娱乐",
+    "one_liner": "在PC上一键运行Xbox Series X|S游戏的启动器",
+    "one_liner_en": "One-click Windows launcher that runs Xbox Series X|S games on your PC",
+    "target_user": "拥有 Xbox 主机游戏、想在 PC 上以更高画质或随时游玩的美国/全球核心玩家与 mod 社区",
+    "scores": {
+     "topicality": 8,
+     "accessibility": 6,
+     "wow": 7,
+     "pain": 7,
+     "packaging_room": 5,
+     "monetization": 3,
+     "license_safety": 4,
+     "demoability": 6
+    },
+    "product_idea": "做成带游戏库管理、自动构建与更新的一站式兼容层平台",
+    "demo_idea": "网页模拟界面：一键安装兼容层，进度条走完就启动游戏",
+    "attack_tool": false,
+    "red_flags": [
+     "法律风险高：模拟主机兼容层可能涉及绕过 DRM，存在 DMCA 风险",
+     "依赖用户自行解包游戏，容易被用于盗版",
+     "GPL-3.0 许可证限制商业闭源包装",
+     "商业化路径几乎不存在，作者坚持永久免费",
+     "依赖 winget、Visual Studio 等重型本地环境，很难做成纯 Web 产品"
+    ],
+    "reason": "传播话题性强、玩家需求真实，但法律和盗版风险高，变现路径差，GPL 也不利于包装成产品。"
+   }
+  },
+  "Alishahryar1/free-claude-code": {
+   "date": "2026-12-05",
+   "v": 3,
+   "eval": {
+    "category": "开发者工具",
+    "one_liner": "把 Claude Code 等 12 种 AI 编程工具接到 61 家模型上，白嫖 13 亿免费 token",
+    "one_liner_en": "Route Claude Code and 12 AI coding agents to 61 providers with 1.3B free tokens",
+    "target_user": "想省 AI 订阅费的独立开发者、学生、Indie Hacker 和重度 AI 编程用户（美国/全球）",
+    "scores": {
+     "topicality": 9,
+     "accessibility": 7,
+     "wow": 8,
+     "pain": 8,
+     "packaging_room": 6,
+     "monetization": 4,
+     "license_safety": 2,
+     "demoability": 7
+    },
+    "product_idea": "托管版 AI 编程路由网关：一个 API key 自动切换免费模型和兜底，按用量收订阅费",
+    "demo_idea": "网页里选一个 harness，实时看到请求被路由到免费模型并返回代码，附费用对比条",
+    "attack_tool": false,
+    "red_flags": [
+     "许可证为 NOASSERTION，法律状态不明，直接商用有风险",
+     "核心卖点是利用各家免费额度和订阅 OAuth，随时可能被厂商封禁或改 TOS",
+     "名称与 Anthropic 商标高度关联，易被下架或发函",
+     "商业模式本质是套利，用户为'免费'而来，付费意愿弱",
+     "项目已 7.7 万星且自带 Admin UI 和托盘应用，包装空间有限"
+    ],
+    "reason": "传播性极强、痛点真实，但本质是 TOS 套利的免费额度路由器，许可证不明、商业化天花板低，更适合做内容而非产品。"
+   }
+  },
+  "xikhar/pixelcore": {
+   "date": "2026-12-05",
+   "v": 3,
+   "eval": {
+    "category": "AI应用",
+    "one_liner": "让 AI 助手用一套像素引擎帮你生成分层、带光影的像素画游戏和动画",
+    "one_liner_en": "An agent skill that lets AI make lit, layered pixel art games and seamless animations",
+    "target_user": "独立游戏开发者、复古像素美术爱好者、做 X/YouTube 像素动画内容的创作者、小型游戏工作室",
+    "scores": {
+     "topicality": 8,
+     "accessibility": 7,
+     "wow": 8,
+     "pain": 6,
+     "packaging_room": 7,
+     "monetization": 5,
+     "license_safety": 9,
+     "demoability": 7
+    },
+    "product_idea": "网页版像素画工作室：上传照片或一句话，生成可编辑的分层像素场景与循环动画，导出 MP4/GIF/HTML",
+    "demo_idea": "输入一张街景照片，30 秒内实时渲染出带灯光和阴影的像素循环动画，滑块调色板与尺寸",
+    "attack_tool": false,
+    "red_flags": [
+     "本质是 Agent Skill + 引擎，依赖 Claude Code 等宿主，脱离 agent 就难用",
+     "美术品质量高度依赖 prompt 与模型表现，质量不稳定",
+     "像素生成市场竞争激烈，Aseprite/AI 图像模型夹击，普通用户付费意愿有限",
+     "首页画廊含 image model 生成图，非引擎输出，易被误解为引擎能力"
+    ],
+    "reason": "技术底子扎实、演示效果亮眼、MIT 许可友好；但打包成独立产品需自建 UI 和稳定渲染管线，商业化路径偏窄，适合做内容题材而非短期变现。"
+   }
+  },
+  "Lemxy/WinRust": {
+   "date": "2026-12-05",
+   "v": 3,
+   "eval": {
+    "category": "开发者工具",
+    "one_liner": "用Rust重写的极速Windows外壳，替代任务栏和资源管理器",
+    "one_liner_en": "A blazing-fast Rust rewrite of the Windows shell: taskbar and Explorer replacement",
+    "target_user": "Windows 极客、开发者、反感系统臃肿的性能敏感用户",
+    "scores": {
+     "topicality": 8,
+     "accessibility": 8,
+     "wow": 5,
+     "pain": 6,
+     "packaging_room": 6,
+     "monetization": 4,
+     "license_safety": 9,
+     "demoability": 6
+    },
+    "product_idea": "签名并兼容的 Windows 精简外壳，提供一键安装与还原，按月订阅或买断",
+    "demo_idea": "网页侧边对比 Explorer 与 WinRust 打开文件夹和全盘搜索的耗时",
+    "attack_tool": false,
+    "red_flags": [
+     "修改系统外壳、关闭 Windows Search、替换 explorer.exe，风险很高，容易让用户机器无法使用",
+     "安装包未签名，会被 SmartScreen 拦截；同时以 SYSTEM 身份自动更新，企业很难接受",
+     "Windows 外壳替换类工具长期存在大厂（Stardock、StartAllBack）和免费项目，用户付费意愿低",
+     "README 显示俄语社区为主，全球英文市场需求还需要验证",
+     "项目创建仅 18 天，热度增长异常，稳定性存疑"
+    ],
+    "reason": "技术亮点和演示效果好，传播性强；但改系统核心风险高、商业化困难、竞品免费，适合做内容，不太适合直接做成产品。"
+   }
+  },
+  "gamingwithhomie/larp": {
+   "date": "2026-12-05",
+   "v": 3,
+   "eval": {
+    "category": "其他",
+    "one_liner": "让 Xbox 独占游戏在 Windows 电脑上原生运行的兼容层",
+    "one_liner_en": "Runs an Xbox Series console game natively on Windows using your own game files",
+    "target_user": "拥有 Xbox 游戏和 PC 的硬核玩家、模拟器与兼容层技术爱好者（北美、欧洲）",
+    "scores": {
+     "topicality": 8,
+     "accessibility": 6,
+     "wow": 8,
+     "pain": 6,
+     "packaging_room": 5,
+     "monetization": 3,
+     "license_safety": 4,
+     "demoability": 6
+    },
+    "product_idea": "做成图形化的一键启动器：自动检测显卡、生成配置文件、一键安装着色器缓存",
+    "demo_idea": "网页用录屏对比：同一台 PC 直接双击打不开，用 larp 启动后游戏正常运行",
+    "attack_tool": false,
+    "red_flags": [
+     "绕过主机平台独占，有 DMCA 与平台条款风险，法律灰色地带",
+     "GPL-3.0 传染性许可证，且为修改版分支，商业闭源难",
+     "依赖用户自备游戏文件，无法作为独立产品分发体验",
+     "涉版权方，付费包装极易招致下架或诉讼",
+     "设置、报错、着色器编译门槛高，普通用户劝退"
+    ],
+    "reason": "话题性和演示效果强，但法律灰色、无法合法变现，更适合做内容而非产品。"
+   }
+  },
+  "margbug01/MyDouyin": {
+   "date": "2026-12-05",
+   "v": 3,
+   "eval": {
+    "category": "多媒体创作",
+    "one_liner": "在电脑上一个窗口看抖音、TikTok、B站长视频等七个平台的视频",
+    "one_liner_en": "A lightweight native desktop app to watch Douyin, TikTok, Bilibili, YouTube and more in one window.",
+    "target_user": "海外华人、追中国短视频/短剧的用户、跨境电商内容运营者（美国/全球，付费意愿中等）",
+    "scores": {
+     "topicality": 7,
+     "accessibility": 7,
+     "wow": 6,
+     "pain": 6,
+     "packaging_room": 3,
+     "monetization": 3,
+     "license_safety": 9,
+     "demoability": 5
+    },
+    "product_idea": "直接分发已打包好的原生客户端，靠签名更新和代理解析订阅收费",
+    "demo_idea": "网页并排演示七模式切换与65MB内存占用对比浏览器多标签",
+    "attack_tool": false,
+    "red_flags": [
+     "核心是抓取并解密抖音/红果/B站/YouTube等平台内容流，明显违反各平台ToS，存在下架与法律风险",
+     "本质是第三方去广告/绕过付费墙类客户端，易被平台发律师函",
+     "用户集中于中文圈/海外华人，美国主流付费市场很小",
+     "打包空间低：项目本身已是成品客户端，难以再做产品化衰减门槛",
+     "商业化路径模糊，难向终端用户收订阅；替代品（网页版、官方App）免费"
+    ],
+    "reason": "技术实现亮眼、话题性强，但属于规避平台规则的第三方抓流客户端，合规与商业化风险高，适合做内容不适合做产品"
+   }
+  },
+  "openai/mcpfs": {
+   "date": "2026-12-05",
+   "v": 3,
+   "eval": {
+    "category": "开发者工具",
+    "one_liner": "把 MCP 服务器挂载成只读文件系统，用普通命令行读写 AI 工具",
+    "one_liner_en": "Mount any MCP server as a read-only filesystem and use its tools from your shell",
+    "target_user": "重度使用 MCP 的 AI 工程师与平台团队，尤其是构建 AI agent 沙箱和 VM 基础设施的开发者",
+    "scores": {
+     "topicality": 8,
+     "accessibility": 3,
+     "wow": 7,
+     "pain": 4,
+     "packaging_room": 6,
+     "monetization": 3,
+     "license_safety": 9,
+     "demoability": 3
+    },
+    "product_idea": "做一个托管 MCP 网关，把各家的 MCP 统一挂载为只读文件系统或命令行接口，供沙箱内的 agent 直接调用",
+    "demo_idea": "在网页终端里挂载文档 MCP，用 ls 和 --help 浏览工具，并执行一次搜索来展示结果",
+    "attack_tool": false,
+    "red_flags": [
+     "OpenAI 官方项目，个人难以在其上做出差异化产品",
+     "自述为开发者 demo、非生产可用，只有 3 天历史，成熟度低",
+     "依赖 Linux FUSE 与 virtio-fs，纯前端或网页难以演示",
+     "受众多为基础设施工程师，付费意愿和付费主体都不清晰",
+     "README 明确警告挂载不可信 MCP 服务器有安全风险"
+    ],
+    "reason": "大厂官方基础设施类 demo，话题性强、许可证宽松，但产品化空间和付费意愿有限，更适合做一期科普内容而非创业项目。"
+   }
+  },
+  "bitcoin/bitcoin": {
+   "date": "2026-12-05",
+   "v": 3,
+   "eval": {
+    "category": "其他",
+    "one_liner": "比特币官方全节点软件，下载并验证整个区块链",
+    "one_liner_en": "The official Bitcoin full node that downloads and validates the entire blockchain.",
+    "target_user": "加密爱好者、节点运营者、对自托管验证有需求的比特币持有者（但该软件本身免费，付费空间极小）",
+    "scores": {
+     "topicality": 7,
+     "accessibility": 4,
+     "wow": 3,
+     "pain": 5,
+     "packaging_room": 2,
+     "monetization": 1,
+     "license_safety": 10,
+     "demoability": 2
+    },
+    "product_idea": "无空间：这是比特币协议官方实现，个人无法在其上做差异化产品",
+    "demo_idea": "网页展示区块同步进度动画，但无法真实复现核心价值",
+    "attack_tool": false,
+    "red_flags": [
+     "加密货币项目，属直接扣分信号",
+     "知名官方基础设施，个人难做差异化",
+     "需要数百 GB 存储与长时间同步，无法网页演示",
+     "围绕它做产品涉及金融合规、各州汇款牌照等风险"
+    ],
+    "reason": "官方比特币节点，大厂级基础设施加加密属性，包装与商业化几乎无空间，不适合做产品化内容。"
    }
   }
  }

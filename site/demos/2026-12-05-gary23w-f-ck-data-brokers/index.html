@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Unlisted — Get your name off the data broker lists</title>
+<meta name="description" content="Unlisted writes, sends and follows up on legal deletion requests to hundreds of data brokers — from your own inbox, every month." />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink: '#16150f',
+          paper: '#faf8f4',
+          accent: '#0f6b5c',
+          accentSoft: '#e4f1ed',
+          rust: '#b4441f',
+          line: '#e7e2d8'
+        },
+        fontFamily: {
+          sans: ['ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+          mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace']
+        }
+      }
+    }
+  }
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  .rise { animation: rise .55s cubic-bezier(.2,.75,.3,1) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  .letter { white-space: pre-wrap; word-break: break-word; }
+  ::selection { background: #0f6b5c; color: #fff; }
+</style>
+</head>
+<body class="bg-paper font-sans text-ink antialiased">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 border-b border-line/80 bg-paper/85 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5">
+      <a href="#top" class="flex items-center gap-2.5">
+        <span class="grid h-8 w-8 place-items-center rounded-lg bg-ink text-sm font-bold text-paper">U</span>
+        <span class="text-[15px] font-semibold tracking-tight">Unlisted</span>
+      </a>
+      <nav class="hidden items-center gap-7 text-sm text-ink/55 sm:flex">
+        <a href="#demo" class="transition hover:text-ink">Try it</a>
+        <a href="#replies" class="transition hover:text-ink">Replies</a>
+        <a href="#scenarios" class="transition hover:text-ink">Use cases</a>
+        <a href="#pricing" class="transition hover:text-ink">Pricing</a>
+      </nav>
+      <a href="#pricing" class="rounded-full bg-ink px-4 py-2 text-[13px] font-medium text-paper transition hover:bg-ink/85">Join waitlist</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="top" class="relative overflow-hidden border-b border-line">
+    <div class="pointer-events-none absolute -top-48 left-1/2 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-accentSoft opacity-70 blur-3xl"></div>
+    <div class="relative mx-auto max-w-6xl px-5 pb-14 pt-14 sm:pb-20 sm:pt-20">
+      <div class="flex flex-wrap items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink/45">
+        <span class="rounded-full border border-line bg-white px-3 py-1">Open source · MIT</span>
+        <span class="rounded-full border border-line bg-white px-3 py-1">848 brokers indexed</span>
+        <span class="rounded-full border border-line bg-white px-3 py-1">Try it without an account</span>
+      </div>
+      <h1 class="mt-6 max-w-3xl text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
+        Get your name off the data broker lists — <span class="text-accent">and keep it off.</span>
+      </h1>
+      <p class="mt-5 max-w-xl text-[17px] leading-relaxed text-ink/60 sm:text-lg">
+        Unlisted writes the legal deletion letters, sends them from your own inbox, reads the excuses that come back, and re-files every month. You approve once.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a href="#demo" class="rounded-full bg-ink px-6 py-3 text-sm font-medium text-paper transition hover:bg-ink/85">Write my first 3 letters →</a>
+        <a href="#pricing" class="rounded-full border border-ink/15 bg-white px-6 py-3 text-sm font-medium text-ink/80 transition hover:border-ink/30 hover:text-ink">See pricing</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo -->
+  <section id="demo" class="mx-auto max-w-6xl px-5 py-14 sm:py-20">
+    <div class="mb-8">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <h2 class="text-2xl font-semibold tracking-tight sm:text-3xl">Try it right here</h2>
+        <span class="rounded-full bg-accentSoft px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-accent">Sample data</span>
+      </div>
+      <p class="mt-2 max-w-xl text-ink/60">Fill in your details, pick your state, and watch three real deletion letters get written — with the right statute quoted for where you live.</p>
+    </div>
+
+    <div class="grid gap-6 lg:grid-cols-[360px_minmax(0,1fr)] lg:gap-8">
+      <!-- Form -->
+      <form id="letter-form" class="h-fit rounded-2xl border border-line bg-white p-5 sm:p-6 lg:sticky lg:top-24">
+        <p class="text-sm font-semibold">Your details</p>
+        <p class="mt-1 text-xs leading-relaxed text-ink/45">Prefilled with an example person so you can try it immediately.</p>
+
+        <div class="mt-5 space-y-4">
+          <label class="block">
+            <span class="mb-1.5 block text-xs font-medium text-ink/60">Full name</span>
+            <input id="f-name" type="text" value="Jordan Avery" autocomplete="off"
+              class="w-full rounded-xl border border-line bg-paper px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/15" />
+          </label>
+          <label class="block">
+            <span class="mb-1.5 block text-xs font-medium text-ink/60">Email</span>
+            <input id="f-email" type="email" value="jordan.avery@example.com" autocomplete="off"
+              class="w-full rounded-xl border border-line bg-paper px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/15" />
+          </label>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="block">
+              <span class="mb-1.5 block text-xs font-medium text-ink/60">City</span>
+              <input id="f-city" type="text" value="Austin" autocomplete="off"
+                class="w-full rounded-xl border border-line bg-paper px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/15" />
+            </label>
+            <label class="block">
+              <span class="mb-1.5 block text-xs font-medium text-ink/60">State</span>
+              <select id="f-state"
+                class="w-full rounded-xl border border-line bg-paper px-3 py-2.5 text-sm text-ink outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/15">
+                <option value="CA">California</option>
+                <option value="TX" selected>Texas</option>
+                <option value="VA">Virginia</option>
+                <option value="CO">Colorado</option>
+                <option value="CT">Connecticut</option>
+                <option value="OR">Oregon</option>
+                <option value="FL">Florida</option>
+                <option value="WA">Washington</option>
+                <option value="NY">New York</option>
+                <option value="OTHER">Other state</option>
+              </select>
+            </label>
+          </div>
+          <label class="block">
+            <span class="mb-1.5 block text-xs font-medium text-ink/60">Start with</span>
+            <select id="f-group"
+              class="w-full rounded-xl border border-line bg-paper px-3 py-2.5 text-sm text-ink outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/15">
+              <option value="people" selected>People-search sites</option>
+              <option value="marketing">Marketing &amp; ad brokers</option>
+              <option value="risk">Background &amp; risk data</option>
+            </select>
+          </label>
+        </div>
+
+        <button type="submit" class="mt-5 w-full rounded-xl bg-ink px-4 py-3 text-sm font-medium text-paper transition hover:bg-ink/85">
+          Write 3 deletion letters
+        </button>
+        <p id="form-error" class="mt-2 hidden text-xs text-rust">Please add a name and a valid email address.</p>
+        <p class="mt-3 text-[11px] leading-relaxed text-ink/40">Demo only. Letters are generated in your browser from sample templates. No email is sent and no data leaves this page.</p>
+      </form>
+
+      <!-- Output -->
+      <div>
+        <div class="grid grid-cols-3 divide-x divide-line overflow-hidden rounded-2xl border border-line bg-white">
+          <div class="px-4 py-3.5">
+            <p id="stat-written" class="text-xl font-semibold tabular-nums">0</p>
+            <p class="mt-0.5 text-[10px] uppercase tracking-wide text-ink/45">Letters written</p>
+          </div>
+          <div class="px-4 py-3.5">
+            <p id="stat-sent" class="text-xl font-semibold tabular-nums">0</p>
+            <p class="mt-0.5 text-[10px] uppercase tracking-wide text-ink/45">Delivered</p>
+          </div>
+          <div class="px-4 py-3.5">
+            <p class="text-xl font-semibold tabular-nums">848</p>
+            <p class="mt-0.5 text-[10px] uppercase tracking-wide text-ink/45">Brokers in registry</p>
+          </div>
+        </div>
+
+        <div class="mt-4 flex flex-wrap items-center gap-2">
+          <button id="send-all" type="button"
+            class="rounded-full bg-accent px-4 py-2 text-xs font-semibold text-white transition hover:bg-accent/90">Send all 3 (demo)</button>
+          <button id="shuffle" type="button"
+            class="rounded-full border border-line bg-white px-4 py-2 text-xs font-medium text-ink/70 transition hover:border-ink/25 hover:text-ink">Shuffle brokers</button>
+          <span class="text-[11px] text-ink/40">Sample data — nothing is actually sent</span>
+        </div>
+
+        <div id="letters" class="mt-4 space-y-4"></div>
+
+        <div id="followups" class="mt-4 hidden rounded-2xl border border-dashed border-accent/40 bg-accentSoft/60 px-5 py-4 text-sm text-accent"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reply decoder -->
+  <section id="replies" class="border-y border-line bg-white/60">
+    <div class="mx-auto max-w-6xl px-5 py-14 sm:py-20">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <h2 class="text-2xl font-semibold tracking-tight sm:text-3xl">A broker wrote back. Now what?</h2>
+        <span class="rounded-full bg-accentSoft px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-accent">Sample data</span>
+      </div>
+      <p class="mt-2 max-w-2xl text-ink/60">Most replies are a stall dressed up as customer service. Pick a sample reply to see how Unlisted names the excuse and drafts the answer.</p>
+
+      <div id="reply-chips" class="mt-6 flex flex-wrap gap-2"></div>
+      <div id="reply-panel" class="mt-5"></div>
+    </div>
+  </section>
+
+  <!-- Use cases -->
+  <section id="scenarios" class="mx-auto max-w-6xl px-5 py-14 sm:py-20">
+    <h2 class="text-2xl font-semibold tracking-tight sm:text-3xl">Built for the messy cases</h2>
+    <p class="mt-2 max-w-2xl text-ink/60">A one-time opt-out is a chore. This is a subscription to being forgotten.</p>
+
+    <div class="mt-8 grid gap-4 sm:grid-cols-3">
+      <div class="rounded-2xl border border-line bg-white p-5">
+        <div class="grid h-10 w-10 place-items-center rounded-xl bg-accentSoft text-lg">🕵️</div>
+        <h3 class="mt-4 text-[15px] font-semibold">You were tracked or doxxed</h3>
+        <p class="mt-2 text-sm leading-relaxed text-ink/60">A people-search page with your address, age and relatives shows up on page one of Google. Unlisted clears the people-search sites first, then the marketing brokers that feed them.</p>
+      </div>
+      <div class="rounded-2xl border border-line bg-white p-5">
+        <div class="grid h-10 w-10 place-items-center rounded-xl bg-accentSoft text-lg">🧾</div>
+        <h3 class="mt-4 text-[15px] font-semibold">Your identity was used</h3>
+        <p class="mt-2 text-sm leading-relaxed text-ink/60">After a breach or a fraudulent loan, the profile brokers built about you is the raw material. Delete it once, then keep it deleted with monthly re-runs and follow-ups.</p>
+      </div>
+      <div class="rounded-2xl border border-line bg-white p-5">
+        <div class="grid h-10 w-10 place-items-center rounded-xl bg-accentSoft text-lg">⚖️</div>
+        <h3 class="mt-4 text-[15px] font-semibold">You file for clients</h3>
+        <p class="mt-2 text-sm leading-relaxed text-ink/60">Privacy consultants and small firms run client profiles in one place and export a dated record of every letter sent and every reply received — the part clients actually ask for.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="border-t border-line bg-white/60">
+    <div class="mx-auto max-w-6xl px-5 py-14 sm:py-20">
+      <h2 class="text-2xl font-semibold tracking-tight sm:text-3xl">Pricing</h2>
+      <p class="mt-2 max-w-2xl text-ink/60">The script is free forever. The hosted service is for people who do not want a second job.</p>
+
+      <div class="mt-8 grid gap-4 lg:grid-cols-3">
+        <!-- Free -->
+        <div class="flex flex-col rounded-2xl border border-line bg-paper p-6">
+          <p class="text-xs font-semibold uppercase tracking-wider text-ink/45">Self-hosted</p>
+          <p class="mt-3 flex items-end gap-1.5"><span class="text-3xl font-semibold tracking-tight">$0</span><span class="pb-1 text-sm text-ink/50">forever</span></p>
+          <p class="mt-2 text-sm leading-relaxed text-ink/60">Run the open-source Python script yourself. No account, no upload.</p>
+          <ul class="mt-5 space-y-2.5 text-sm text-ink/70">
+            <li class="flex gap-2"><span class="text-accent">✓</span>Unlimited letters</li>
+            <li class="flex gap-2"><span class="text-accent">✓</span>848-broker registry (sample)</li>
+            <li class="flex gap-2"><span class="text-accent">✓</span>Mail-merge + send page</li>
+            <li class="flex gap-2"><span class="text-ink/30">—</span><span class="text-ink/40">You chase the replies yourself</span></li>
+          </ul>
+          <button type="button" data-toast="Demo only — the script lives in the original repository."
+            class="mt-6 w-full rounded-xl border border-ink/15 bg-white px-4 py-2.5 text-sm font-medium text-ink/80 transition hover:border-ink/30 hover:text-ink">Get the script</button>
+        </div>
+
+        <!-- Automatic -->
+        <div class="relative flex flex-col rounded-2xl border-2 border-accent bg-white p-6 shadow-sm">
+          <span class="absolute -top-3 left-6 rounded-full bg-accent px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white">Most popular</span>
+          <p class="text-xs font-semibold uppercase tracking-wider text-accent">Automatic</p>
+          <p class="mt-3 flex items-end gap-1.5"><span class="text-3xl font-semibold tracking-tight">$9</span><span class="pb-1 text-sm text-ink/50">/ month</span></p>
+          <p class="mt-2 text-sm leading-relaxed text-ink/60">Connect a mailbox. We send, chase and re-file every month.</p>
+          <ul class="mt-5 space-y-2.5 text-sm text-ink/70">
+            <li class="flex gap-2"><span class="text-accent">✓</span>Connected mailbox, sent from your address</li>
+            <li class="flex gap-2"><span class="text-accent">✓</span>Reply parsing + drafted answers</li>
+            <li class="flex gap-2"><span class="text-accent">✓</span>Follow-ups at day 14 and day 45</li>
+            <li class="flex gap-2"><span class="text-accent">✓</span>Monthly re-filing, one profile</li>
+          </ul>
+          <button type="button" data-toast="Sample demo — no trial is started and no data is submitted."
+            class="mt-6 w-full rounded-xl bg-ink px-4 py-2.5 text-sm font-medium text-paper transition hover:bg-ink/85">Start 14-day trial</button>
+        </div>
+
+        <!-- Firms -->
+        <div class="flex flex-col rounded-2xl border border-line bg-paper p-6">
+          <p class="text-xs font-semibold uppercase tracking-wider text-ink/45">For firms</p>
+          <p class="mt-3 flex items-end gap-1.5"><span class="text-3xl font-semibold tracking-tight">$79</span><span class="pb-1 text-sm text-ink/50">/ month</span></p>
+          <p class="mt-2 text-sm leading-relaxed text-ink/60">Privacy consultants and small firms filing on behalf of clients.</p>
+          <ul class="mt-5 space-y-2.5 text-sm text-ink/70">
+            <li class="flex gap-2"><span class="text-accent">✓</span>Up to 15 client profiles</li>
+            <li class="flex gap-2"><span class="text-accent">✓</span>Dated audit log + PDF evidence pack</li>
+            <li class="flex gap-2"><span class="text-accent">✓</span>Complaint drafts for state AGs</li>
+            <li class="flex gap-2"><span class="text-accent">✓</span>Priority support</li>
+          </ul>
+          <button type="button" data-toast="Sample demo — nothing is submitted."
+            class="mt-6 w-full rounded-xl border border-ink/15 bg-white px-4 py-2.5 text-sm font-medium text-ink/80 transition hover:border-ink/30 hover:text-ink">Talk to us</button>
+        </div>
+      </div>
+
+      <!-- Waitlist -->
+      <div class="mt-8 rounded-2xl border border-line bg-paper p-6 sm:p-8">
+        <div class="grid items-center gap-6 sm:grid-cols-[1fr_auto]">
+          <div>
+            <h3 class="text-lg font-semibold tracking-tight">Not ready? Join the waitlist.</h3>
+            <p class="mt-1.5 text-sm text-ink/55">One email when hosted removal opens. No card, no spam, unsubscribe in one click.</p>
+          </div>
+          <form id="waitlist-form" class="w-full sm:w-auto">
+            <div class="flex w-full flex-col gap-2 sm:flex-row">
+              <input id="waitlist-email" type="text" placeholder="you@example.com" autocomplete="off"
+                class="w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/15 sm:w-64" />
+              <button type="submit"
+                class="rounded-xl bg-ink px-5 py-2.5 text-sm font-medium text-paper transition hover:bg-ink/85">Join the waitlist</button>
+            </div>
+            <p id="waitlist-msg" class="mt-3 hidden text-xs"></p>
+          </form>
+        </div>
+      </div>
+
+      <p class="mt-6 text-xs text-ink/40">The open-source script stays free and MIT-licensed. Cancel any time. Prices shown are sample pricing for this concept.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-line">
+    <div class="mx-auto max-w-6xl px-5 py-10">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-2.5 text-sm font-semibold">
+          <span class="grid h-7 w-7 place-items-center rounded-lg bg-ink text-xs text-paper">U</span>
+          Unlisted
+        </div>
+        <p class="text-xs text-ink/40">Concept demo — not affiliated with any data broker.</p>
+      </div>
+      <p class="mt-6 text-xs leading-relaxed text-ink/50">
+        Concept demo, based on the open-source project <a class="underline decoration-ink/20 underline-offset-2 transition hover:text-ink" href="https://github.com/gary23w/f-ck_data_brokers">gary23w/f-ck_data_brokers</a> (MIT), unofficial, all data is sample data
+      </p>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="pointer-events-none fixed inset-x-0 bottom-6 z-50 flex translate-y-3 justify-center px-4 opacity-0 transition-all duration-300">
+    <div class="rounded-full bg-ink px-5 py-2.5 text-sm text-paper shadow-lg"><span id="toast-text"></span></div>
+  </div>
+
+<script>
+(function () {
+  'use strict';
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  /* ---------- Sample data ---------- */
+
+  var BROKERS = {
+    people: [
+      { name: 'Spokeo', email: 'privacy@spokeo.com', kind: 'people-search' },
+      { name: 'Whitepages', email: 'privacy@whitepages.com', kind: 'people-search' },
+      { name: 'Intelius', email: 'privacy@intelius.com', kind: 'people-search' },
+      { name: 'BeenVerified', email: 'privacy@beenverified.com', kind: 'people-search' },
+      { name: 'TruthFinder', email: 'privacy@truthfinder.com', kind: 'people-search' }
+    ],
+    marketing: [
+      { name: 'Acxiom', email: 'privacy@acxiom.com', kind: 'marketing data' },
+      { name: 'Epsilon', email: 'privacy@epsilon.com', kind: 'marketing data' },
+      { name: 'Oracle Advertising', email: 'privacy@oracle.com', kind: 'advertising' },
+      { name: 'LiveRamp', email: 'privacy@liveramp.com', kind: 'identity graph' },
+      { name: 'Experian Marketing', email: 'privacy@experian.com', kind: 'marketing data' }
+    ],
+    risk: [
+      { name: 'LexisNexis Risk', email: 'privacy@lexisnexis.com', kind: 'risk & background' },
+      { name: 'CoreLogic', email: 'privacy@corelogic.com', kind: 'property & risk' },
+      { name: 'TransUnion', email: 'privacy@transunion.com', kind: 'credit & risk' },
+      { name: 'Verisk', email: 'privacy@verisk.com', kind: 'risk & analytics' },
+      { name: 'Sagestream', email: 'privacy@sagestream.com', kind: 'risk & identity' }
+    ]
+  };
+
+  var LAWS = {
+    CA: { state: 'California', cite: 'Cal. Civ. Code § 1798.105 (CCPA/CPRA)', days: 45 },
+    TX: { state: 'Texas', cite: 'Tex. Bus. & Com. Code § 541.051 (Texas Data Privacy and Security Act)', days: 45 },
+    VA: { state: 'Virginia', cite: 'Va. Code § 59.1-582 (Virginia Consumer Data Protection Act)', days: 45 },
+    CO: { state: 'Colorado', cite: 'Colo. Rev. Stat. § 6-1-1306 (Colorado Privacy Act)', days: 45 },
+    CT: { state: 'Connecticut', cite: 'Conn. Gen. Stat. § 42-520 (Connecticut Data Privacy Act)', days: 45 },
+    OR: { state: 'Oregon', cite: 'Or. Rev. Stat. § 646A.578 (Oregon Consumer Privacy Act)', days: 45 },
+    FL: { state: 'Florida', cite: 'Fla. Stat. § 501.705 (Florida Digital Bill of Rights)', days: 45 },
+    WA: { state: 'Washington', cite: 'RCW 19.373 (My Health My Data Act)', days: 30 },
+    NY: { state: 'New York', cite: 'N.Y. Gen. Bus. Law § 899-aa and applicable New York privacy law', days: 30 },
+    OTHER: { state: 'the United States', cite: 'the consumer privacy law of my state of residence', days: 45 }
+  };
+
+  var REPLIES = [
+    {
+      id: 'form',
+      chip: 'Please submit your request through our online form.',
+      quote: 'Thank you for your request. To complete your deletion, please visit our Consumer Portal and submit the request form. We will process it within 45 days of submission.',
+      verdict: 'Stalling — form redirect',
+      why: 'A written email is a valid request under every state privacy law in force. The 45-day clock starts the day you sent it, not the day you agree to their portal — and the portal usually asks for more data than they already have.',
+      draft: 'Thank you for your reply. I decline to use the Consumer Portal.\n\nMy email of [date] is a valid verifiable request under [statute]. Your statutory clock began on that date, not on a form submission, and no provision of the law allows you to condition deletion on my use of a particular channel.\n\nPlease confirm in writing, by [deadline], that my personal information has been deleted. If you refuse, state the specific statutory basis — "please use our form" is not one.\n\nIf I do not have confirmation by [deadline], I will forward this thread to the [state] attorney general as part of a complaint.'
+    },
+    {
+      id: 'id',
+      chip: 'We need a government ID and 10 years of address history.',
+      quote: 'We were unable to locate your record with the information provided. Please send a copy of your driver license and your addresses for the past ten years so we can verify your identity.',
+      verdict: 'Over-verification',
+      why: 'Name plus email is enough to verify a deletion request in most states, and demanding an ID scan just to opt out of sale is explicitly restricted. "We cannot find you" is a common way to reset the clock.',
+      draft: 'Thank you for your reply. I will not be sending a copy of my government ID.\n\nName and email address are sufficient to verify this request. [Statute] permits additional verification only where you have a genuine, documented doubt, and it limits what you may demand in order to opt out of sale or sharing. A driver license scan is not required.\n\nConfirm in writing that the profile associated with [email] has been deleted by [deadline]. If you still cannot locate a record, say so in writing, name the matching criteria you searched, and confirm that no record exists under my name in [city, state].\n\nIf you send another form letter I will treat it as a refusal.'
+    },
+    {
+      id: 'deny',
+      chip: 'We do not “sell” data as defined by law.',
+      quote: 'We have reviewed your request. Our company does not sell personal information as defined by the CCPA, and therefore we are unable to process a deletion request.',
+      verdict: 'Misclassification',
+      why: 'The "we do not sell" script ignores that most brokers still collect, license and disclose data — and that deletion is a separate right from opting out of sale. It also ignores your state, which may define sale more broadly than California does.',
+      draft: 'My request is not limited to opting out of sale.\n\nUnder [statute] I have an independent right to deletion, and a separate right to know the categories of sources and third parties. Your conclusion about "sale" does not answer the deletion request.\n\nPlease respond to each item: (1) delete my personal information and confirm deletion in writing; (2) confirm whether my information was disclosed to any third party in the last 12 months; (3) identify the categories of sources you collected from.\n\nIf no record exists, confirm in writing that no record exists — not that the request cannot be processed.\n\nDeadline: [deadline], under [statute].'
+    },
+    {
+      id: 'done',
+      chip: 'Your record has been suppressed. Allow 7–10 business days.',
+      quote: 'We have suppressed your record from our public-facing search results. Please allow 7 to 10 business days for the change to propagate.',
+      verdict: 'Possibly compliant — verify and re-check',
+      why: 'Suppression is not deletion. The record often stays in the back end, keeps being sold in bulk, and quietly reappears. This one needs an evidence request and a scheduled re-check — the part almost everyone forgets.',
+      draft: 'Thank you. To close this out, please confirm in writing:\n\n1. The date your systems deleted the record — not just suppressed it from public view;\n2. That the record is also removed from any API, data feed or partner export that carries it;\n3. The name or team of the person who processed the deletion.\n\nI will re-check the listing on [recheck date]. If it reappears, I will treat it as a failure to comply and file a complaint with the [state] attorney general with this thread attached.'
+    }
+  ];
+
+  var state = { letters: [], sent: 0 };
+
+  /* ---------- Helpers ---------- */
+
+  function fmtDate(d) {
+    return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  }
+
+  function pick(list, n) {
+    var copy = list.slice();
+    var out = [];
+    while (copy.length && out.length < n) {
+      out.push(copy.splice(Math.floor(Math.random() * copy.length), 1)[0]);
+    }
+    return out;
+  }
+
+  function readForm() {
+    return {
+      name: $('f-name').value.trim(),
+      email: $('f-email').value.trim(),
+      city: $('f-city').value.trim(),
+      st: $('f-state').value,
+      group: $('f-group').value
+    };
+  }
+
+  function buildLetter(broker, p, law) {
+    var now = new Date();
+    var deadline = new Date(now.getTime() + law.days * 86400000);
+    var where = p.city ? (p.city + (p.st && p.st !== 'OTHER' ? ', ' + p.st : '')) : (p.st !== 'OTHER' ? p.st : '');
+
+    var lines = [
+      'Date: ' + fmtDate(now),
+      'To: ' + broker.name + ' — Privacy Office <' + broker.email + '>',
+      'Re: Verified request to delete and opt out of sale — ' + p.name,
+      '',
+      'To the Privacy Office at ' + broker.name + ':',
+      '',
+      'I am a resident of ' + law.state + '. Under ' + law.cite + ', I am exercising my right to delete my personal information and to opt out of its sale and sharing. This email is a verifiable request under the statute.',
+      '',
+      'I request that ' + broker.name + ':',
+      '  1. Delete all personal information you hold about me, including records you derived, inferred or modeled, and direct each service provider and processor to do the same;',
+      '  2. Stop selling or sharing my personal information, and opt me out of targeted advertising and profiling;',
+      '  3. Disclose the categories of sources you collected from, and the categories of third parties to whom my information was sold or disclosed;',
+      '  4. Respond in writing to the email address below. I do not consent to a phone call, an online form, a paid identity-verification product, or an account signup in place of a written response.',
+      '',
+      'Please confirm completion of this request in writing by ' + fmtDate(deadline) + ', which is ' + law.days + ' days from the date of this letter. If you need to verify my identity you may reply to this address; the statute does not allow you to charge a fee or demand a government ID scan for a deletion request.',
+      '',
+      'I keep a dated record of every request sent and every reply received, and I send that record to the attorney general of ' + law.state + ' when a request is refused, ignored, or answered with a form letter.',
+      '',
+      'Regards,',
+      p.name,
+      where,
+      p.email
+    ];
+    return lines.join('\n');
+  }
+
+  /* ---------- Toast ---------- */
+
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('toast');
+    $('toast-text').textContent = msg;
+    t.classList.remove('opacity-0', 'translate-y-3');
+    t.classList.add('opacity-100', 'translate-y-0');
+    if (toastTimer) { clearTimeout(toastTimer); }
+    toastTimer = setTimeout(function () {
+      t.classList.add('opacity-0', 'translate-y-3');
+      t.classList.remove('opacity-100', 'translate-y-0');
+    }, 2800);
+  }
+
+  /* ---------- Clipboard ---------- */
+
+  function copyText(text) {
+    var done = function () { toast('Copied — sample text'); };
+    var fail = function () { toast('Copy is not available in this browser'); };
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done).catch(function () { legacyCopy(text, done, fail); });
+        return;
+      }
+    } catch (e) { /* fall through */ }
+    legacyCopy(text, done, fail);
+  }
+
+  function legacyCopy(text, done, fail) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', 'readonly');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      if (ok) { done(); } else { fail(); }
+    } catch (e) { fail(); }
+  }
+
+  /* ---------- Letter rendering ---------- */
+
+  function renderLetters(animate) {
+    var wrap = $('letters');
+    wrap.innerHTML = '';
+
+    state.letters.forEach(function (L, i) {
+      var card = document.createElement('article');
+      card.className = 'overflow-hidden rounded-2xl border border-line bg-white shadow-sm';
+      if (animate) {
+        card.classList.add('rise');
+        card.style.animationDelay = (i * 80) + 'ms';
+      }
+
+      card.innerHTML =
+        '<div class="flex items-start justify-between gap-3 border-b border-line px-4 py-3.5 sm:px-5">' +
+          '<div class="flex min-w-0 items-center gap-3">' +
+            '<div class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-accentSoft text-sm font-semibold text-accent">' + esc(L.broker.name.charAt(0)) + '</div>' +
+            '<div class="min-w-0">' +
+              '<p class="truncate text-sm font-semibold">' + esc(L.broker.name) + '</p>' +
+              '<p class="truncate text-xs text-ink/45">' + esc(L.broker.email) + ' · ' + esc(L.broker.kind) + '</p>' +
+            '</div>' +
+          '</div>' +
+          '<span data-status class="shrink-0 rounded-full border border-line bg-paper px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-ink/45">Draft</span>' +
+        '</div>' +
+        '<div class="letter px-4 py-4 font-mono text-[11.5px] leading-relaxed text-ink/75 sm:px-5 sm:text-[12.5px]"></div>' +
+        '<div class="flex items-center justify-between gap-3 border-t border-line px-4 py-2.5 sm:px-5">' +
+          '<span class="text-[10px] uppercase tracking-wider text-ink/35">Sample letter · nothing is sent</span>' +
+          '<button type="button" data-copy="' + i + '" class="rounded-full border border-line px-3 py-1 text-[11px] font-medium text-ink/60 transition hover:border-ink/25 hover:text-ink">Copy</button>' +
+        '</div>';
+
+      card.querySelector('.letter').textContent = L.text;
+      wrap.appendChild(card);
+    });
+  }
+
+  function generate(animate) {
+    var p = readForm();
+    var err = $('form-error');
+
+    if (!p.name || !p.email || p.email.indexOf('@') < 1) {
+      err.classList.remove('hidden');
+      return;
+    }
+    err.classList.add('hidden');
+
+    var law = LAWS[p.st] || LAWS.OTHER;
+    var pool = BROKERS[p.group] || BROKERS.people;
+    var picks = pick(pool, 3);
+
+    state.letters = picks.map(function (b) {
+      return { broker: b, text: buildLetter(b, p, law) };
+    });
+    state.sent = 0;
+
+    renderLetters(animate);
+
+    $('stat-written').textContent = String(state.letters.length);
+    $('stat-sent').textContent = '0';
+    $('followups').classList.add('hidden');
+    $('followups').innerHTML = '';
+
+    var sendBtn = $('send-all');
+    sendBtn.textContent = 'Send all 3 (demo)';
+    sendBtn.classList.remove('opacity-50');
+  }
+
+  function sendAll() {
+    if (!state.letters.length) { return; }
+    if (state.sent >= state.letters.length) {
+      toast('Those letters are already delivered (sample)');
+      return;
+    }
+
+    var cards = Array.prototype.slice.call($('letters').children);
+
+    cards.forEach(function (card, i) {
+      setTimeout(function () {
+        var badge = card.querySelector('[data-status]');
+        if (badge) {
+          badge.textContent = 'Delivered';
+          badge.className = 'shrink-0 rounded-full bg-accentSoft px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-accent';
+        }
+        state.sent = Math.min(state.letters.length, state.sent + 1);
+        $('stat-sent').textContent = String(state.sent);
+
+        if (state.sent >= state.letters.length) {
+          showFollowups();
+          $('send-all').textContent = 'Delivered ✓';
+          $('send-all').classList.add('opacity-50');
+          toast('Letters delivered — sample data, nothing was actually sent');
+        }
+      }, i * 420);
+    });
+  }
+
+  function showFollowups() {
+    var remaining = 848 - state.letters.length;
+    var d14 = new Date(Date.now() + 14 * 86400000);
+    var d45 = new Date(Date.now() + 45 * 86400000);
+    var el = $('followups');
+    el.innerHTML =
+      '<p class="font-medium">Next: ' + remaining + ' brokers to go.</p>' +
+      '<p class="mt-1 text-accent/80">Follow-up queued for ' + esc(fmtDate(d14)) + ' · statutory deadline ' + esc(fmtDate(d45)) + ' · re-filing scheduled every 30 days.</p>';
+    el.classList.remove('hidden');
+  }
+
+  /* ---------- Reply decoder ---------- */
+
+  var CHIP_BASE = 'reply-chip rounded-full border px-3.5 py-2 text-left text-xs sm:text-[13px] transition ';
+  var CHIP_ACTIVE = CHIP_BASE + 'border-accent bg-accentSoft text-accent';
+  var CHIP_IDLE = CHIP_BASE + 'border-line bg-white text-ink/60 hover:border-ink/25 hover:text-ink';
+
+  function renderReplyChips() {
+    var wrap = $('reply-chips');
+    wrap.innerHTML = '';
+    REPLIES.forEach(function (r, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('data-reply', r.id);
+      b.className = i === 0 ? CHIP_ACTIVE : CHIP_IDLE;
+      b.textContent = r.chip;
+      wrap.appendChild(b);
+    });
+  }
+
+  function showReply(id) {
+    var r = REPLIES.filter(function (x) { return x.id === id; })[0] || REPLIES[0];
+    var panel = $('reply-panel');
+    panel.setAttribute('data-current', r.id);
+    panel.innerHTML =
+      '<div class="rise grid overflow-hidden rounded-2xl border border-line bg-white lg:grid-cols-2">' +
+        '<div class="border-b border-line p-5 sm:p-6 lg:border-b-0 lg:border-r">' +
+          '<p class="text-[10px] font-semibold uppercase tracking-wider text-ink/40">What the broker wrote</p>' +
+          '<p class="mt-3 font-mono text-[12.5px] leading-relaxed text-ink/70">\u201C' + esc(r.quote) + '\u201D</p>' +
+          '<div class="mt-5 inline-flex items-center gap-2 rounded-full bg-rust/10 px-3 py-1.5 text-xs font-semibold text-rust">' +
+            '<span class="h-1.5 w-1.5 rounded-full bg-rust"></span>' + esc(r.verdict) +
+          '</div>' +
+          '<p class="mt-4 text-sm leading-relaxed text-ink/60">' + esc(r.why) + '</p>' +
+        '</div>' +
+        '<div class="bg-paper p-5 sm:p-6">' +
+          '<div class="flex items-center justify-between gap-3">' +
+            '<p class="text-[10px] font-semibold uppercase tracking-wider text-ink/40">Unlisted drafts back</p>' +
+            '<button type="button" data-copy-reply class="rounded-full border border-line bg-white px-3 py-1 text-[11px] font-medium text-ink/60 transition hover:border-ink/25 hover:text-ink">Copy</button>' +
+          '</div>' +
+          '<pre class="mt-3 overflow-x-auto whitespace-pre-wrap break-words font-mono text-[12px] leading-relaxed text-ink/75 sm:text-[12.5px]">' + esc(r.draft) + '</pre>' +
+        '</div>' +
+      '</div>';
+  }
+
+  /* ---------- Init ---------- */
+
+  function init() {
+    renderReplyChips();
+    showReply(REPLIES[0].id);
+    generate(true);
+
+    $('letter-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      generate(true);
+      if (state.letters.length) {
+        toast('3 new letters written — sample data');
+      }
+    });
+
+    $('shuffle').addEventListener('click', function () {
+      generate(true);
+      if (state.letters.length) {
+        toast('Different brokers picked — sample data');
+      }
+    });
+
+    $('send-all').addEventListener('click', sendAll);
+
+    $('letters').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-copy]');
+      if (!btn) { return; }
+      var i = Number(btn.getAttribute('data-copy'));
+      if (state.letters[i]) { copyText(state.letters[i].text); }
+    });
+
+    $('reply-chips').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-reply]');
+      if (!btn) { return; }
+      var chips = this.querySelectorAll('[data-reply]');
+      for (var i = 0; i < chips.length; i++) { chips[i].className = CHIP_IDLE; }
+      btn.className = CHIP_ACTIVE;
+      showReply(btn.getAttribute('data-reply'));
+    });
+
+    $('reply-panel').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-copy-reply]');
+      if (!btn) { return; }
+      var current = this.getAttribute('data-current');
+      var r = REPLIES.filter(function (x) { return x.id === current; })[0];
+      if (r) { copyText(r.draft); }
+    });
+
+    var toastButtons = document.querySelectorAll('[data-toast]');
+    for (var i = 0; i < toastButtons.length; i++) {
+      (function (b) {
+        b.addEventListener('click', function () { toast(b.getAttribute('data-toast')); });
+      })(toastButtons[i]);
+    }
+
+    $('waitlist-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var input = $('waitlist-email');
+      var msg = $('waitlist-msg');
+      var v = input.value.trim();
+
+      if (v.indexOf('@') < 1 || v.indexOf('.') < 0) {
+        msg.textContent = 'That email does not look right — try again.';
+        msg.className = 'mt-3 text-xs text-rust';
+        msg.classList.remove('hidden');
+        return;
+      }
+
+      msg.textContent = "You're on the list. (Demo only — nothing was submitted or stored.)";
+      msg.className = 'mt-3 text-xs text-accent';
+      msg.classList.remove('hidden');
+      input.value = '';
+      toast('Waitlist is a demo — no data was sent');
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
