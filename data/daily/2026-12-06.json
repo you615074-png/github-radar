@@ -1,0 +1,81 @@
+{
+ "date": "2026-12-06",
+ "headline": "WSM：在 Windows 上直接运行 macOS 应用，法律风险大于商业价值",
+ "summary_md": "WSM (Windows Subsystem for macOS) is an open-source project that does what the name suggests: it runs a virtualized macOS runtime in the background on Windows and surfaces supported Mac apps in their own windows, with taskbar icons, Start menu shortcuts, clipboard sharing and access to your Windows drives. The repo ships a library of 38 built-in system apps (Finder, Terminal, Activity Monitor, etc.), accepts .dmg/.pkg/.app installers, and includes automated Xcode first-launch setup. There's a virtual GPU exposing Metal, and the runtime can pause when idle to reclaim memory.\n\nIt's taking off because the demo is genuinely surprising: Xcode, GarageBand, Safari and even Logic Pro running next to Windows apps, the way WSL made Linux feel native. The README is also refreshingly honest — version 0.2.5 is \"not yet fully stable or a finished product,\" with known compatibility limits and slow first runs. Setup on an SSD is roughly 40–60 minutes because WSM downloads macOS from Apple rather than bundling it.\n\nProduct opportunity: the raw VM plumbing is solved; the friction is everything around it. A paid layer that handles one-click runtime setup, a curated app catalog, license/EULA compliance, and per-app compatibility testing would have clear value. The catch is that distributing a macOS runtime may conflict with Apple's EULA, so any commercial version needs a lawyer before it needs a pricing page. Treat this as a validation signal, not a finished business.",
+ "title_en": "WSM: Run macOS apps on Windows, WSL-style",
+ "tagline_en": "A background macOS runtime that puts Mac apps in their own windows on your Windows desktop.",
+ "pick": {
+  "full_name": "mxhm11cr/WSM",
+  "url": "https://github.com/mxhm11cr/WSM",
+  "description": "Run macOS applications on your Windows desktop, with a background runtime and integrated app windows.",
+  "license": "Apache-2.0",
+  "stars": 4222,
+  "daily_rate": 1055.5,
+  "category": "开发者工具",
+  "one_liner": "让 Windows 电脑直接运行 macOS 应用",
+  "one_liner_en": "Run macOS apps on your Windows PC",
+  "reason": "话题性和惊喜感极强，切中 Windows 用户用 Mac 独占软件的痛点；但法律风险高、产品未成熟、变现路径弱，内容价值远高于产品价值。",
+  "content": 9.0,
+  "startup": 6.7,
+  "final": 7.58,
+  "category_penalty": 0
+ },
+ "demo_path": "demos/2026-12-06-mxhm11cr-wsm",
+ "top": [
+  {
+   "full_name": "mxhm11cr/WSM",
+   "url": "https://github.com/mxhm11cr/WSM",
+   "one_liner": "让 Windows 电脑直接运行 macOS 应用",
+   "reason": "话题性和惊喜感极强，切中 Windows 用户用 Mac 独占软件的痛点；但法律风险高、产品未成熟、变现路径弱，内容价值远高于产品价值。",
+   "one_liner_en": "Run macOS apps on your Windows PC",
+   "content": 9.0,
+   "startup": 6.7,
+   "final": 7.58,
+   "category_penalty": 0
+  },
+  {
+   "full_name": "pithings/unkernel",
+   "url": "https://github.com/pithings/unkernel",
+   "one_liner": "把真正的 Linux 内核编译成 WebAssembly，在浏览器里不到一秒启动一个完整 Linux 命令行",
+   "reason": "技术惊艳、传播性强，浏览器秒开 Linux 极易引发讨论；但 GPL 内核限制商业化，且项目已较成熟，适合做内容与教学场景而非独立 SaaS。",
+   "one_liner_en": "A real Linux kernel compiled to WebAssembly that boots to a full shell in your browser in under a second",
+   "content": 8.67,
+   "startup": 5.35,
+   "final": 7.19,
+   "category_penalty": 0
+  },
+  {
+   "full_name": "unslothai/unsloth",
+   "url": "https://github.com/unslothai/unsloth",
+   "one_liner": "在自己的电脑上本地运行和微调大模型，无需命令行",
+   "reason": "技术强、许可证友好、话题热，但已是头部商业项目，包装空间和差异化极低，更适合做科普内容而非创业点子。",
+   "one_liner_en": "Run and fine-tune LLMs locally on your own computer, no terminal needed.",
+   "content": 8.0,
+   "startup": 5.9,
+   "final": 6.81,
+   "category_penalty": 0
+  },
+  {
+   "full_name": "ArnasDon/wacrm",
+   "url": "https://github.com/ArnasDon/wacrm",
+   "one_liner": "开源自托管的 WhatsApp 团队客服 CRM，可改造成自己的品牌",
+   "reason": "MIT 自托管 CRM，功能完整、易懂，适合作为内容选题；但 WhatsApp 依赖 Meta 生态，商业化更依赖托管与服务而非软件本身。",
+   "one_liner_en": "Self-hosted open-source WhatsApp CRM you can fork, brand and run yourself",
+   "content": 7.0,
+   "startup": 7.1,
+   "final": 6.78,
+   "category_penalty": 0
+  },
+  {
+   "full_name": "atomsprout/vphone-windows",
+   "url": "https://github.com/atomsprout/vphone-windows",
+   "one_liner": "在 Windows 上开个窗口运行完整 iOS 虚拟手机",
+   "reason": "演示效果惊艳，很适合做内容，但许可证不明确，又涉及 Apple 固件合规和逆向工程，商业化只能走灰色边缘的测试工具路线，风险高、规模有限",
+   "one_liner_en": "Run a full virtual iPhone as a windowed app on Windows",
+   "content": 8.0,
+   "startup": 5.2,
+   "final": 6.64,
+   "category_penalty": 0
+  }
+ ]
+}

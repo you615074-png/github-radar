@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MacWing — run macOS apps on your Windows desktop</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+
+  /* ---------------- sandbox desktop ---------------- */
+  #desktop {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(900px 480px at 12% -10%, rgba(37,99,235,.55), transparent 62%),
+      radial-gradient(760px 460px at 96% 12%, rgba(147,51,234,.45), transparent 58%),
+      linear-gradient(160deg, #0b1220 0%, #0f172a 55%, #101a2e 100%);
+  }
+  #desktopHint {
+    position: absolute; inset: 0 0 44px 0;
+    display: grid; place-content: center; justify-items: center; gap: 6px;
+    text-align: center; color: #cbd5e1; font-size: 13px; pointer-events: none; z-index: 2;
+    padding: 16px;
+  }
+  #desktopHint .big { font-size: 24px; opacity: .85; }
+  #desktopHint .sub { font-size: 11px; color: #94a3b8; }
+
+  /* taskbar */
+  .tb {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 44px;
+    display: flex; align-items: center; gap: 6px; padding: 0 8px;
+    background: rgba(9,14,26,.76);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(148,163,184,.22);
+    z-index: 10000;
+  }
+  .tb-start {
+    width: 30px; height: 30px; flex: 0 0 30px; display: grid; place-items: center;
+    border-radius: 8px; background: rgba(255,255,255,.10); font-size: 13px; color: #e2e8f0;
+  }
+  .tb-app {
+    display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 8px;
+    border: 0; border-radius: 7px; background: rgba(255,255,255,.10); color: #e2e8f0;
+    font: 500 11px/1 ui-sans-serif, system-ui; cursor: pointer; max-width: 130px;
+    transition: background .15s;
+  }
+  .tb-app:hover { background: rgba(255,255,255,.20); }
+  .tb-app.is-active { background: rgba(255,255,255,.26); box-shadow: inset 0 -2px 0 #60a5fa; }
+  .tb-app .tb-lbl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tb-clock { margin-left: auto; color: #cbd5e1; font-size: 10px; line-height: 1.25; text-align: right; padding-right: 2px; }
+  @media (max-width: 640px) { .tb-app .tb-lbl { display: none; } }
+
+  /* windows */
+  .mw-win {
+    position: absolute;
+    display: flex; flex-direction: column;
+    background: #fff; border-radius: 10px; overflow: hidden;
+    box-shadow: 0 26px 54px -18px rgba(2,6,23,.7), 0 0 0 1px rgba(15,23,42,.16);
+    z-index: 20;
+  }
+  .mw-win.is-active { box-shadow: 0 32px 64px -16px rgba(2,6,23,.75), 0 0 0 2px rgba(96,165,250,.85); }
+  .mw-bar {
+    height: 32px; flex: 0 0 32px; display: flex; align-items: center; gap: 7px; padding: 0 6px 0 10px;
+    background: #f8fafc; border-bottom: 1px solid #e6ebf2;
+    cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+  }
+  .mw-bar:active { cursor: grabbing; }
+  .mw-ico { font-size: 12px; }
+  .mw-title {
+    flex: 1; min-width: 0; font: 600 12px/1 ui-sans-serif, system-ui; color: #334155;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .mw-title .dim { font-weight: 400; color: #94a3b8; }
+  .mw-btns { display: flex; gap: 2px; }
+  .mw-b {
+    width: 26px; height: 22px; border: 0; border-radius: 4px; background: transparent;
+    display: grid; place-items: center; font: 400 12px/1 system-ui; color: #64748b; cursor: pointer;
+  }
+  .mw-b:hover { background: #e2e8f0; color: #0f172a; }
+  .mw-b.close:hover { background: #ef4444; color: #fff; }
+  .mw-body { flex: 1; min-height: 0; position: relative; overflow: hidden; background: #fff; }
+  .mw-content { width: 100%; height: 100%; display: none; }
+  .mw-resize {
+    position: absolute; right: 0; bottom: 0; width: 20px; height: 20px;
+    cursor: nwse-resize; touch-action: none; z-index: 6;
+  }
+  .mw-resize::after {
+    content: ""; position: absolute; right: 4px; bottom: 4px; width: 7px; height: 7px;
+    border-right: 2px solid #cbd5e1; border-bottom: 2px solid #cbd5e1;
+  }
+  .mw-load {
+    position: absolute; inset: 0; display: grid; place-content: center; justify-items: center;
+    gap: 9px; background: #fff; text-align: center; padding: 14px; z-index: 3;
+  }
+  .mw-spin {
+    width: 26px; height: 26px; border-radius: 50%;
+    border: 3px solid #e2e8f0; border-top-color: #3b82f6;
+    animation: mwspin .8s linear infinite;
+  }
+  @keyframes mwspin { to { transform: rotate(360deg); } }
+  .mw-loadtxt { font: 600 12px/1.3 ui-sans-serif, system-ui; color: #0f172a; }
+  .mw-loadsub { font-size: 10px; color: #94a3b8; }
+
+  /* toast + install card */
+  .mw-toast {
+    position: absolute; left: 50%; top: 12px; transform: translateX(-50%);
+    max-width: 88%; padding: 7px 13px; border-radius: 999px;
+    background: rgba(15,23,42,.94); color: #e2e8f0; font: 500 11px/1.4 ui-sans-serif, system-ui;
+    z-index: 10002; transition: opacity .4s, transform .4s; text-align: center;
+    box-shadow: 0 10px 24px -10px rgba(0,0,0,.7);
+  }
+  .mw-install {
+    position: absolute; right: 10px; top: 10px; width: 208px; padding: 10px 12px;
+    border-radius: 10px; background: rgba(15,23,42,.95); color: #e2e8f0; z-index: 10002;
+    box-shadow: 0 18px 36px -14px rgba(0,0,0,.8); border: 1px solid rgba(148,163,184,.25);
+    font-family: ui-sans-serif, system-ui;
+  }
+  .mw-install .ti { font: 600 11px/1.3 ui-sans-serif, system-ui; word-break: break-all; }
+  .mw-install .bar { margin: 7px 0 6px; height: 5px; border-radius: 999px; background: rgba(148,163,184,.3); overflow: hidden; }
+  .mw-install .bar i { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg,#38bdf8,#818cf8); transition: width .12s linear; }
+  .mw-install .sub { font-size: 10px; color: #94a3b8; }
+
+  /* library items */
+  .lib {
+    display: flex; align-items: center; gap: 8px; width: 100%; text-align: left;
+    padding: 7px 8px; border-radius: 9px; border: 1px solid #e2e8f0; background: #fff;
+    cursor: pointer; transition: border-color .15s, transform .15s, background .15s;
+    min-width: 148px; flex: 0 0 auto;
+  }
+  .lib:hover { border-color: #cbd5e1; transform: translateY(-1px); }
+  .lib:active { transform: translateY(0); }
+  .lib-ico { width: 26px; height: 26px; flex: 0 0 26px; display: grid; place-items: center; border-radius: 7px; background: #f1f5f9; font-size: 14px; }
+  .lib-txt { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+  .lib-name { font: 600 12px/1.3 ui-sans-serif, system-ui; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lib-cat { font-size: 10px; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lib-state { font-size: 10px; font-weight: 700; color: #2563eb; }
+  @media (min-width: 1024px) {
+    .lib { min-width: 0; flex: 1 1 auto; }
+    .lib-state { display: none; }
+  }
+
+  /* ---------- mock app UIs ---------- */
+  .ui-xcode { display: flex; width: 100%; height: 100%; background: #23252c; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; line-height: 1.6; color: #cdd2da; overflow: hidden; }
+  .xc-nav { width: 104px; flex: 0 0 104px; background: #1b1d22; padding: 6px; overflow: hidden; }
+  .xc-nav-h { font: 600 8px/1.4 ui-sans-serif, system-ui; letter-spacing: .08em; text-transform: uppercase; color: #6b7280; margin: 0 0 4px; }
+  .xc-nav-i { font: 400 9px/1.5 ui-sans-serif, system-ui; color: #9aa2ad; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .xc-code { flex: 1; min-width: 0; padding: 7px 8px; overflow: hidden; white-space: pre; }
+  .c-key { color: #ff7ab2; } .c-type { color: #5dd8ff; } .c-str { color: #fc6a5d; } .c-com { color: #6f7683; }
+
+  .ui-gb { display: flex; flex-direction: column; width: 100%; height: 100%; background: #1c1c22; color: #d7d7de; font-family: ui-sans-serif, system-ui; overflow: hidden; }
+  .gb-top { display: flex; align-items: center; gap: 8px; padding: 5px 8px; background: #26262e; border-bottom: 1px solid #34343e; flex: 0 0 auto; }
+  .gb-play { width: 20px; height: 20px; border: 0; border-radius: 5px; background: #3b82f6; color: #fff; font-size: 8px; cursor: pointer; display: grid; place-items: center; }
+  .gb-time { font: 600 10px/1 ui-monospace, Menlo, monospace; color: #7dd3fc; }
+  .gb-tag { font-size: 9px; color: #8d8d99; border: 1px solid #3a3a45; border-radius: 4px; padding: 1px 5px; white-space: nowrap; }
+  .gb-tag.right { margin-left: auto; color: #6b7280; border-color: transparent; }
+  .gb-body { position: relative; flex: 1; min-height: 0; padding: 4px 0; overflow: hidden; }
+  .gb-ruler { height: 8px; margin: 0 8px 4px 62px; background: repeating-linear-gradient(90deg, #34343e 0 1px, transparent 1px 26px); }
+  .gb-tr { display: flex; align-items: center; height: 21px; }
+  .gb-name { width: 58px; flex: 0 0 58px; padding-left: 8px; font-size: 9px; color: #a1a1ac; }
+  .gb-lane { position: relative; flex: 1; height: 21px; border-top: 1px solid #2b2b34; }
+  .gb-clip { position: absolute; top: 4px; height: 13px; border-radius: 3px; opacity: .92; }
+  .gb-head { position: absolute; top: 0; bottom: 0; width: 1px; background: #ff453a; left: 24%; animation: gbhead 7s linear infinite; }
+  @keyframes gbhead { from { left: 24%; } to { left: 100%; } }
+  .ui-gb.paused .gb-head { animation-play-state: paused; }
+
+  .ui-lp { display: flex; flex-direction: column; width: 100%; height: 100%; background: #14141a; color: #d5d5dd; font-family: ui-sans-serif, system-ui; overflow: hidden; }
+  .lp-head { display: flex; align-items: center; gap: 8px; padding: 5px 9px; background: #1e1e27; border-bottom: 1px solid #2e2e3a; font: 600 10px/1 ui-sans-serif, system-ui; color: #c7d2fe; }
+  .lp-head .lp-t { margin-left: auto; font-weight: 400; font-size: 9px; color: #8b8b99; }
+  .lp-mix { flex: 1; display: flex; align-items: flex-end; gap: 7px; padding: 8px 10px; overflow: hidden; }
+  .lp-ch { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .lp-fad { width: 9px; height: 72px; border-radius: 5px; background: #26262f; display: flex; align-items: flex-end; overflow: hidden; }
+  .lp-fad i { display: block; width: 100%; border-radius: 5px; background: linear-gradient(#7dd3fc, #0284c7); }
+  .lp-lbl { font-size: 8px; color: #8b8b99; white-space: nowrap; }
+
+  .ui-safari { display: flex; flex-direction: column; width: 100%; height: 100%; background: #fff; font-family: ui-sans-serif, system-ui; overflow: hidden; }
+  .sf-bar { display: flex; align-items: center; gap: 6px; padding: 6px 8px; background: #f1f5f9; border-bottom: 1px solid #e2e8f0; flex: 0 0 auto; }
+  .sf-d { width: 16px; height: 16px; display: grid; place-items: center; border-radius: 4px; background: #e2e8f0; color: #64748b; font-size: 10px; }
+  .sf-url { flex: 1; min-width: 0; background: #fff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 2px 8px; font-size: 10px; color: #475569; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sf-page { flex: 1; min-height: 0; padding: 12px 14px; overflow: hidden; }
+  .sf-h1 { font: 700 15px/1.2 ui-sans-serif, system-ui; color: #0f172a; letter-spacing: -.01em; }
+  .sf-p { margin-top: 6px; font-size: 10px; color: #64748b; line-height: 1.6; max-width: 340px; }
+  .sf-grid { margin-top: 9px; display: flex; flex-wrap: wrap; gap: 5px; }
+  .sf-chip { font-size: 9px; color: #1e293b; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 999px; padding: 3px 8px; }
+
+  .ui-term { width: 100%; height: 100%; background: #0c1016; color: #d1d5db; padding: 8px 10px; overflow: hidden; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; line-height: 1.75; }
+  .ui-term .p { color: #7ee787; }
+  .ui-term .d { color: #79c0ff; }
+  .ui-term .o { color: #9ca3af; }
+  .term-cur { display: inline-block; width: 6px; height: 11px; background: #7ee787; vertical-align: -1px; animation: blink 1.05s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .ui-finder { display: flex; width: 100%; height: 100%; background: #fff; font-family: ui-sans-serif, system-ui; overflow: hidden; }
+  .fd-side { width: 88px; flex: 0 0 88px; background: #f1f5f9; padding: 8px 6px; font-size: 9px; color: #475569; }
+  .fd-side div { padding: 3px 4px; border-radius: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fd-side div.on { background: #dbeafe; color: #1d4ed8; font-weight: 600; }
+  .fd-grid { flex: 1; display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 8px; padding: 10px; align-content: start; overflow: hidden; }
+  .fd-item { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 8px; color: #334155; text-align: center; }
+  .fd-item span:first-child { font-size: 19px; line-height: 1; }
+
+  .ui-notes { display: flex; flex-direction: column; width: 100%; height: 100%; background: #fffdf5; font-family: ui-sans-serif, system-ui; overflow: hidden; }
+  .nt-head { padding: 7px 12px; border-bottom: 1px solid #f0e6c8; background: #fff9e6; font: 600 11px/1 ui-sans-serif, system-ui; color: #78350f; display: flex; }
+  .nt-head span { margin-left: auto; font-weight: 400; font-size: 9px; color: #b45309; }
+  .nt-body { padding: 10px 12px; font-size: 10px; line-height: 1.8; color: #3f3f46; overflow: hidden; }
+  .nt-body b { color: #111827; }
+
+  /* range inputs */
+  input[type="range"] { -webkit-appearance: none; appearance: none; height: 6px; border-radius: 999px; background: #e2e8f0; outline: none; }
+  input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: #0f172a; border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.35); cursor: pointer; }
+  input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #0f172a; border: 2px solid #fff; cursor: pointer; }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+
+<!-- ============ header ============ -->
+<header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur">
+  <div class="mx-auto flex max-w-6xl items-center gap-3 px-5 py-3">
+    <div class="flex items-center gap-2">
+      <span class="grid h-9 w-9 place-items-center rounded-xl bg-slate-900 text-white text-sm">🪟</span>
+      <span class="font-semibold tracking-tight">MacWing</span>
+      <span class="hidden rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-500 sm:inline">Concept demo</span>
+    </div>
+    <nav class="ml-auto hidden gap-6 text-sm text-slate-600 sm:flex">
+      <a href="#sandbox" class="hover:text-slate-900">Sandbox</a>
+      <a href="#uses" class="hover:text-slate-900">Use cases</a>
+      <a href="#pricing" class="hover:text-slate-900">Pricing</a>
+    </nav>
+    <a href="#waitlist" class="ml-auto rounded-full bg-slate-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-slate-700 sm:ml-6">Join waitlist</a>
+  </div>
+</header>
+
+<!-- ============ hero ============ -->
+<section class="mx-auto max-w-6xl px-5 pb-8 pt-12 sm:pt-20">
+  <div class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs text-slate-600 shadow-sm">
+    <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+    Built on the open-source WSM runtime · v0.2.5
+  </div>
+  <h1 class="mt-5 max-w-3xl text-4xl font-semibold tracking-tight text-slate-900 sm:text-6xl">
+    Run macOS apps on Windows — in their own windows.
+  </h1>
+  <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+    MacWing prepares a macOS runtime in the background, then puts Xcode, GarageBand, Logic Pro and 38 system apps right next to your Windows apps — same taskbar, same clipboard, same files. One installer, no dual boot, no second machine.
+  </p>
+  <div class="mt-7 flex flex-wrap gap-3">
+    <a href="#sandbox" class="rounded-full bg-slate-900 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-700">Try the live sandbox →</a>
+    <a href="#pricing" class="rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:border-slate-400">See pricing</a>
+  </div>
+  <dl class="mt-10 grid max-w-2xl grid-cols-3 gap-4 border-t border-slate-200 pt-6 text-sm">
+    <div>
+      <dt class="text-[11px] uppercase tracking-wider text-slate-400">One-time setup</dt>
+      <dd class="mt-1 font-semibold text-slate-900">40–60 min</dd>
+    </div>
+    <div>
+      <dt class="text-[11px] uppercase tracking-wider text-slate-400">Built-in apps</dt>
+      <dd class="mt-1 font-semibold text-slate-900">38</dd>
+    </div>
+    <div>
+      <dt class="text-[11px] uppercase tracking-wider text-slate-400">Graphics</dt>
+      <dd class="mt-1 font-semibold text-slate-900">Metal via virtual GPU</dd>
+    </div>
+  </dl>
+</section>
+
+<!-- ============ sandbox ============ -->
+<section id="sandbox" class="mx-auto max-w-6xl px-5 py-10">
+  <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-widest text-blue-600">Live sandbox</p>
+      <h2 class="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">A Windows desktop with macOS apps on it</h2>
+      <p class="mt-1 max-w-2xl text-sm text-slate-600">Click an app in the library to launch it. Drag a window by its title bar, resize it from the corner, minimize it to the taskbar. Everything below is simulated in your browser.</p>
+    </div>
+    <span class="rounded-full bg-amber-100 px-3 py-1 text-[11px] font-semibold text-amber-700">Sample data</span>
+  </div>
+
+  <div class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-900/5">
+    <!-- toolbar -->
+    <div class="flex flex-wrap items-center gap-2 border-b border-slate-200 px-4 py-3">
+      <span class="inline-flex items-center gap-2 rounded-full bg-slate-100 px-3 py-1 text-[11px] font-medium text-slate-600">
+        <span id="rtDot" class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+        <span id="rtText">Runtime running · 4 vCPU · 8 GB</span>
+      </span>
+      <button id="pauseBtn" type="button" class="rounded-full border border-slate-300 px-3 py-1 text-[11px] font-semibold text-slate-700 transition hover:border-slate-400 hover:bg-slate-50">Pause runtime</button>
+      <span class="ml-auto hidden text-[11px] text-slate-400 sm:block">Simulated Windows 11 desktop</span>
+    </div>
+
+    <div class="grid lg:grid-cols-[252px_1fr]">
+      <!-- library -->
+      <aside class="border-b border-slate-200 bg-slate-50 p-3 lg:border-b-0 lg:border-r">
+        <div class="flex items-center justify-between px-1 pb-2">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">App Library</p>
+          <span id="libCount" class="text-[10px] text-slate-400">7 apps</span>
+        </div>
+        <div id="appList" class="flex gap-2 overflow-x-auto pb-1 lg:block lg:space-y-1 lg:overflow-visible lg:pb-0"></div>
+
+        <div class="mt-3">
+          <label for="dmgInput" class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Open a Mac installer</label>
+          <div class="mt-2 flex gap-2">
+            <input id="dmgInput" type="text" value="Sketch.dmg" spellcheck="false"
+                   class="w-full min-w-0 rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs text-slate-700 outline-none focus:border-slate-500" />
+            <button id="openBtn" type="button" class="shrink-0 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-slate-700">Open</button>
+          </div>
+          <p class="mt-2 text-[10px] leading-relaxed text-slate-400">Accepts .dmg, .pkg and .app. Demo only — nothing is read from your disk.</p>
+        </div>
+      </aside>
+
+      <!-- desktop -->
+      <div id="desktop" class="h-[380px] sm:h-[460px] lg:h-[560px]">
+        <div id="desktopHint">
+          <div class="big">🖥️</div>
+          <div>Click an app in the library to launch it</div>
+          <div class="sub">Drag windows · resize from the corner · minimize to taskbar</div>
+        </div>
+
+        <div class="tb">
+          <span class="tb-start">⊞</span>
+          <div id="taskbarApps" class="flex min-w-0 items-center gap-1.5 overflow-hidden"></div>
+          <div class="tb-clock">Wed<br>4:20 PM</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- runtime settings -->
+  <div class="mt-4 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div>
+        <div class="flex items-center justify-between text-xs font-medium text-slate-600">
+          <label for="cores">CPU cores</label>
+          <span id="coresOut" class="font-mono text-slate-900">4 vCPU</span>
+        </div>
+        <input id="cores" type="range" min="2" max="8" step="2" value="4" class="mt-2 w-full" />
+      </div>
+      <div>
+        <div class="flex items-center justify-between text-xs font-medium text-slate-600">
+          <label for="mem">Memory</label>
+          <span id="memOut" class="font-mono text-slate-900">8 GB</span>
+        </div>
+        <input id="mem" type="range" min="4" max="16" step="2" value="8" class="mt-2 w-full" />
+      </div>
+    </div>
+    <p class="mt-4 border-t border-slate-100 pt-3 text-xs text-slate-500">
+      Estimated first-time setup on an SSD: <strong id="setupOut" class="font-semibold text-slate-900">~56 min</strong>
+      <span class="text-slate-400">· sample model, actual time depends on your connection and hardware</span>
+    </p>
+  </div>
+</section>
+
+<!-- ============ use cases ============ -->
+<section id="uses" class="mx-auto max-w-6xl px-5 py-14">
+  <p class="text-xs font-semibold uppercase tracking-widest text-blue-600">Use cases</p>
+  <h2 class="mt-2 max-w-2xl text-3xl font-semibold tracking-tight">Three reasons people stop dual-booting</h2>
+
+  <div class="mt-8 grid gap-5 md:grid-cols-3">
+    <article class="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <span class="grid h-11 w-11 place-items-center rounded-xl bg-blue-50 text-xl">🛠️</span>
+      <h3 class="mt-4 text-lg font-semibold tracking-tight">Ship the iOS build from your Windows desk</h3>
+      <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
+        Xcode opens in its own window with the simulator attached. First-launch components and the license dialog are handled for you — and again after every Xcode update.
+      </p>
+      <p class="mt-4 border-t border-slate-100 pt-3 text-xs text-slate-400">Replaces: keeping a Mac around for one build a week.</p>
+    </article>
+
+    <article class="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <span class="grid h-11 w-11 place-items-center rounded-xl bg-violet-50 text-xl">🎚️</span>
+      <h3 class="mt-4 text-lg font-semibold tracking-tight">Produce in GarageBand or Logic Pro</h3>
+      <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
+        Your Mac instruments and plugins sit beside your Windows DAW. Drag a WAV straight from File Explorer into a track, and paste a lyric line with the shared clipboard.
+      </p>
+      <p class="mt-4 border-t border-slate-100 pt-3 text-xs text-slate-400">Replaces: a second machine on the studio desk.</p>
+    </article>
+
+    <article class="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <span class="grid h-11 w-11 place-items-center rounded-xl bg-emerald-50 text-xl">🎓</span>
+      <h3 class="mt-4 text-lg font-semibold tracking-tight">Open the one Mac-only app your course needs</h3>
+      <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
+        Final Cut, Keynote exports, Sketch — install from the library in one click, then launch it from the Start menu like any other Windows app. Pause the runtime when you are done.
+      </p>
+      <p class="mt-4 border-t border-slate-100 pt-3 text-xs text-slate-400">Replaces: borrowing a friend's MacBook every deadline.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ pricing ============ -->
+<section id="pricing" class="mx-auto max-w-6xl px-5 py-14">
+  <p class="text-xs font-semibold uppercase tracking-widest text-blue-600">Pricing</p>
+  <h2 class="mt-2 text-3xl font-semibold tracking-tight">The runtime is free. Pay for the setup.</h2>
+  <p class="mt-2 max-w-2xl text-sm text-slate-600">WSM is open-source community software. MacWing adds one-click setup, a curated app catalog and support.</p>
+
+  <div class="mt-8 grid gap-5 md:grid-cols-3">
+    <div class="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <h3 class="text-sm font-semibold uppercase tracking-wider text-slate-500">Community</h3>
+      <p class="mt-3 text-3xl font-semibold tracking-tight">$0<span class="text-sm font-normal text-slate-500"> forever</span></p>
+      <ul class="mt-5 flex-1 space-y-2 text-sm text-slate-600">
+        <li>✓ WSM macOS runtime</li>
+        <li>✓ 38 built-in system apps</li>
+        <li>✓ Manual macOS setup wizard</li>
+        <li>✓ Community support</li>
+      </ul>
+      <a href="#waitlist" class="mt-6 rounded-full border border-slate-300 px-4 py-2 text-center text-sm font-semibold text-slate-700 transition hover:border-slate-400">Join waitlist</a>
+    </div>
+
+    <div class="relative flex flex-col rounded-2xl border-2 border-slate-900 bg-white p-6 shadow-lg">
+      <span class="absolute -top-3 left-6 rounded-full bg-slate-900 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white">Most popular</span>
+      <h3 class="text-sm font-semibold uppercase tracking-wider text-slate-500">Studio</h3>
+      <p class="mt-3 text-3xl font-semibold tracking-tight">$9<span class="text-sm font-normal text-slate-500"> /month</span></p>
+      <ul class="mt-5 flex-1 space-y-2 text-sm text-slate-600">
+        <li>✓ One-click macOS setup</li>
+        <li>✓ App library with 1-click installs</li>
+        <li>✓ GPU &amp; memory presets per app</li>
+        <li>✓ Automated Xcode workflows</li>
+        <li>✓ Email support</li>
+      </ul>
+      <a href="#waitlist" class="mt-6 rounded-full bg-slate-900 px-4 py-2 text-center text-sm font-semibold text-white transition hover:bg-slate-700">Join waitlist</a>
+    </div>
+
+    <div class="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <h3 class="text-sm font-semibold uppercase tracking-wider text-slate-500">Team</h3>
+      <p class="mt-3 text-3xl font-semibold tracking-tight">$19<span class="text-sm font-normal text-slate-500"> /seat/month</span></p>
+      <ul class="mt-5 flex-1 space-y-2 text-sm text-slate-600">
+        <li>✓ Everything in Studio</li>
+        <li>✓ Shared app catalog</li>
+        <li>✓ Admin install &amp; policy</li>
+        <li>✓ SSO</li>
+        <li>✓ 1-business-day support</li>
+      </ul>
+      <a href="#waitlist" class="mt-6 rounded-full border border-slate-300 px-4 py-2 text-center text-sm font-semibold text-slate-700 transition hover:border-slate-400">Join waitlist</a>
+    </div>
+  </div>
+
+  <!-- waitlist -->
+  <div id="waitlist" class="mt-6 overflow-hidden rounded-3xl bg-slate-900 p-6 text-white sm:p-8">
+    <div class="grid items-center gap-6 md:grid-cols-[1fr_auto]">
+      <div>
+        <h3 class="text-xl font-semibold tracking-tight">Get early access to the one-click setup</h3>
+        <p class="mt-2 max-w-lg text-sm text-slate-300">We are onboarding a small batch of Windows developers and musicians each week. No spam, one email when your build is ready.</p>
+      </div>
+      <form id="waitForm" class="flex w-full flex-col gap-2 sm:flex-row md:w-auto" novalidate>
+        <input id="waitEmail" type="email" value="dev@example.com" spellcheck="false" aria-label="Email address"
+               class="w-full rounded-full border border-white/20 bg-white/10 px-4 py-2.5 text-sm text-white placeholder-slate-400 outline-none focus:border-white/60 sm:w-64" />
+        <button type="submit" class="rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-slate-900 transition hover:bg-slate-200">Join</button>
+      </form>
+    </div>
+    <p id="waitMsg" class="mt-3 hidden rounded-xl bg-emerald-500/15 px-4 py-3 text-sm text-emerald-200"></p>
+  </div>
+</section>
+
+<!-- ============ footer ============ -->
+<footer class="border-t border-slate-200 bg-white">
+  <div class="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-8 text-xs text-slate-500 sm:flex-row sm:items-center">
+    <div class="flex items-center gap-2">
+      <span class="grid h-6 w-6 place-items-center rounded-md bg-slate-900 text-[10px] text-white">🪟</span>
+      <span class="font-semibold text-slate-700">MacWing</span>
+    </div>
+    <p class="sm:ml-auto sm:text-right">
+      Concept demo, based on the open-source project <a class="underline underline-offset-2 hover:text-slate-800" href="https://github.com/mxhm11cr/WSM">mxhm11cr/WSM</a> (Apache-2.0), unofficial, all data is sample data
+    </p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------ */
+  /* helpers                                                             */
+  /* ------------------------------------------------------------------ */
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  var desktop = document.getElementById('desktop');
+  var appList = document.getElementById('appList');
+  var taskbarApps = document.getElementById('taskbarApps');
+  var libCount = document.getElementById('libCount');
+  var hint = document.getElementById('desktopHint');
+  var pauseBtn = document.getElementById('pauseBtn');
+  var rtText = document.getElementById('rtText');
+  var rtDot = document.getElementById('rtDot');
+  var coresEl = document.getElementById('cores');
+  var memEl = document.getElementById('mem');
+  var coresOut = document.getElementById('coresOut');
+  var memOut = document.getElementById('memOut');
+  var setupOut = document.getElementById('setupOut');
+  var dmgInput = document.getElementById('dmgInput');
+  var openBtn = document.getElementById('openBtn');
+  var waitForm = document.getElementById('waitForm');
+  var waitEmail = document.getElementById('waitEmail');
+  var waitMsg = document.getElementById('waitMsg');
+
+  /* ------------------------------------------------------------------ */
+  /* mock app interfaces                                                 */
+  /* ------------------------------------------------------------------ */
+  function uiXcode() {
+    return '' +
+      '<div class="ui-xcode">' +
+        '<div class="xc-nav">' +
+          '<div class="xc-nav-h">Navigator</div>' +
+          '<div class="xc-nav-i">📄 ContentView.swift</div>' +
+          '<div class="xc-nav-i">📄 AppDelegate.swift</div>' +
+          '<div class="xc-nav-i">🗂 Assets.xcassets</div>' +
+          '<div class="xc-nav-i">📄 Info.plist</div>' +
+          '<div class="xc-nav-h" style="margin-top:6px">Devices</div>' +
+          '<div class="xc-nav-i">📱 iPhone 16 Pro</div>' +
+        '</div>' +
+        '<div class="xc-code">' +
+          '<div><span class="c-com">//  ContentView.swift</span></div>' +
+          '<div><span class="c-key">import</span> <span class="c-type">SwiftUI</span></div>' +
+          '<div>&nbsp;</div>' +
+          '<div><span class="c-key">struct</span> <span class="c-type">ContentView</span>: <span class="c-type">View</span> {</div>' +
+          '<div>&nbsp;&nbsp;<span class="c-key">var</span> body: <span class="c-key">some</span> <span class="c-type">View</span> {</div>' +
+          '<div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-type">VStack</span> {</div>' +
+          '<div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-type">Text</span>(<span class="c-str">"Hello, Windows"</span>)</div>' +
+          '<div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.font(.title)</div>' +
+          '<div>&nbsp;&nbsp;&nbsp;&nbsp;}</div>' +
+          '<div>&nbsp;&nbsp;}</div>' +
+          '<div>}</div>' +
+          '<div>&nbsp;</div>' +
+          '<div><span class="c-com">// Build Succeeded · 1.8s</span></div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function uiGarageBand() {
+    var tracks = [
+      { n: 'Drums', c: '#ff9f0a', l: 8, w: 46 },
+      { n: 'Bass', c: '#30d158', l: 14, w: 38 },
+      { n: 'Piano', c: '#0a84ff', l: 6, w: 62 },
+      { n: 'Vox', c: '#bf5af2', l: 30, w: 44 },
+      { n: 'Guitar', c: '#64d2ff', l: 20, w: 52 }
+    ];
+    var rows = '';
+    for (var i = 0; i < tracks.length; i++) {
+      var t = tracks[i];
+      rows += '<div class="gb-tr">' +
+                '<div class="gb-name">' + t.n + '</div>' +
+                '<div class="gb-lane"><div class="gb-clip" style="left:' + t.l + '%;width:' + t.w + '%;background:' + t.c + '"></div></div>' +
+              '</div>';
+    }
+    return '' +
+      '<div class="ui-gb">' +
+        '<div class="gb-top">' +
+          '<button type="button" class="gb-play" data-play aria-label="Play or pause">❚❚</button>' +
+          '<span class="gb-time">1 . 1 . 1 . 1</span>' +
+          '<span class="gb-tag">120 BPM</span>' +
+          '<span class="gb-tag">44.1 kHz</span>' +
+          '<span class="gb-tag right">Sample data</span>' +
+        '</div>' +
+        '<div class="gb-body">' +
+          '<div class="gb-ruler"></div>' +
+          rows +
+          '<div class="gb-head"></div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function uiLogic() {
+    var chans = [['Kick', 68], ['Snare', 54], ['Bass', 78], ['Piano', 62], ['Pad', 46], ['Vox', 88], ['FX', 38]];
+    var faders = '';
+    for (var i = 0; i < chans.length; i++) {
+      faders += '<div class="lp-ch"><div class="lp-fad"><i style="height:' + chans[i][1] + '%"></i></div>' +
+                '<div class="lp-lbl">' + chans[i][0] + '</div></div>';
+    }
+    return '' +
+      '<div class="ui-lp">' +
+        '<div class="lp-head">Logic Pro <span class="lp-t">Bar 1 · 4/4 · Sample data</span></div>' +
+        '<div class="lp-mix">' + faders + '</div>' +
+      '</div>';
+  }
+
+  function uiSafari() {
+    return '' +
+      '<div class="ui-safari">' +
+        '<div class="sf-bar">' +
+          '<span class="sf-d">‹</span><span class="sf-d">›</span>' +
+          '<div class="sf-url">🔒 macwing.app/library</div>' +
+        '</div>' +
+        '<div class="sf-page">' +
+          '<div class="sf-h1">App Library</div>' +
+          '<div class="sf-p">38 built-in macOS apps, ready to launch on your Windows desktop. Add your own with a .dmg, .pkg or .app file.</div>' +
+          '<div class="sf-grid">' +
+            '<span class="sf-chip">Finder</span><span class="sf-chip">Terminal</span>' +
+            '<span class="sf-chip">Activity Monitor</span><span class="sf-chip">Disk Utility</span>' +
+            '<span class="sf-chip">Notes</span><span class="sf-chip">Preview</span>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function uiTerminal() {
+    return '' +
+      '<div class="ui-term">' +
+        '<div><span class="p">mac@wsm</span>:<span class="d">~</span>$ sw_vers</div>' +
+        '<div class="o">ProductName: macOS</div>' +
+        '<div class="o">ProductVersion: 14.6</div>' +
+        '<div>&nbsp;</div>' +
+        '<div><span class="p">mac@wsm</span>:<span class="d">~/project</span>$ xcodebuild -scheme App</div>' +
+        '<div class="o">CompileSwift … done</div>' +
+        '<div class="o">** BUILD SUCCEEDED ** (1.8s)</div>' +
+        '<div>&nbsp;</div>' +
+        '<div><span class="p">mac@wsm</span>:<span class="d">~</span>$ <span class="term-cur"></span></div>' +
+      '</div>';
+  }
+
+  function uiFinder() {
+    var items = [
+      ['📁', 'Projects'], ['📁', 'Music'], ['📁', 'Screenshots'], ['📄', 'notes.txt'],
+      ['🖼️', 'mockup.png'], ['🎵', 'mix_v3.wav'], ['📦', 'Installer.dmg']
+    ];
+    var grid = '';
+    for (var i = 0; i < items.length; i++) {
+      grid += '<div class="fd-item"><span>' + items[i][0] + '</span><span>' + items[i][1] + '</span></div>';
+    }
+    return '' +
+      '<div class="ui-finder">' +
+        '<div class="fd-side">' +
+          '<div class="on">Favorites</div>' +
+          '<div>Desktop</div>' +
+          '<div>Documents</div>' +
+          '<div>Downloads</div>' +
+          '<div style="margin-top:6px">Locations</div>' +
+          '<div>🗔 Windows (C:)</div>' +
+        '</div>' +
+        '<div class="fd-grid">' + grid + '</div>' +
+      '</div>';
+  }
+
+  function uiNotes() {
+    return '' +
+      '<div class="ui-notes">' +
+        '<div class="nt-head">Release notes <span>Sample</span></div>' +
+        '<div class="nt-body">' +
+          '<div><b>v0.2.5</b> — better setup flow, Xcode workflows, app windows and input.</div>' +
+          '<div><b>Next:</b> faster cold start, more instruments.</div>' +
+          '<div class="mt-1" style="color:#a16207">Known limits: some apps still see delays.</div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* app catalog                                                         */
+  /* ------------------------------------------------------------------ */
+  var APPS = [
+    { id: 'xcode', name: 'Xcode', cat: 'Developer', icon: '🛠️', w: 392, h: 250, ui: uiXcode },
+    { id: 'garageband', name: 'GarageBand', cat: 'Music', icon: '🎚️', w: 380, h: 224, ui: uiGarageBand },
+    { id: 'logic', name: 'Logic Pro', cat: 'Music', icon: '🎛️', w: 340, h: 226, ui: uiLogic },
+    { id: 'safari', name: 'Safari', cat: 'Internet', icon: '🧭', w: 372, h: 232, ui: uiSafari },
+    { id: 'terminal', name: 'Terminal', cat: 'Utilities', icon: '⌨️', w: 348, h: 210, ui: uiTerminal },
+    { id: 'finder', name: 'Finder', cat: 'System', icon: '🗂️', w: 364, h: 226, ui: uiFinder },
+    { id: 'notes', name: 'Notes', cat: 'System', icon: '📝', w: 306, h: 198, ui: uiNotes }
+  ];
+  var APPS_BY_ID = {};
+  APPS.forEach(function (a) { APPS_BY_ID[a.id] = a; });
+
+  /* ------------------------------------------------------------------ */
+  /* state                                                               */
+  /* ------------------------------------------------------------------ */
+  var wins = {};
+  var seq = 0;
+  var zTop = 20;
+  var activeId = null;
+  var paused = false;
+  var installing = false;
+
+  /* ------------------------------------------------------------------ */
+  /* toast + installer                                                   */
+  /* ------------------------------------------------------------------ */
+  function toast(msg) {
+    var t = document.createElement('div');
+    t.className = 'mw-toast';
+    t.textContent = msg;
+    desktop.appendChild(t);
+    setTimeout(function () {
+      t.style.opacity = '0';
+      t.style.transform = 'translateX(-50%) translateY(-6px)';
+      setTimeout(function () {
+        if (t.parentNode) { t.parentNode.removeChild(t); }
+      }, 420);
+    }, 2200);
+  }
+
+  function installFile(name) {
+    if (installing) {
+      toast('An install is already running');
+      return;
+    }
+    installing = true;
+    var card = document.createElement('div');
+    card.className = 'mw-install';
+    card.innerHTML = '<div class="ti">Installing ' + esc(name) + '</div>' +
+                     '<div class="bar"><i></i></div>' +
+                     '<div class="sub">Preparing macOS app…</div>';
+    desktop.appendChild(card);
+
+    var bar = card.querySelector('.bar i');
+    var sub = card.querySelector('.sub');
+    var p = 0;
+    var iv = setInterval(function () {
+      p += 7 + Math.random() * 9;
+      if (p >= 100) {
+        p = 100;
+        clearInterval(iv);
+        bar.style.width = '100%';
+        sub.textContent = 'Finishing…';
+        setTimeout(function () {
+          if (card.parentNode) { card.parentNode.removeChild(card); }
+          installing = false;
+          toast(name + ' installed — available in your App Library');
+        }, 420);
+        return;
+      }
+      bar.style.width = p + '%';
+    }, 140);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* window dragging / resizing                                          */
+  /* ------------------------------------------------------------------ */
+  function clamp(v, min, max) {
+    return Math.max(min, Math.min(v, max));
+  }
+
+  function startDrag(ev, el) {
+    ev.preventDefault();
+    var startX = ev.clientX;
+    var startY = ev.clientY;
+    var startL = parseFloat(el.style.left) || 0;
+    var startT = parseFloat(el.style.top) || 0;
+
+    function move(e) {
+      var rect = desktop.getBoundingClientRect();
+      var maxL = Math.max(0, rect.width - 68);
+      var maxT = Math.max(0, rect.height - 44 - 34);
+      el.style.left = clamp(startL + (e.clientX - startX), -8, maxL) + 'px';
+      el.style.top = clamp(startT + (e.clientY - startY), 0, maxT) + 'px';
+    }
+    function up() {
+      document.removeEventListener('pointermove', move);
+      document.removeEventListener('pointerup', up);
+      document.removeEventListener('pointercancel', up);
+    }
+    document.addEventListener('pointermove', move);
+    document.addEventListener('pointerup', up);
+    document.addEventListener('pointercancel', up);
+  }
+
+  function startResize(ev, el) {
+    ev.preventDefault();
+    ev.stopPropagation();
+    var startX = ev.clientX;
+    var startY = ev.clientY;
+    var startW = parseFloat(el.style.width) || 300;
+    var startH = parseFloat(el.style.height) || 200;
+
+    function move(e) {
+      var rect = desktop.getBoundingClientRect();
+      var left = parseFloat(el.style.left) || 0;
+      var top = parseFloat(el.style.top) || 0;
+      var minW = Math.min(210, Math.max(160, rect.width - 30));
+      var maxW = Math.max(minW, rect.width - left - 6);
+      var maxH = Math.max(140, rect.height - 44 - top - 6);
+      el.style.width = clamp(startW + (e.clientX - startX), minW, maxW) + 'px';
+      el.style.height = clamp(startH + (e.clientY - startY), 130, maxH) + 'px';
+    }
+    function up() {
+      document.removeEventListener('pointermove', move);
+      document.removeEventListener('pointerup', up);
+      document.removeEventListener('pointercancel', up);
+    }
+    document.addEventListener('pointermove', move);
+    document.addEventListener('pointerup', up);
+    document.addEventListener('pointercancel', up);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* window lifecycle                                                    */
+  /* ------------------------------------------------------------------ */
+  function refreshHint() {
+    hint.style.display = Object.keys(wins).length ? 'none' : 'grid';
+  }
+
+  function focusWin(id) {
+    activeId = id;
+    Object.keys(wins).forEach(function (k) {
+      var r = wins[k];
+      var on = (k === id) && !r.minimized;
+      if (r.el) { r.el.classList.toggle('is-active', on); }
+      if (r.btn) { r.btn.classList.toggle('is-active', on); }
+    });
+    if (wins[id] && wins[id].el) {
+      zTop += 1;
+      wins[id].el.style.zIndex = String(zTop);
+    }
+  }
+
+  function minimizeWin(id) {
+    var r = wins[id];
+    if (!r) { return; }
+    r.minimized = true;
+    r.el.style.display = 'none';
+    if (r.btn) { r.btn.classList.remove('is-active'); }
+    if (activeId === id) { activeId = null; }
+  }
+
+  function restoreWin(id) {
+    var r = wins[id];
+    if (!r) { return; }
+    r.minimized = false;
+    r.el.style.display = 'flex';
+  }
+
+  function closeWin(id) {
+    var r = wins[id];
+    if (!r) { return; }
+    if (r.timer) { clearTimeout(r.timer); }
+    if (r.el && r.el.parentNode) { r.el.parentNode.removeChild(r.el); }
+    if (r.btn && r.btn.parentNode) { r.btn.parentNode.removeChild(r.btn); }
+    delete wins[id];
+    if (activeId === id) { activeId = null; }
+    refreshHint();
+  }
+
+  function toggleMax(id) {
+    var r = wins[id];
+    if (!r) { return; }
+    var el = r.el;
+    var rect = desktop.getBoundingClientRect();
+    if (!r.maxed) {
+      r.prev = { left: el.style.left, top: el.style.top, width: el.style.width, height: el.style.height };
+      el.style.left = '8px';
+      el.style.top = '8px';
+      el.style.width = Math.max(180, rect.width - 16) + 'px';
+      el.style.height = Math.max(150, rect.height - 44 - 14) + 'px';
+      r.maxed = true;
+    } else {
+      if (r.prev) {
+        el.style.left = r.prev.left;
+        el.style.top = r.prev.top;
+        el.style.width = r.prev.width;
+        el.style.height = r.prev.height;
+      }
+      r.maxed = false;
+    }
+  }
+
+  function launch(app) {
+    if (wins[app.id]) {
+      restoreWin(app.id);
+      focusWin(app.id);
+      return;
+    }
+    if (paused) {
+      setPaused(false);
+      toast('Runtime resumed — starting ' + app.name);
+    }
+
+    var rect = desktop.getBoundingClientRect();
+    var maxW = Math.max(220, rect.width - 20);
+    var maxH = Math.max(150, rect.height - 44 - 20);
+    var w = Math.min(app.w, maxW);
+    var h = Math.min(app.h, maxH);
+    seq += 1;
+    var step = (seq - 1) % 5;
+    var left = clamp(10 + step * 22, 4, Math.max(4, maxW - w));
+    var top = clamp(10 + step * 16, 4, Math.max(4, maxH - h));
+
+    var el = document.createElement('div');
+    el.className = 'mw-win';
+    el.style.left = left + 'px';
+    el.style.top = top + 'px';
+    el.style.width = w + 'px';
+    el.style.height = h + 'px';
+    el.style.zIndex = String(++zTop);
+    el.innerHTML =
+      '<div class="mw-bar">' +
+        '<span class="mw-ico">' + app.icon + '</span>' +
+        '<span class="mw-title">' + esc(app.name) + ' <span class="dim">— macOS window</span></span>' +
+        '<div class="mw-btns">' +
+          '<button type="button" class="mw-b" data-act="min" aria-label="Minimize">–</button>' +
+          '<button type="button" class="mw-b" data-act="max" aria-label="Toggle size">⤢</button>' +
+          '<button type="button" class="mw-b close" data-act="close" aria-label="Close">×</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="mw-body">' +
+        '<div class="mw-load">' +
+          '<div class="mw-spin"></div>' +
+          '<div class="mw-loadtxt">Starting ' + esc(app.name) + '…</div>' +
+          '<div class="mw-loadsub">macOS runtime · virtual Metal GPU</div>' +
+        '</div>' +
+        '<div class="mw-content"></div>' +
+        '<div class="mw-resize" data-resize aria-hidden="true"></div>' +
+      '</div>';
+
+    desktop.appendChild(el);
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'tb-app is-active';
+    btn.innerHTML = '<span>' + app.icon + '</span><span class="tb-lbl">' + esc(app.name) + '</span>';
+    btn.addEventListener('click', function () {
+      var rec = wins[app.id];
+      if (!rec) { return; }
+      if (rec.minimized) {
+        restoreWin(app.id);
+        focusWin(app.id);
+      } else if (activeId === app.id) {
+        minimizeWin(app.id);
+      } else {
+        focusWin(app.id);
+      }
+    });
+    taskbarApps.appendChild(btn);
+
+    var rec = { app: app, el: el, btn: btn, minimized: false, maxed: false, prev: null, timer: null };
+    wins[app.id] = rec;
+
+    el.addEventListener('pointerdown', function () {
+      if (wins[app.id]) { focusWin(app.id); }
+    });
+
+    var barEl = el.querySelector('.mw-bar');
+    barEl.addEventListener('pointerdown', function (e) {
+      if (e.target && e.target.closest && e.target.closest('button')) { return; }
+      startDrag(e, el);
+    });
+
+    var rzEl = el.querySelector('.mw-resize');
+    rzEl.addEventListener('pointerdown', function (e) { startResize(e, el); });
+
+    el.querySelector('.mw-btns').addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('button') : null;
+      if (!b) { return; }
+      var act = b.getAttribute('data-act');
+      if (act === 'close') { closeWin(app.id); }
+      else if (act === 'min') { minimizeWin(app.id); }
+      else if (act === 'max') { toggleMax(app.id); }
+    });
+
+    rec.timer = setTimeout(function () {
+      if (!wins[app.id]) { return; }
+      var load = el.querySelector('.mw-load');
+      var content = el.querySelector('.mw-content');
+      if (!load || !content) { return; }
+      content.innerHTML = app.ui();
+      content.style.display = 'block';
+      load.style.display = 'none';
+    }, 550 + Math.random() * 350);
+
+    focusWin(app.id);
+    refreshHint();
+    toast('Sample data · ' + app.name + ' launched from the macOS runtime');
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* garageband play/pause (delegated)                                   */
+  /* ------------------------------------------------------------------ */
+  desktop.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('[data-play]') : null;
+    if (!b) { return; }
+    var gb = b.closest('.ui-gb');
+    if (!gb) { return; }
+    var nowPaused = gb.classList.toggle('paused');
+    b.textContent = nowPaused ? '▶' : '❚❚';
+  });
+
+  /* ------------------------------------------------------------------ */
+  /* runtime controls                                                    */
+  /* ------------------------------------------------------------------ */
+  function runtimeLabel() {
+    return 'Runtime running · ' + coresEl.value + ' vCPU · ' + memEl.value + ' GB';
+  }
+
+  function updateSetup() {
+    var cores = parseInt(coresEl.value, 10);
+    var mem = parseInt(memEl.value, 10);
+    var mins = Math.round(30 + mem * 2.5 + (8 - cores) * 1.5);
+    mins = Math.max(38, Math.min(64, mins));
+    setupOut.textContent = '~' + mins + ' min';
+  }
+
+  function setPaused(v) {
+    paused = v;
+    pauseBtn.textContent = v ? 'Resume runtime' : 'Pause runtime';
+    rtText.textContent = v ? 'Runtime paused · memory reclaimed' : runtimeLabel();
+    rtDot.className = 'h-1.5 w-1.5 rounded-full ' + (v ? 'bg-amber-500' : 'bg-emerald-500');
+  }
+
+  pauseBtn.addEventListener('click', function () {
+    setPaused(!paused);
+    toast(paused ? 'Runtime paused — idle memory reclaimed (sample)' : 'Runtime resumed (sample)');
+  });
+
+  coresEl.addEventListener('input', function () {
+    coresOut.textContent = coresEl.value + ' vCPU';
+    if (!paused) { rtText.textContent = runtimeLabel(); }
+    updateSetup();
+  });
+
+  memEl.addEventListener('input', function () {
+    memOut.textContent = memEl.value + ' GB';
+    if (!paused) { rtText.textContent = runtimeLabel(); }
+    updateSetup();
+  });
+
+  /* ------------------------------------------------------------------ */
+  /* installer input                                                     */
+  /* ------------------------------------------------------------------ */
+  openBtn.addEventListener('click', function () {
+    var raw = (dmgInput.value || '').trim();
+    if (!raw) {
+      toast('Type a file name first, e.g. Sketch.dmg');
+      return;
+    }
+    if (!/\.(dmg|pkg|app)$/i.test(raw)) {
+      toast('Only .dmg, .pkg and .app are supported');
+      return;
+    }
+    installFile(raw);
+  });
+
+  dmgInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      openBtn.click();
+    }
+  });
+
+  /* ------------------------------------------------------------------ */
+  /* waitlist                                                            */
+  /* ------------------------------------------------------------------ */
+  waitForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = (waitEmail.value || '').trim();
+    if (v.indexOf('@') < 1 || v.indexOf('.') < 0) {
+      waitMsg.className = 'mt-3 rounded-xl bg-rose-500/15 px-4 py-3 text-sm text-rose-200';
+      waitMsg.textContent = 'Please enter a valid email address.';
+      return;
+    }
+    waitMsg.className = 'mt-3 rounded-xl bg-emerald-500/15 px-4 py-3 text-sm text-emerald-200';
+    waitMsg.textContent = 'You are on the list for ' + v + '. (Demo only — nothing was submitted or stored.)';
+    waitEmail.blur();
+  });
+
+  /* ------------------------------------------------------------------ */
+  /* keep windows on screen after a resize                               */
+  /* ------------------------------------------------------------------ */
+  window.addEventListener('resize', function () {
+    var rect = desktop.getBoundingClientRect();
+    Object.keys(wins).forEach(function (k) {
+      var el = wins[k].el;
+      if (!el) { return; }
+      var l = parseFloat(el.style.left) || 0;
+      var t = parseFloat(el.style.top) || 0;
+      var w = parseFloat(el.style.width) || 0;
+      var h = parseFloat(el.style.height) || 0;
+      el.style.left = Math.max(0, Math.min(l, Math.max(0, rect.width - 64))) + 'px';
+      el.style.top = Math.max(0, Math.min(t, Math.max(0, rect.height - 44 - 32))) + 'px';
+      el.style.width = Math.min(w, Math.max(180, rect.width - 16)) + 'px';
+      el.style.height = Math.min(h, Math.max(140, rect.height - 44 - 16)) + 'px';
+    });
+  });
+
+  /* ------------------------------------------------------------------ */
+  /* build the app library                                               */
+  /* ------------------------------------------------------------------ */
+  APPS.forEach(function (app) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'lib';
+    b.setAttribute('data-app', app.id);
+    b.innerHTML =
+      '<span class="lib-ico">' + app.icon + '</span>' +
+      '<span class="lib-txt">' +
+        '<span class="lib-name">' + esc(app.name) + '</span>' +
+        '<span class="lib-cat">' + esc(app.cat) + '</span>' +
+      '</span>' +
+      '<span class="lib-state">Launch</span>';
+    b.addEventListener('click', function () { launch(app); });
+    appList.appendChild(b);
+  });
+  libCount.textContent = APPS.length + ' apps';
+
+  /* ------------------------------------------------------------------ */
+  /* init                                                                */
+  /* ------------------------------------------------------------------ */
+  coresOut.textContent = coresEl.value + ' vCPU';
+  memOut.textContent = memEl.value + ' GB';
+  updateSetup();
+  setPaused(false);
+  refreshHint();
+
+  /* open one window so the sandbox is immediately interactive */
+  setTimeout(function () { launch(APPS_BY_ID['garageband']); }, 600);
+})();
+</script>
+</body>
+</html>

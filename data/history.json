@@ -275,11 +275,16 @@
    "full_name": "gary23w/f-ck_data_brokers",
    "category": "安全",
    "final": 7.81
+  },
+  {
+   "date": "2026-12-06",
+   "full_name": "mxhm11cr/WSM",
+   "category": "开发者工具",
+   "final": 7.58
   }
  ],
  "top": {
   "wheresryan22/anatomy": "2026-11-08",
-  "storytold/wordcraft": "2026-11-05",
   "cloudflare/security-audit-skill": "2026-11-07",
   "tangency-labs/solidcraft": "2026-11-07",
   "rddmwmddr/android-ad-cleaner": "2026-11-11",
@@ -295,10 +300,6 @@
   "LNPANDY/NX2Apple": "2026-11-09",
   "pingdotgg/t3code": "2026-11-09",
   "Donchitos/Claude-Code-Game-Studios": "2026-11-12",
-  "KKKKhazix/agent-autoloop": "2026-11-05",
-  "brightsongwrath/personal-data-deletor-osint": "2026-11-05",
-  "mromidev/claude-animated-shorts": "2026-11-05",
-  "harry0703/MoneyPrinterTurbo": "2026-11-05",
   "JuneYaooo/rea-video": "2026-11-06",
   "D4Vinci/Scrapling": "2026-11-06",
   "Verlintas/NOIR": "2026-11-14",
@@ -385,7 +386,7 @@
   "hollow-445/windows-keyboard-manager": "2026-11-28",
   "Loris-593/notebook-fan-control-windows": "2026-11-28",
   "Red2076-arch/waifu2x-image-upscaler-windows": "2026-11-28",
-  "pithings/unkernel": "2026-11-28",
+  "pithings/unkernel": "2026-12-06",
   "xikhar/papercraft": "2026-11-29",
   "ProjectLeonida/mandy": "2026-11-29",
   "obsidianmd/obsidian-skills": "2026-11-29",
@@ -407,7 +408,11 @@
   "Niko1221/Strata": "2026-12-05",
   "Nwflower/Reims-Go": "2026-12-05",
   "microsoft/FreeHand": "2026-12-05",
-  "AFK-surf/xnulinux": "2026-12-05"
+  "AFK-surf/xnulinux": "2026-12-05",
+  "mxhm11cr/WSM": "2026-12-06",
+  "unslothai/unsloth": "2026-12-06",
+  "ArnasDon/wacrm": "2026-12-06",
+  "atomsprout/vphone-windows": "2026-12-06"
  },
  "scores": {
   "meta/astryx": {
@@ -560,67 +565,6 @@
      "付费意愿极低，隐私清理类 App 普遍难以变现"
     ],
     "reason": "话题性不错、星标增长快，但场景完全绑定国行安卓，海外市场极小，商业化几乎无空间，更适合做内容而非产品。"
-   }
-  },
-  "toeverything/AFFiNE": {
-   "date": "2026-11-28",
-   "v": 3,
-   "eval": {
-    "category": "效率工具",
-    "one_liner": "把笔记、白板和数据库合在一起的 Notion+Miro 开源替代品",
-    "one_liner_en": "An open-source Notion + Miro alternative that merges docs, whiteboards and databases.",
-    "target_user": "美国/全球的创意团队、独立开发者、注重隐私的知识工作者以及希望自托管的公司",
-    "scores": {
-     "topicality": 7,
-     "accessibility": 8,
-     "wow": 7,
-     "pain": 7,
-     "packaging_room": 3,
-     "monetization": 3,
-     "license_safety": 4,
-     "demoability": 8
-    },
-    "product_idea": "不建议重新包装：它本身已是成熟商业产品，更适合做对比测评或自托管教程。",
-    "demo_idea": "在网页里并排打开文档、白板和表格，用模拟数据展示三者在同一画布上的实时同步。",
-    "attack_tool": false,
-    "red_flags": [
-     "已是成熟商业公司产品（affine.pro 有付费云版），个人很难在上面做差异化",
-     "许可证为 NOASSERTION，部分代码可能带自定义限制，商用前必须逐项核查",
-     "赛道拥挤：Notion、Miro、Coda、Obsidian 都是强势竞品",
-     "自托管部署复杂，用 Docker 上手门槛高"
-    ],
-    "reason": "AFFiNE 本身是成熟商业开源产品，项目方已有完整的商业模式，留给第三方做包装和商业化的空间很小；它适合作为内容选题（对比 Notion/Miro、自托管实测），不适合拿来二次创业。"
-   }
-  },
-  "anefzaoui/misterdownloadmanager": {
-   "date": "2026-11-28",
-   "v": 3,
-   "eval": {
-    "category": "效率工具",
-    "one_liner": "免费开源的高速下载管理器，IDM 的替代品，支持种子和视频下载",
-    "one_liner_en": "A free, open-source download manager that beats IDM with torrent, magnet and video support",
-    "target_user": "美国及全球个人用户：需要下载大文件、种子、视频的普通用户，以及反感 IDM 订阅制的 Windows 用户",
-    "scores": {
-     "topicality": 7,
-     "accessibility": 9,
-     "wow": 6,
-     "pain": 6,
-     "packaging_room": 4,
-     "monetization": 3,
-     "license_safety": 4,
-     "demoability": 5
-    },
-    "product_idea": "做成带云加速和视频直下的一体化下载客户端，Pro 订阅去广告加速",
-    "demo_idea": "网页模拟同时下载一个大文件，MDM 进度条瞬间跑完，IDM 缓慢爬行对比",
-    "attack_tool": false,
-    "red_flags": [
-     "GPL-3.0 许可，商业分支和闭源打包受限",
-     "项目已是完整成熟桌面应用（安装包、浏览器扩展、官网俱全），包装空间小",
-     "下载管理器市场免费替代品极多（如 FDM、Motrix），付费意愿低",
-     "内置 torrent、magnet、yt-dlp 类视频下载功能，易牵涉版权和 DMCA 风险",
-     "对标 IDM 的加速数据来自本地回环测试，宣传方式可能被质疑"
-    ],
-    "reason": "成熟且高人气，但已是完整产品、GPL 限制商业化、免费替代多，适合做内容而非做产品。"
    }
   },
   "xcl-dev/xcl": {
@@ -777,555 +721,34 @@
     "reason": "隐私焦虑话题性强，痛点真实，命令行形态有明确的产品化包装空间；但作者已自营付费竞品，且效果不可验证是主要的商业化难点。"
    }
   },
-  "leaf7684/windows-modern-media-player": {
-   "date": "2026-11-28",
-   "v": 3,
-   "eval": {
-    "category": "多媒体创作",
-    "one_liner": "一个界面现代的 Windows 播放器，基于 VLC 内核，支持字幕和画中画",
-    "one_liner_en": "A modern Windows media player built on VLC, with subtitles and picture-in-picture.",
-    "target_user": "美国/全球需要本地播放各种格式视频的 Windows 普通用户（学生、影迷、家庭影院用户）",
-    "scores": {
-     "topicality": 3,
-     "accessibility": 9,
-     "wow": 3,
-     "pain": 4,
-     "packaging_room": 3,
-     "monetization": 2,
-     "license_safety": 9,
-     "demoability": 4
-    },
-    "product_idea": "做 Microsoft Store 上架的现代播放器，靠内购去广告或高级播放功能变现",
-    "demo_idea": "网页模拟一个播放器界面，演示拖入 MKV 文件后立即播放和字幕切换",
-    "attack_tool": false,
-    "red_flags": [
-     "播放器是极端红海，VLC/PotPlayer/MPV 免费且成熟",
-     "基于 LibVLC 本质是套壳，差异化弱",
-     "桌面端 EXE 难以做纯网页 demo",
-     "项目仅创建一天却声称 1075 星，数据可疑",
-     "免费开源播放器用户几乎无付费意愿"
-    ],
-    "reason": "易懂但毫无新意。VLC 套壳播放器市场饱和、付费意愿极低，包装和变现空间都很小，适合围观不适合创业。"
-   }
-  },
-  "flint63-code/gitdesk-windows": {
-   "date": "2026-11-28",
-   "v": 3,
-   "eval": {
-    "category": "开发者工具",
-    "one_liner": "Windows 上的免费开源图形化 Git 客户端",
-    "one_liner_en": "A free open-source graphical Git client for Windows",
-    "target_user": "使用 Windows 的独立开发者、小型工程团队和 Git 初学者",
-    "scores": {
-     "topicality": 4,
-     "accessibility": 6,
-     "wow": 5,
-     "pain": 5,
-     "packaging_room": 3,
-     "monetization": 3,
-     "license_safety": 9,
-     "demoability": 5
-    },
-    "product_idea": "把它做成带账号同步、AI 提交建议和团队协作增强的付费桌面版",
-    "demo_idea": "网页面板模拟仓库，点击展示提交图谱、分支合并和 diff 对比",
-    "attack_tool": false,
-    "red_flags": [
-     "GUI Git 客户端赛道已被 GitHub Desktop、Sourcetree、GitKraken、Fork 等成熟产品占据",
-     "需用户自行安装 Git for Windows，安装配置门槛较高",
-     "项目仅 1 天且星标异常暴涨，可信度存疑",
-     "仓库内混入 libvlc.dll，与 Git 功能无关，来源可疑",
-     "桌面 .exe 分发的开源项目信任成本高，易被怀疑捆绑恶意软件"
-    ],
-    "reason": "MIT 许可友好，但 Git GUI 是竞争激烈的红海，且开源版已较完整、包装空间小；项目过于年轻、星标异常，内容与产品价值均有限。"
-   }
-  },
-  "Quill400/windows-image-viewer": {
-   "date": "2026-11-28",
-   "v": 3,
-   "eval": {
-    "category": "其他",
-    "one_liner": "免费开源的 Windows 快速看图软件，还能简单修图和整理照片",
-    "one_liner_en": "A fast, free Windows photo viewer with light editing and folder organization",
-    "target_user": "需要轻量看图工具的 Windows 普通用户与摄影爱好者；付费意愿弱，难找到愿付费人群",
-    "scores": {
-     "topicality": 3,
-     "accessibility": 9,
-     "wow": 2,
-     "pain": 4,
-     "packaging_room": 4,
-     "monetization": 2,
-     "license_safety": 10,
-     "demoability": 6
-    },
-    "product_idea": "把它做成带云同步和批量管理的订阅制照片整理工具，但这些功能已很拥挤",
-    "demo_idea": "网页里模拟文件夹缩略图流转，演示快捷键切图、裁剪和快速移动",
-    "attack_tool": false,
-    "red_flags": [
-     "看图软件市场极其拥挤，Windows 自带、IrfanView、XnView、FastStone 全免费",
-     "开源版已是带 GUI 的完整桌面应用，包装空间有限",
-     "创建仅 1 天即 1063 stars，增长异常，疑似刷星，可信度存疑",
-     "描述与 README 不一致（libvlc vs libmpv），文档质量粗糙",
-     "几乎没有清晰付费点，商业化极难"
-    ],
-    "reason": "成熟的免费看图工具红海，缺乏付费理由和差异化，传播与商业价值都弱，不建议做产品或主打内容。"
-   }
-  },
-  "hollow-445/windows-keyboard-manager": {
-   "date": "2026-11-28",
-   "v": 3,
-   "eval": {
-    "category": "效率工具",
-    "one_liner": "免费开源的 Windows 键盘改键工具，可自定义按键与分层布局",
-    "one_liner_en": "Free open-source Windows tool to remap keys, add layers and tap-hold actions",
-    "target_user": "全球 Windows 开发者、程序员、重度键盘用户与人体工学键盘爱好者",
-    "scores": {
-     "topicality": 6,
-     "accessibility": 8,
-     "wow": 6,
-     "pain": 8,
-     "packaging_room": 7,
-     "monetization": 5,
-     "license_safety": 9,
-     "demoability": 7
-    },
-    "product_idea": "做一个可视化键盘编辑器，用拖拽方式设置分层与 tap-hold，并一键同步配置到云端",
-    "demo_idea": "在网页上画一个键盘，拖拽把 Caps 改成 Esc，并实时高亮分层切换效果",
-    "attack_tool": false,
-    "red_flags": [
-     "仓库只有 1 天历史却已有 1000 多星，数据异常，难辨真伪",
-     "README 提到 exe 和 libvlc.dll，发行包的可信度存疑",
-     "Windows 键盘钩子类工具容易被杀毒软件判定为可疑",
-     "仅支持 Windows，跨平台承诺尚未兑现",
-     "同类免费工具（AutoHotkey、PowerToys、Kanata）竞争激烈"
-    ],
-    "reason": "痛点真实、易演示、MIT 许可也友好，但已有大量免费替代品，付费空间有限，仓库本身也存在可信度疑问，适合做内容而非做产品"
-   }
-  },
-  "nocta1554/windows-video-downloader-gui": {
-   "date": "2026-11-28",
-   "v": 3,
-   "eval": {
-    "category": "生活娱乐",
-    "one_liner": "带图形界面的 Windows 视频下载器，粘贴链接就能下载 YouTube 等网站视频",
-    "one_liner_en": "A Windows GUI video downloader for YouTube and 1,000+ sites, powered by yt-dlp.",
-    "target_user": "美国 / 全球不想用命令行的普通 Windows 用户，以及偶尔需要离线保存视频的内容创作者、教师和学生",
-    "scores": {
-     "topicality": 5,
-     "accessibility": 9,
-     "wow": 3,
-     "pain": 5,
-     "packaging_room": 4,
-     "monetization": 3,
-     "license_safety": 9,
-     "demoability": 7
-    },
-    "product_idea": "做成开箱即用的 Mac/Win 桌面下载器，自动更新 yt-dlp、内置格式转换与批量队列",
-    "demo_idea": "网页演示粘贴 YouTube 链接，30 秒内展示格式列表并模拟下载进度条",
-    "attack_tool": false,
-    "red_flags": [
-     "仓库创建仅 1 天，却已有 1000+ 星，增长数据异常，疑似刷星或营销操作",
-     "本质是 yt-dlp 的 GUI 外壳，核心能力依赖上游，难以形成技术壁垒",
-     "YouTube 下载违反其服务条款，存在法律与平台合规风险",
-     "同类免费产品极多（如 4K Video Downloader 免费版、yt-dlp 本身），付费意愿低",
-     "仅支持 Windows，README 与发布包结构简单，产品成熟度存疑"
-    ],
-    "reason": "易懂度和演示性强，但只是 yt-dlp 套壳，竞品免费且法律风险高，商业化空间有限，星标数据也可疑。"
-   }
-  },
-  "riveran0226/windows-explorer-blur-mica": {
-   "date": "2026-11-28",
-   "v": 3,
-   "eval": {
-    "category": "效率工具",
-    "one_liner": "给 Windows 文件资源管理器加上毛玻璃和透明模糊效果的小工具",
-    "one_liner_en": "A free tool that adds acrylic, Mica and blur effects to Windows File Explorer",
-    "target_user": "喜欢美化桌面的 Windows 重度用户、开发者、设计师，愿意为个性化主题付费",
-    "scores": {
-     "topicality": 7,
-     "accessibility": 9,
-     "wow": 7,
-     "pain": 5,
-     "packaging_room": 6,
-     "monetization": 4,
-     "license_safety": 9,
-     "demoability": 7
-    },
-    "product_idea": "做一款 Windows 桌面美化套件，把模糊效果、主题、配色打包成订阅制 GUI 应用",
-    "demo_idea": "网页并排对比改造前后的资源管理器截图，用滑块实时切换透明度和配色",
-    "attack_tool": false,
-    "red_flags": [
-     "需要往系统里注入 DLL 或 hook Explorer，杀毒软件容易误报，用户信任门槛高",
-     "依赖 Windows 内部 API，系统更新后容易失效，维护成本高",
-     "直接修改 Explorer 可能引发系统不稳定，需要额外的风险提示",
-     "免费工具同类很多（StartAllBack、WindowBlinds 等已经占据市场），用户付费意愿低",
-     "仓库创建仅 1 天就涨 1086 星，增长曲线可疑，需要核实是不是刷星或搬运"
-    ],
-    "reason": "视觉效果直观、容易讲故事，但依赖系统注入、维护成本高，商业化空间有限，更适合做内容而非产品"
-   }
-  },
-  "Red2076-arch/waifu2x-image-upscaler-windows": {
-   "date": "2026-11-28",
-   "v": 3,
-   "eval": {
-    "category": "多媒体创作",
-    "one_liner": "免费开源的AI图片放大与去噪工具，支持任意显卡加速",
-    "one_liner_en": "Free open-source AI image upscaler and denoiser with Vulkan GPU acceleration",
-    "target_user": "美国/全球的动漫爱好者、独立插画师、电商卖家、老照片修复用户",
-    "scores": {
-     "topicality": 6,
-     "accessibility": 9,
-     "wow": 7,
-     "pain": 6,
-     "packaging_room": 3,
-     "monetization": 4,
-     "license_safety": 9,
-     "demoability": 8
-    },
-    "product_idea": "网页版一键AI图片放大去噪，按张数或订阅收费，免装Vulkan驱动",
-    "demo_idea": "上传低清动漫图，30秒内左右对比放大4倍并去噪的效果",
-    "attack_tool": false,
-    "red_flags": [
-     "仓库创建仅1天、star增长异常，疑似刷量或镜像搬运，原项目waifu2x-ncnn-vulkan已成熟多年",
-     "README中exe文件名与libvlc.dll混搭，疑似捆绑或包装可疑，存在安全风险",
-     "waifu2x属经典开源模型，市面免费竞品(waifu2x.udp.jp、Upscayl、Real-ESRGAN在线版)极多",
-     "本身已是完整GUI桌面应用，包装空间有限"
-    ],
-    "reason": "经典模型换皮包装，易懂易演示但无差异化，竞品多且商业化空间小，适合做内容不适合做产品"
-   }
-  },
-  "mist-8659/windows-mouse-keyboard-sharing-kvm": {
-   "date": "2026-11-28",
-   "v": 3,
-   "eval": {
-    "category": "效率工具",
-    "one_liner": "一套键鼠无缝控制多台电脑的免费软件",
-    "one_liner_en": "Free software KVM to share one keyboard and mouse across multiple computers",
-    "target_user": "拥有多台电脑的开发者、IT运维人员、居家办公与远程办公人群",
-    "scores": {
-     "topicality": 6,
-     "accessibility": 8,
-     "wow": 6,
-     "pain": 7,
-     "packaging_room": 7,
-     "monetization": 4,
-     "license_safety": 9,
-     "demoability": 6
-    },
-    "product_idea": "做成开箱即用的桌面KVM，自动发现设备、一键配对，并提供托管订阅",
-    "demo_idea": "网页模拟器：鼠标滑到屏幕边缘就跳进相邻电脑窗口，剪贴板同步粘贴",
-    "attack_tool": false,
-    "red_flags": [
-     "仓库创建仅1天、star增长异常（约1079/天），疑似刷量，真实性存疑",
-     "功能描述几乎与Synergy/Barrier/Deskflow一模一样，可能为换皮或套壳",
-     "发行包里带libvlc.dll，与键鼠共享功能不相关，有供应链风险",
-     "市场被Synergy（付费）、Deskflow/Input Leap（免费开源）占据，差异化空间小",
-     "纯本地网络工具，订阅式变现很困难，个人用户付费意愿低"
-    ],
-    "reason": "需求真实且易懂，但同类开源方案已成熟，且该仓库数据异常、疑似换皮，更适合做选题而非创业。"
-   }
-  },
-  "Ash793318/windows-hardware-monitor": {
-   "date": "2026-11-28",
-   "v": 3,
-   "eval": {
-    "category": "运维部署",
-    "one_liner": "开源的 Windows 电脑温度监控桌面软件",
-    "one_liner_en": "Free open-source Windows app to monitor CPU/GPU temps and fan speeds",
-    "target_user": "PC 游戏玩家、装机爱好者、IT 运维和小型工作室的 Windows 用户",
-    "scores": {
-     "topicality": 4,
-     "accessibility": 8,
-     "wow": 3,
-     "pain": 4,
-     "packaging_room": 4,
-     "monetization": 3,
-     "license_safety": 9,
-     "demoability": 4
-    },
-    "product_idea": "做成一键安装、硬件兼容性更好的无广告监控小工具，可加订阅云记录",
-    "demo_idea": "网页模拟仪表盘实时跳动显示 CPU/GPU 温度和风扇转速，可切换硬件分类",
-    "attack_tool": false,
-    "red_flags": [
-     "同类产品竞争激烈且多为免费（HWiNFO、HWMonitor、Core Temp、Open Hardware Monitor），付费空间小",
-     "1 天获得 1000+ Star，增长异常，疑似刷星或仓库真实性存疑",
-     "Windows 原生 .NET 桌面应用，难以在纯网页里真实演示传感器读取",
-     "硬件传感器读取依赖驱动和权限，兼容性差、支持成本高",
-     "README 提到 libvlc.dll，功能描述与实际实现可能不一致"
-    ],
-    "reason": "开源桌面监控工具，易懂但同质化严重、免费竞品多、商业化弱，刷星嫌疑大，适合做内容不适合做产品。"
-   }
-  },
-  "Riven-639/windows-dwm-blur-glass-customizer": {
-   "date": "2026-11-28",
-   "v": 3,
-   "eval": {
-    "category": "效率工具",
-    "one_liner": "给 Windows 窗口加上毛玻璃和透明效果的免费小工具",
-    "one_liner_en": "Free tool to add Aero glass, acrylic and blur effects to Windows title bars",
-    "target_user": "喜欢美化桌面的 Windows 极客、改装玩家和 Windows 主题爱好者",
-    "scores": {
-     "topicality": 6,
-     "accessibility": 8,
-     "wow": 6,
-     "pain": 4,
-     "packaging_room": 5,
-     "monetization": 3,
-     "license_safety": 9,
-     "demoability": 7
-    },
-    "product_idea": "做成一键美化包：预设主题市场加自动备份还原",
-    "demo_idea": "网页左右分屏对比普通窗口和毛玻璃窗口，用滑块实时调节模糊强度和颜色",
-    "attack_tool": false,
-    "red_flags": [
-     "新建仅 1 天就 1000+ stars，增长异常，疑似刷榜或营销推广",
-     "依赖 libvlc.dll 却与多媒体无关，打包可疑，可能夹带第三方组件",
-     "要修改 DWM 系统渲染组件，遭杀软误报并且有蓝屏、崩溃风险",
-     "Windows 桌面美化市场竞争激烈，同类免费工具多，付费意愿低",
-     "README 反复强调下载安全，反而像仿冒或钓鱼分发的高发区"
-    ],
-    "reason": "传播直观、演示容易，但痛点弱、变现难，加上刷星和打包可疑，只适合做内容，不宜当产品。"
-   }
-  },
-  "Codelab781/windows-clipboard-sync-manager": {
-   "date": "2026-11-28",
-   "v": 3,
-   "eval": {
-    "category": "效率工具",
-    "one_liner": "Windows 剪贴板管理器，支持历史记录和多设备同步",
-    "one_liner_en": "A free Windows clipboard manager with history and cross-device sync",
-    "target_user": "多设备办公的开发者、远程工作者和重度电脑用户",
-    "scores": {
-     "topicality": 5,
-     "accessibility": 8,
-     "wow": 4,
-     "pain": 6,
-     "packaging_room": 5,
-     "monetization": 4,
-     "license_safety": 10,
-     "demoability": 6
-    },
-    "product_idea": "做成开箱即用的跨设备剪贴板同步 SaaS，端到端加密加团队共享剪贴板",
-    "demo_idea": "网页模拟两台电脑画面，一边复制文字或图片，另一边实时粘贴出来",
-    "attack_tool": false,
-    "red_flags": [
-     "仓库创建仅1天就声称1051星，增长异常，疑似刷星或营销号",
-     "README 提到 libvlc.dll 依赖与剪贴板功能无关，存在打包或来源疑点",
-     "同步需要用户配置服务器，安全与隐私风险高",
-     "剪贴板同步赛道已有成熟商业产品，差异化空间小",
-     "仓库信息与描述可能不实，内容可信度存疑"
-    ],
-    "reason": "创意易懂、许可宽松，但赛道拥挤、商业化困难，且仓库数据异常需警惕"
-   }
-  },
-  "quartzdev666/windows-pdf-editor": {
-   "date": "2026-11-28",
-   "v": 3,
-   "eval": {
-    "category": "效率工具",
-    "one_liner": "免费的 Windows 桌面 PDF 合并拆分整理工具，有可视化界面",
-    "one_liner_en": "Free desktop PDF editor to merge, split, and reorganize pages visually.",
-    "target_user": "需要处理合同、发票、扫描件的美国小企业主、行政人员和学生",
-    "scores": {
-     "topicality": 4,
-     "accessibility": 8,
-     "wow": 3,
-     "pain": 6,
-     "packaging_room": 7,
-     "monetization": 4,
-     "license_safety": 9,
-     "demoability": 6
-    },
-    "product_idea": "做成免安装的浏览器本地版 PDF 整理器，拖拽排序、合并拆分，文件不上传",
-    "demo_idea": "网页里拖入两个 PDF，实时显示缩略图网格，拖动重排后一键导出",
-    "attack_tool": false,
-    "red_flags": [
-     "仓库 1 天就涨 1060 星，增长数据可疑，可能是刷星或营销仓库",
-     "需下载 exe 和 libvlc.dll，存在软件分发信任风险",
-     "PDF 整理是红海市场，Smallpdf、iLovePDF、Adobe 已占满",
-     "用 GTK3 做 Windows 应用，和描述里的 Linux topics 不一致，工程可疑"
-    ],
-    "reason": "需求真实但赛道饱和，免费替代品极多，付费空间薄；星数异常需警惕，适合做内容测流量，不适合重仓做产品"
-   }
-  },
-  "Loris-593/notebook-fan-control-windows": {
-   "date": "2026-11-28",
-   "v": 3,
-   "eval": {
-    "category": "效率工具",
-    "one_liner": "开源免费的 Windows 笔记本风扇调速和温度监控工具",
-    "one_liner_en": "Free open-source Windows laptop fan control and temperature monitoring tool",
-    "target_user": "美国 / 全球游戏玩家、内容创作者和 IT 管理员，以及需要控制噪音的性能发烧友和办公用户",
-    "scores": {
-     "topicality": 7,
-     "accessibility": 9,
-     "wow": 7,
-     "pain": 6,
-     "packaging_room": 7,
-     "monetization": 5,
-     "license_safety": 10,
-     "demoability": 6
-    },
-    "product_idea": "做成带云端硬件配置库的一键调风扇桌面应用，自动匹配机型，提供预设静音、性能模式，并可订阅高级配置更新",
-    "demo_idea": "网页模拟笔记本界面，拖动风扇曲线滑块，实时看到风扇转速和温度变化，对比静音与性能模式",
-    "attack_tool": false,
-    "red_flags": [
-     "硬件兼容性高度碎片化，实际可用性取决于具体笔记本型号",
-     "核心功能依赖底层硬件控制，网页 demo 只能模拟，难以展示真实效果",
-     "免费开源竞品多，用户付费意愿有限",
-     "错误配置可能导致硬件过热或损坏，存在责任风险"
-    ],
-    "reason": "需求真实但小众，MIT 许可证友好，包装空间中等，商业化依赖配置库和订阅，传播性强但变现天花板较低"
-   }
-  },
   "pithings/unkernel": {
-   "date": "2026-11-28",
+   "date": "2026-12-06",
    "v": 3,
    "eval": {
     "category": "开发者工具",
-    "one_liner": "一个能在浏览器里秒开的真 Linux 终端",
-    "one_liner_en": "A real Linux kernel compiled to WebAssembly that boots to a shell in under a second",
-    "target_user": "全球英文市场的开发者、教育平台和做浏览器端 IDE、沙箱、在线课程的技术公司",
+    "one_liner": "把真正的 Linux 内核编译成 WebAssembly，在浏览器里不到一秒启动一个完整 Linux 命令行",
+    "one_liner_en": "A real Linux kernel compiled to WebAssembly that boots to a full shell in your browser in under a second",
+    "target_user": "全球英文市场的开发者、学生、编程教育机构和做浏览器内开发环境的 SaaS 团队",
     "scores": {
      "topicality": 9,
-     "accessibility": 7,
+     "accessibility": 8,
      "wow": 9,
      "pain": 6,
      "packaging_room": 6,
-     "monetization": 6,
+     "monetization": 5,
      "license_safety": 4,
      "demoability": 9
     },
-    "product_idea": "面向编程教学和在线 IDE 的嵌入式轻量 Linux 沙箱，以 SDK 或企业授权方式付费",
-    "demo_idea": "网页打开即出现终端，输入 apk add htop 秒装并运行，同时展示启动用时不到一秒",
+    "product_idea": "托管版：一键在网页里跑 Linux 并挂载你自己的文件，卖团队协作沙箱和教育课堂",
+    "demo_idea": "网页打开即出 Alpine 终端，秒级 apk add htop 并运行，同时对比 qemu 的启动时间",
     "attack_tool": false,
     "red_flags": [
-     "内核部分采用 GPL-2.0 许可证，商用分发须遵守 GPL 的传染性条款，需做法律隔离",
-     "JS SDK 为 MIT，内核为 GPL，两者混合分发存在合规风险",
-     "性能上 CPU 密集任务远慢于原生，宣传需谨慎",
-     "同类有 WebVM、v86 等成熟竞品，差异化空间有限"
+     "GPL-2.0 内核部分对闭源商业包装有传染性限制，需谨慎隔离或开源衍生代码",
+     "项目本身已做得相当完整（官网、SDK、CLI、benchmarks），包装空间有限",
+     "纯前端沙箱只适合演示与教学，企业级需求要自建托管服务，成本高",
+     "CPU 密集型负载明显慢于原生，不适合作为生产开发环境卖点"
     ],
-    "reason": "话题性和惊喜感极强，演示效果出色；但内核是 GPL，商业化受许可证限制，竞品已占位，更适合做内容而非独立产品。"
-   }
-  },
-  "ProjectLeonida/mandy": {
-   "date": "2026-11-28",
-   "v": 3,
-   "eval": {
-    "category": "其他",
-    "one_liner": "用你自己的正版游戏，在电脑上原生运行《GTA VI》的开源兼容层",
-    "one_liner_en": "Run GTA VI natively on your PC from your own copy, via open-source recompilation",
-    "target_user": "全球硬核 PC 游戏玩家、模拟器与逆向工程爱好者（不直接付费，靠捐赠和赞助）",
-    "scores": {
-     "topicality": 9,
-     "accessibility": 8,
-     "wow": 10,
-     "pain": 6,
-     "packaging_room": 6,
-     "monetization": 2,
-     "license_safety": 4,
-     "demoability": 7
-    },
-    "product_idea": "做成性能分析加一键构建的桌面工具，让玩家用自己的一份拷贝编译出可玩的版本",
-    "demo_idea": "网页对比视频：主机版和 PC 原生渲染同场景，再叠加上帧率和构建耗时数据",
-    "attack_tool": false,
-    "red_flags": [
-     "绕开 Xbox 平台的 DRM 保护，涉嫌违反 DMCA 第 1201 条，面临 Take-Two 起诉风险",
-     "README 明确承认项目尚未真正可玩（12-13 fps，世界画面也还没验证通过）",
-     "GPL-3.0 要求衍生作品也开源，商业包装几乎不可能",
-     "代码并不能直接交付——需要玩家自备合法的游戏拷贝",
-     "依赖第三方版权资产（游戏 shader、模型），随时可能被下架或发出律师函"
-    ],
-    "reason": "传播价值极高，话题和惊喜感都拉满；但法律风险高、变现路径几乎为零，只适合做内容，不适合做成产品。"
-   }
-  },
-  "Leaf82770/windows-mica-backdrop-customizer": {
-   "date": "2026-11-28",
-   "v": 3,
-   "eval": {
-    "category": "效率工具",
-    "one_liner": "给老式 Windows 程序一键加上 Win11 毛玻璃效果的工具",
-    "one_liner_en": "Add Windows 11 Mica and Acrylic blur effects to old Win32 apps",
-    "target_user": "喜欢美化桌面的 Windows 11 极客用户 / 桌面定制爱好者（全球，主要是美国与欧洲的 Windows 用户）",
-    "scores": {
-     "topicality": 5,
-     "accessibility": 8,
-     "wow": 6,
-     "pain": 4,
-     "packaging_room": 4,
-     "monetization": 3,
-     "license_safety": 9,
-     "demoability": 6
-    },
-    "product_idea": "做成 Windows 桌面美化工具包，含预设主题，按外观包一次性买断收费",
-    "demo_idea": "网页上左右对比同一窗口加毛玻璃前后的截图，滑块实时切换效果",
-    "attack_tool": false,
-    "red_flags": [
-     "仅限 Windows 11 桌面端，与账号在美国、面向全球的网页化生产流程不符",
-     "依赖 DWM，效果不稳定，因此难承诺可预期的结果",
-     "同类免费工具（Mica For Everyone、TranslucentTB）已占据市场，付费意愿低",
-     "仓库仅创建 1 天，star 增速异常，真实性存疑"
-    ],
-    "reason": "易懂、好看、MIT 许可证安全，但只覆盖 Windows 桌面、免费竞品成熟、付费空间很小，更适合做内容而非产品。"
-   }
-  },
-  "DeadInternetStudios/100x-engineer-skill": {
-   "date": "2026-11-28",
-   "v": 3,
-   "eval": {
-    "category": "开发者工具",
-    "one_liner": "给 AI 编程助手加一道形式化验证，让生成的代码真的能上线",
-    "one_liner_en": "A skill that makes AI coding agents formally verify code before it ships",
-    "target_user": "美国/全球的独立开发者、初创团队工程师、用 Cursor/Claude Code 做生产的 AI 重度用户",
-    "scores": {
-     "topicality": 9,
-     "accessibility": 6,
-     "wow": 7,
-     "pain": 7,
-     "packaging_room": 7,
-     "monetization": 6,
-     "license_safety": 9,
-     "demoability": 6
-    },
-    "product_idea": "做一个 AI 编程验证插件：每次改动自动生成验证报告、截图和回滚风险，订阅制收费",
-    "demo_idea": "网页里输入一个小需求，展示 agent 写代码并用形式化检查抓到 planted bug 的对比",
-    "attack_tool": false,
-    "red_flags": [
-     "项目只有 4 天，1291 star 增长异常，可能为营销炒作，真实性待验证",
-     "README 中 1000 PR、136B tokens、$250k 节省等数据无法独立核实",
-     "本质是提示词/skill 包装，技术护城河薄，易被复制",
-     "形式化验证在真实大型项目中的效果存疑，宣称可能夸大"
-    ],
-    "reason": "话题性强、MIT 许可友好、痛点真实，但数据夸大且门槛低，包装成验证报告订阅产品有机会，需谨慎核实"
-   }
-  },
-  "dazacode/vilauncher": {
-   "date": "2026-11-28",
-   "v": 3,
-   "eval": {
-    "category": "其他",
-    "one_liner": "一个帮你下载、编译并启动社区自制游戏项目的启动器",
-    "one_liner_en": "A launcher that installs, builds and runs community-made game projects using your own game files.",
-    "target_user": "玩 GTA 等开放世界游戏、想装社区自制版本的重度 PC 玩家（美国与全球英语市场）",
-    "scores": {
-     "topicality": 7,
-     "accessibility": 6,
-     "wow": 5,
-     "pain": 6,
-     "packaging_room": 5,
-     "monetization": 3,
-     "license_safety": 3,
-     "demoability": 4
-    },
-    "product_idea": "做成一键安装的模组管理器：自动配好 Git/Rust 环境、自动更新和回滚，订阅制收费",
-    "demo_idea": "网页模拟：选一个社区项目，点安装，进度条自动装好环境和游戏，再点启动",
-    "attack_tool": false,
-    "red_flags": [
-     "GPL-3.0 传染性许可，闭源商业化受限",
-     "项目托管第三方 GTA 相关社区移植版本，Rockstar/Take-Two 法律风险高",
-     "仓库刚创建 1 天就 470 星，疑似刷量或被推流，可信度待验证",
-     "核心价值依赖用户自备的游戏文件和第三方社区库，产品难以自持"
-    ],
-    "reason": "话题性强但法律与许可风险重，商业闭环弱，更适合做内容而非产品。"
+    "reason": "技术惊艳、传播性强，浏览器秒开 Linux 极易引发讨论；但 GPL 内核限制商业化，且项目已较成熟，适合做内容与教学场景而非独立 SaaS。"
    }
   },
   "huami1314/GestaltX": {
@@ -4557,6 +3980,469 @@
      "围绕它做产品涉及金融合规、各州汇款牌照等风险"
     ],
     "reason": "官方比特币节点，大厂级基础设施加加密属性，包装与商业化几乎无空间，不适合做产品化内容。"
+   }
+  },
+  "mxhm11cr/WSM": {
+   "date": "2026-12-06",
+   "v": 3,
+   "eval": {
+    "category": "开发者工具",
+    "one_liner": "让 Windows 电脑直接运行 macOS 应用",
+    "one_liner_en": "Run macOS apps on your Windows PC",
+    "target_user": "需要 Mac 独占软件（如 Xcode、Logic Pro）的 Windows 开发者、音乐人和学生",
+    "scores": {
+     "topicality": 9,
+     "accessibility": 9,
+     "wow": 9,
+     "pain": 8,
+     "packaging_room": 6,
+     "monetization": 4,
+     "license_safety": 9,
+     "demoability": 6
+    },
+    "product_idea": "一键虚拟机方案：预配置 macOS 运行时、应用商店和一键安装热门 Mac 软件",
+    "demo_idea": "网页播放 Xcode / GarageBand 在 Windows 桌面独立窗口运行的录屏对比",
+    "attack_tool": false,
+    "red_flags": [
+     "分发 macOS 运行时可能违反 Apple 的 EULA，存在法律与下架风险",
+     "0.2.5 版本仍不稳定，兼容性有限，属于未成品",
+     "项目 4 天涨粉异常，融资和社区热度存疑",
+     "商业化为一次性付费或订阅，但用户多已拥有 Mac，付费意愿有限"
+    ],
+    "reason": "话题性和惊喜感极强，切中 Windows 用户用 Mac 独占软件的痛点；但法律风险高、产品未成熟、变现路径弱，内容价值远高于产品价值。"
+   }
+  },
+  "RinDig/icm-architect": {
+   "date": "2026-12-06",
+   "v": 3,
+   "eval": {
+    "category": "AI应用",
+    "one_liner": "让 AI 把你的工作流程自动整理成一套规范的文件夹结构",
+    "one_liner_en": "Turn any workflow into a clean, agent-readable folder structure",
+    "target_user": "美国/全球的 AI 独立开发者、用 Claude Code/Cursor 的工程师、重度知识管理用户",
+    "scores": {
+     "topicality": 9,
+     "accessibility": 5,
+     "wow": 7,
+     "pain": 6,
+     "packaging_room": 6,
+     "monetization": 4,
+     "license_safety": 10,
+     "demoability": 6
+    },
+    "product_idea": "做一个网页版：用户输入流程描述，生成可下载的 ICM 工作区，并可视化文件夹图",
+    "demo_idea": "在网页输入'我的内容运营流程'，30 秒生成带编号文件夹树和交互图，可下载 zip",
+    "attack_tool": false,
+    "red_flags": [
+     "本质是一个 SKILL.md 提示词包加论文，产品护城河很薄",
+     "文件夹结构对普通用户抽象难懂，大众付费意愿弱",
+     "CLI/文件夹形态体验较粗糙，容易被大厂 Agent 内置功能复制",
+     "社区指向 Skool 付费群，商业化可能已在作者自己手里"
+    ],
+    "reason": "话题性和新颖度高、MIT 安全，但抽象概念对大众难懂，商业变现路径不清，适合做内容不适合做独立产品。"
+   }
+  },
+  "kunkundi/crossdesk": {
+   "date": "2026-12-06",
+   "v": 3,
+   "eval": {
+    "category": "开发者工具",
+    "one_liner": "浏览器就能远程控制其他电脑的轻量开源远程桌面",
+    "one_liner_en": "Lightweight open-source remote desktop you can control from a browser",
+    "target_user": "美国及全球的中小企业 IT 管理员、开发者、自建服务的极客、需要远程支持客户的 MSP",
+    "scores": {
+     "topicality": 7,
+     "accessibility": 8,
+     "wow": 5,
+     "pain": 7,
+     "packaging_room": 7,
+     "monetization": 6,
+     "license_safety": 3,
+     "demoability": 7
+    },
+    "product_idea": "托管版：浏览器一键连接任意电脑，免装客户端，提供多机大屏与团队权限管理",
+    "demo_idea": "网页打开即连接一台演示 Mac，流畅拖拽文件并演示多设备 DeskHub 墙",
+    "attack_tool": false,
+    "red_flags": [
+     "License 为 NOASSERTION 自定义协议，商用和二次分发有法律不确定性",
+     "远程桌面赛道被 TeamViewer/AnyDesk/RustDesk/Chrome Remote Desktop 占据，差异化难",
+     "官方站点与赞助商面向中文生态，海外信任度和品牌需重建",
+     "远程控制产品需承担安全审计与隐私合规责任，运维成本高"
+    ],
+    "reason": "技术完整、Web 端直连是亮点，但许可证不明且巨头的同类产品已占据市场，做内容好、做产品壁垒难。"
+   }
+  },
+  "coytx/gora": {
+   "date": "2026-12-06",
+   "v": 3,
+   "eval": {
+    "category": "AI应用",
+    "one_liner": "在你自己的服务器上运行一整支AI智能体团队，让它们并行替你干活",
+    "one_liner_en": "Run a whole team of AI agents on your own server, working in parallel.",
+    "target_user": "欧美市场的独立开发者、小型工程团队和注重隐私的自托管用户",
+    "scores": {
+     "topicality": 8,
+     "accessibility": 7,
+     "wow": 7,
+     "pain": 7,
+     "packaging_room": 7,
+     "monetization": 5,
+     "license_safety": 2,
+     "demoability": 5
+    },
+    "product_idea": "做自托管的多智能体工作台，一键部署到VPS，各智能体并行开工、随时等你拍板",
+    "demo_idea": "网页模拟三个智能体并行改同一仓库，各自在隔离副本里工作，实时展示diff与提问等待",
+    "attack_tool": false,
+    "red_flags": [
+     "AGPL-3.0授权，商用或闭源分发受限",
+     "自托管部署需要Docker、SSH、TLS和反向代理，门槛高",
+     "功能大而全，没有签名安装包，体验粗糙，定位分散",
+     "项目创建仅1天、星数异常暴涨，热度真实性存疑",
+     "大量内置个人助理功能（日记、财务、保险库）有隐私合规压力",
+     "同类竞品（Claude Code、Cursor、Devin）强大且迭代快"
+    ],
+    "reason": "方向对，自托管多智能体加隐私是卖点，但AGPL限制商业包装，部署门槛高，功能过散，难以聚焦单点价值。"
+   }
+  },
+  "vercel-labs/tui": {
+   "date": "2026-12-06",
+   "v": 3,
+   "eval": {
+    "category": "开发者工具",
+    "one_liner": "用 TypeScript 写终端界面，一键编译成原生可执行文件",
+    "one_liner_en": "Build terminal UIs in TypeScript and compile them to fast native binaries",
+    "target_user": "美国和全球市场上的 CLI 工具开发者、平台/SRE 团队，以及想为终端产品增加 AI agent 可控接口的独立开发者。",
+    "scores": {
+     "topicality": 7,
+     "accessibility": 6,
+     "wow": 7,
+     "pain": 5,
+     "packaging_room": 3,
+     "monetization": 3,
+     "license_safety": 10,
+     "demoability": 8
+    },
+    "product_idea": "做托管式终端 UI 组件库加云构建服务，一键生成可分发的原生 CLI 程序。",
+    "demo_idea": "网页里用模拟数据实时渲染列表、图表和 shader 动画，即时展示帧率和启动时间。",
+    "attack_tool": false,
+    "red_flags": [
+     "Vercel Labs 官方实验项目，API 未稳定，个人很难在此基础做出差异化产品",
+     "终端 UI 开发者工具本就小众，付费意愿低",
+     "原生编译依赖 clang 和链接器，托管构建成本高",
+     "已自建官网、文档和浏览器示例，开源版体验已相当完整"
+    ],
+    "reason": "技术亮点强、演示效果好，但属于大厂实验室基础设施，小众且 API 不稳定，包装与商业化空间小，更适合做内容而非产品。"
+   }
+  },
+  "unslothai/unsloth": {
+   "date": "2026-12-06",
+   "v": 3,
+   "eval": {
+    "category": "AI基础设施",
+    "one_liner": "在自己的电脑上本地运行和微调大模型，无需命令行",
+    "one_liner_en": "Run and fine-tune LLMs locally on your own computer, no terminal needed.",
+    "target_user": "有隐私顾虑的开发者和 AI 爱好者、想自建私有模型的中小团队、需要微调垂直模型的研究者",
+    "scores": {
+     "topicality": 9,
+     "accessibility": 7,
+     "wow": 8,
+     "pain": 7,
+     "packaging_room": 3,
+     "monetization": 5,
+     "license_safety": 9,
+     "demoability": 6
+    },
+    "product_idea": "做成面向企业的私有化模型微调工作台，卖部署和支持服务",
+    "demo_idea": "网页里录一段视频，展示在笔记本上三步微调出专属模型并即刻对话",
+    "attack_tool": false,
+    "red_flags": [
+     "项目已是成熟商业产品（桌面 App + 官网 + 下载渠道），个人难在其上做出差异化",
+     "81k stars 且日均增 476，属于头部项目，内容账号做解析难有独家角度",
+     "核心依赖本地 GPU，demo 难在纯前端 30 秒内完整展示微调效果",
+     "README 中出现 Qwen4、DeepSeek-V4.1 等疑似未发布或命名超前版本，需核实真实性"
+    ],
+    "reason": "技术强、许可证友好、话题热，但已是头部商业项目，包装空间和差异化极低，更适合做科普内容而非创业点子。"
+   }
+  },
+  "google-deepmind/formal-papers": {
+   "date": "2026-12-06",
+   "v": 3,
+   "eval": {
+    "category": "教育学习",
+    "one_liner": "用AI把数学论文翻译成Lean 4可机器验证的形式化代码库",
+    "one_liner_en": "AI-generated Lean 4 formalizations of math papers, machine-checked and open",
+    "target_user": "美国及全球的数学/CS研究生、形式化验证研究者、Lean社区开发者、理论计算机科学博士生",
+    "scores": {
+     "topicality": 7,
+     "accessibility": 3,
+     "wow": 6,
+     "pain": 5,
+     "packaging_room": 7,
+     "monetization": 3,
+     "license_safety": 10,
+     "demoability": 4
+    },
+    "product_idea": "把论文形式化做成在线工具：上传arXiv论文，自动生成Lean骨架和megatheorem声明，辅助定理证明，订阅收费",
+    "demo_idea": "网页左侧贴一篇arXiv论文摘要，右侧实时生成Lean 4代码框架并显示内核检查通过的动画",
+    "attack_tool": false,
+    "red_flags": [
+     "本质是Google DeepMind官方AI生成的研究数据集合，非可独立包装的产品",
+     "需要安装Lean 4、elan、git sparse-checkout等重型工具链，普通用户无法使用",
+     "README自己承认AI生成的证明可能有错，定义和定理陈述可能偏离原意",
+     "目标用户极窄，仅限形式化数学社区，付费意愿低",
+     "非商用或学术性质强，商业化路径不清晰",
+     "大厂项目，个人很难在其上做出差异化产品"
+    ],
+    "reason": "DeepMind官方AI形式化数学数据集，学术价值高但用户极窄、安装门槛高、商业化困难，内容有话题性但产品化空间有限。"
+   }
+  },
+  "debpalash/VoiceStudio": {
+   "date": "2026-12-06",
+   "v": 3,
+   "eval": {
+    "category": "AI应用",
+    "one_liner": "在自己电脑上运行的开源AI语音工作室，能克隆声音、配音和转写",
+    "one_liner_en": "Open-source, fully local ElevenLabs alternative for voice cloning, dubbing and transcription",
+    "target_user": "美国/全球的播客主、YouTube创作者、有声书制作者、独立游戏开发者，以及注重隐私、不想把音频上传到云端的团队",
+    "scores": {
+     "topicality": 9,
+     "accessibility": 8,
+     "wow": 8,
+     "pain": 7,
+     "packaging_room": 2,
+     "monetization": 3,
+     "license_safety": 2,
+     "demoability": 7
+    },
+    "product_idea": "做成品时已经没有空间：它本身已是成熟的Electron桌面应用，还自带Pro订阅和云服务，这是竞品而不是素材",
+    "demo_idea": "网页里放一段文字，选择或描述一个声音，30秒内合成一段多语言配音，并对比克隆前后的效果",
+    "attack_tool": false,
+    "red_flags": [
+     "项目自身已经是完整商业产品（Electron桌面版+Pro订阅+Cloud托管），并非粗糙的开源原型，独立开发者再包装的空间极小",
+     "AGPL-3.0许可证约束力强，做托管服务需开源全部代码，商业化受限",
+     "声音克隆涉及肖像/声音权、深度伪造风险，美国有多州法律（如加州AB 2602/1836）及ELVIS法案，需授权与合规",
+     "语音合成、配音与ElevenLabs、PlayHT、Resemble等成熟英文产品正面竞争",
+     "Star数与增长数据异常（12万+ star、日增736），需核实真实性"
+    ],
+    "reason": "话题性强、演示效果好，但已是自带Pro/Cloud的成熟商业产品，且采用AGPL；包装与商业化空间几乎为零，只适合做内容，不适合二次创业"
+   }
+  },
+  "atomsprout/vphone-windows": {
+   "date": "2026-12-06",
+   "v": 3,
+   "eval": {
+    "category": "其他",
+    "one_liner": "在 Windows 上开个窗口运行完整 iOS 虚拟手机",
+    "one_liner_en": "Run a full virtual iPhone as a windowed app on Windows",
+    "target_user": "想在美国市场重新销售 iOS 应用的开发者、QA 测试团队和 iOS 自动化测试服务商",
+    "scores": {
+     "topicality": 8,
+     "accessibility": 7,
+     "wow": 9,
+     "pain": 6,
+     "packaging_room": 8,
+     "monetization": 4,
+     "license_safety": 2,
+     "demoability": 7
+    },
+    "product_idea": "面向 CI 和 QA 团队的 Windows 版 iOS 虚拟机，提供一键安装镜像和 API 自动化，或做成图形化工具",
+    "demo_idea": "在网页上循环播放 Windows 窗口流畅运行 iOS 主屏、Safari 和设置界面的录屏，旁边实时显示帧率和核心占用",
+    "attack_tool": false,
+    "red_flags": [
+     "License 是 NOASSERTION，而且项目涉及 Apple 固件恢复和 iOS 镜像制作，法律风险高",
+     "需要在 WSL2 中自行制作 iOS 镜像，体验门槛高",
+     "Apple 生态条款通常禁止在非 Apple 硬件上运行 iOS，商用可能被要求下架或追究责任",
+     "性能慢，仅在一台机器上测试过，稳定性未知",
+     "依赖 QEMU、apple-gfx 等逆向工程组件，维护脆弱"
+    ],
+    "reason": "演示效果惊艳，很适合做内容，但许可证不明确，又涉及 Apple 固件合规和逆向工程，商业化只能走灰色边缘的测试工具路线，风险高、规模有限"
+   }
+  },
+  "PIE-xu/WCDuoGlass": {
+   "date": "2026-12-06",
+   "v": 3,
+   "eval": {
+    "category": "其他",
+    "one_liner": "在普通iPhone上解锁微信隐藏的液态玻璃界面",
+    "one_liner_en": "Unlock WeChat's hidden Liquid Glass UI on any regular iPhone",
+    "target_user": "全球华语iOS折腾玩家、越狱/侧载爱好者；付费意愿低，广告或打赏为主",
+    "scores": {
+     "topicality": 6,
+     "accessibility": 5,
+     "wow": 7,
+     "pain": 2,
+     "packaging_room": 2,
+     "monetization": 1,
+     "license_safety": 4,
+     "demoability": 4
+    },
+    "product_idea": "改成一个网页版微信该不该开的液态玻璃开关，并提供一键还原。",
+    "demo_idea": "左右对比视频：普通微信 vs 液态玻璃界面，配一键开关动效。",
+    "attack_tool": false,
+    "red_flags": [
+     "利用iOS沙盒漏洞改写微信私有数据，已违反Apple条款与微信用户协议，会被平台封堵",
+     "依赖单一iOS/微信版本，官方修补后立即失效，无法做成稳定产品",
+     "改写第三方App私有数据有封号和数据损坏风险，法律与合规风险高",
+     "GPL-3.0传染，且核心worse_query为GPL，闭源商业化不可行",
+     "纯面向微信用户，美国/全球英文市场几乎无需求，与账号定位不符",
+     "技术上只是数据层开关，缺乏可持续的付费场景"
+    ],
+    "reason": "逆向工程有趣但有平台风险、版本脆弱且不可商用，只适合做技术解析内容，不适合包装成产品。"
+   }
+  },
+  "BilibiliSponsorBlock/plugin": {
+   "date": "2026-12-06",
+   "v": 3,
+   "eval": {
+    "category": "效率工具",
+    "one_liner": "B站视频自动跳过赞助广告和开场片段的浏览器插件",
+    "one_liner_en": "A browser extension that auto-skips sponsored segments and intros in Bilibili videos.",
+    "target_user": "Bilibili 重度用户（海外华人、留学生、二次元社区），但付费意愿有限",
+    "scores": {
+     "topicality": 5,
+     "accessibility": 8,
+     "wow": 5,
+     "pain": 4,
+     "packaging_room": 4,
+     "monetization": 2,
+     "license_safety": 4,
+     "demoability": 7
+    },
+    "product_idea": "面向美国 / 全球 Bilibili 用户的浏览器插件，靠用户标注数据跳过赞助片段，订阅制去广告增强",
+    "demo_idea": "打开 B 站视频，进度条上出现赞助片段标记，播放到该处自动跳转，30 秒内看到效果",
+    "attack_tool": false,
+    "red_flags": [
+     "市场完全绑定中国平台 Bilibili，美国 / 全球英文用户几乎无感，与目标市场错配",
+     "核心是移植自 SponsorBlock 的社区众包分支，依赖众包标注数据库和自建服务端，个人难以做出差异化",
+     "GPL-3.0 协议，商用需开源衍生代码",
+     "内容仅支持简繁中文，无英文界面，美国付费转化困难",
+     "收入模式不清晰：免费众包工具难以向用户收费，广告主是敌对对象"
+    ],
+    "reason": "趣味性强但商业化空间极窄，市场锁定 B 站，与英文目标用户错配，只适合做内容不适合做产品。"
+   }
+  },
+  "jundot/omlx": {
+   "date": "2026-12-06",
+   "v": 3,
+   "eval": {
+    "category": "AI基础设施",
+    "one_liner": "把 Mac 变成本地大模型服务器，菜单栏一键管理",
+    "one_liner_en": "Turn your Mac into a local LLM server, managed from the menu bar",
+    "target_user": "在 Mac 上跑本地模型的开发者、独立 hacker、隐私敏感的 AI 工程师",
+    "scores": {
+     "topicality": 8,
+     "accessibility": 6,
+     "wow": 7,
+     "pain": 7,
+     "packaging_room": 4,
+     "monetization": 4,
+     "license_safety": 9,
+     "demoability": 7
+    },
+    "product_idea": "给 Mac 开发者的一键本地 OpenAI 兼容推理服务，含托管、模型库和团队共享",
+    "demo_idea": "网页里对比同一个 prompt 在普通 llama.cpp 与 oMLX SSD 缓存下的首 token 延迟和吞吐",
+    "attack_tool": false,
+    "red_flags": [
+     "项目本身已有 DMG 桌面应用、官网和完整 dashboard，包装空间有限",
+     "重度依赖 Apple Silicon、macOS 15 和 Metal 工具链，受众被硬件锁死",
+     "上游 MLX 生态竞争激烈，llama.cpp、Ollama、LM Studio 已占据心智",
+     "付费意愿集中在付费托管和模型托管，开源核心难以直接收费"
+    ],
+    "reason": "话题性和演示性不错，痛点真实但已被 Ollama/LM Studio 占领；项目自身已产品化，二次包装空间小，变现路径偏窄。"
+   }
+  },
+  "tyr0nsur/Darner": {
+   "date": "2026-12-06",
+   "v": 3,
+   "eval": {
+    "category": "生活娱乐",
+    "one_liner": "在 Windows 电脑上模拟运行 Xbox Series X|S 游戏的模拟器",
+    "one_liner_en": "An Xbox Series X|S emulator that runs console games on Windows PCs",
+    "target_user": "美国及全球的 Xbox 主机玩家、复古游戏收藏者和模拟器爱好者；其中愿意为易用图形界面付费的是这类人里技术门槛较低的那一部分",
+    "scores": {
+     "topicality": 9,
+     "accessibility": 8,
+     "wow": 9,
+     "pain": 6,
+     "packaging_room": 7,
+     "monetization": 3,
+     "license_safety": 4,
+     "demoability": 4
+    },
+    "product_idea": "做一个 Xbox 游戏转 PC 的一键启动器，自动配置显卡、帧生成和存档，用户不用碰命令行",
+    "demo_idea": "网页上播放模拟器在 PC 上运行 Xbox 独占大作的 30 秒实机对比片段",
+    "attack_tool": false,
+    "red_flags": [
+     "涉及主机破解与游戏版权，微软法务风险极高，美国 DMCA 反规避条款（1201）是核心风险",
+     "GPL-3.0 许可，商业分发必须开源，难以闭源变现",
+     "需要用户自行 dump 游戏本体，普通用户几乎无法完成，付费转化路径断裂",
+     "模拟器依赖 NVIDIA DLSS/AMD FSR 及第三方破解补丁，随时可能被厂商封禁",
+     "项目仅建立 11 天，只有一个游戏可运行，稳定性存疑",
+     "变现只能靠捐赠或灰色 ROM 渠道，合规商业模式几乎不存在"
+    ],
+    "reason": "话题性和惊喜感极强，但版权与法律风险让产品化和付费空间几乎归零，适合做流量内容而非生意"
+   }
+  },
+  "ArnasDon/wacrm": {
+   "date": "2026-12-06",
+   "v": 3,
+   "eval": {
+    "category": "效率工具",
+    "one_liner": "开源自托管的 WhatsApp 团队客服 CRM，可改造成自己的品牌",
+    "one_liner_en": "Self-hosted open-source WhatsApp CRM you can fork, brand and run yourself",
+    "target_user": "美国/全球的中小企业、代理商与独立开发者——尤其是用 WhatsApp 做客服和销售、被 Kommo/WATI 按席位月费劝退的 5-50 人团队",
+    "scores": {
+     "topicality": 7,
+     "accessibility": 8,
+     "wow": 6,
+     "pain": 7,
+     "packaging_room": 7,
+     "monetization": 5,
+     "license_safety": 10,
+     "demoability": 5
+    },
+    "product_idea": "做一键托管版：帮你部署、接入 Meta API、管模板与合规，按月 49 美元起，含 AI 回复与知识库",
+    "demo_idea": "网页里用模拟对话演示多人共享收件箱、拖拽销售管道和可视化自动化流程",
+    "attack_tool": false,
+    "red_flags": [
+     "严重依赖 Meta WhatsApp Business API：需企业验证、模板审核、按对话计费，上手门槛高且易封",
+     "README 大量推荐 Hostinger 联盟链接，商业动机明显，社区信任需谨慎",
+     "项目自述只是模板不是产品，缺少迁移、备份、多租户与运维能力",
+     "WhatsApp 名称与商标使用需自查，品牌近似产品众多易混淆",
+     "客户聊天数据涉及隐私，但 WhatsApp 主要用户群在美国外，美国市场付费意愿需验证"
+    ],
+    "reason": "MIT 自托管 CRM，功能完整、易懂，适合作为内容选题；但 WhatsApp 依赖 Meta 生态，商业化更依赖托管与服务而非软件本身。"
+   }
+  },
+  "HKUDS/Game-Anything": {
+   "date": "2026-12-06",
+   "v": 3,
+   "eval": {
+    "category": "教育学习",
+    "one_liner": "把任何想学的知识变成可以玩的浏览器游戏",
+    "one_liner_en": "Turn any topic you want to learn into a playable browser game.",
+    "target_user": "美国 K12 到大学阶段的 STEM 学生家长和老师，以及自学编程、想练 AI Agent 的成人学习者",
+    "scores": {
+     "topicality": 7,
+     "accessibility": 7,
+     "wow": 6,
+     "pain": 5,
+     "packaging_room": 7,
+     "monetization": 4,
+     "license_safety": 9,
+     "demoability": 7
+    },
+    "product_idea": "一个网页版学玩工坊：输入想学的主题，AI 生成可玩的规则游戏，并可分享、复用",
+    "demo_idea": "前端输入“排序算法”，30 秒生成一个仓库分拣小游戏并试玩一局，展示知识点嵌在规则里",
+    "attack_tool": false,
+    "red_flags": [
+     "项目才创建 1 天，301 stars 增长异常，成熟度未经检验",
+     "核心依赖 AI 编码助手在本地跑 node 命令，开源版门槛高、无托管产品",
+     "面向 K12 学生有 COPPA 合规风险，教育采购周期长、付费决策难",
+     "游戏生成质量依赖 LLM，效果不稳定，容易停在“玩具”层面",
+     "AGX 平台与 GameHub 尚在早期，社区和内容生态未验证"
+    ],
+    "reason": "概念讨喜、MIT 许可干净、演示直观，但产品化弱、变现路径不清晰，且项目过新；更适合做内容选题而非立刻创业。"
    }
   }
  }
