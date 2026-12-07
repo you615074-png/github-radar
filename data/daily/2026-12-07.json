@@ -1,0 +1,81 @@
+{
+ "date": "2026-12-07",
+ "headline": "Magnitude：普通Mac也能跑大模型",
+ "summary_md": "**What it is** — Magnitude (magnitudedev/magnitude) is an Apache-2.0 inference engine that streams large open models across your GPU, system RAM and NVMe SSD, so they run on ordinary Macs and PCs instead of a rented A100. Per the README it supports Apple Silicon, NVIDIA, AMD, Intel and CPU-only, on macOS, Linux and Windows, via a desktop installer, headless CLI or Docker.\n\n**Why it's taking off** — The trick is aimed at ultra-sparse MoE models: only a small slice of experts fires per token, so the shared layers and hottest experts live in VRAM, the next tier in RAM, and the rest on SSD, with prefetching to hide the latency. Magnitude also compiles and tunes kernels for your specific chip at download time and pairs each model with a speculative decoding drafter. Setup is self-configuring, and one click wires it into Pi, OpenCode, Hermes, Codex, Claude Code, Cline and other agents through an OpenAI-compatible API. That combination — decent local speed with no token bill and no data leaving the machine — is why it's adding roughly 1k stars a day.\n\n**Where the product opportunity is** — Not in re-wrapping the engine; it already ships installers and a site. The gap is above it: opinionated presets for specific agent workflows, team-level model distribution and cache sharing across a small office, or a managed \"which model fits my machine and my task\" layer. Thin, vertical, and easy to explain in one sentence. Then again, Ollama and LM Studio are free and already installed.",
+ "title_en": "Magnitude: Run Big Open Models on a Normal Laptop",
+ "tagline_en": "An open-source inference engine that spreads large models across your GPU, RAM, and SSD.",
+ "pick": {
+  "full_name": "magnitudedev/magnitude",
+  "url": "https://github.com/magnitudedev/magnitude",
+  "description": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.",
+  "license": "Apache-2.0",
+  "stars": 11638,
+  "daily_rate": 1026,
+  "category": "AI基础设施",
+  "one_liner": "让普通Mac和PC也能跑大模型的本地推理引擎",
+  "one_liner_en": "Run large open models locally on everyday Macs and PCs.",
+  "reason": "话题性强、痛点真实、许可证干净，但项目已高度产品化，个人难以在其上做出差异化，更适合做内容而非再包装。",
+  "content": 8.0,
+  "startup": 6.7,
+  "final": 7.42,
+  "category_penalty": 0
+ },
+ "demo_path": "demos/2026-12-07-magnitudedev-magnitude",
+ "top": [
+  {
+   "full_name": "magnitudedev/magnitude",
+   "url": "https://github.com/magnitudedev/magnitude",
+   "one_liner": "让普通Mac和PC也能跑大模型的本地推理引擎",
+   "reason": "话题性强、痛点真实、许可证干净，但项目已高度产品化，个人难以在其上做出差异化，更适合做内容而非再包装。",
+   "one_liner_en": "Run large open models locally on everyday Macs and PCs.",
+   "content": 8.0,
+   "startup": 6.7,
+   "final": 7.42,
+   "category_penalty": 0
+  },
+  {
+   "full_name": "tt-a1i/archify",
+   "url": "https://github.com/tt-a1i/archify",
+   "one_liner": "把你的想法或代码库变成可交互的图表和一页纸答案",
+   "reason": "传播性强、演示效果直观，Apache 许可安全，但技术门槛低、商业化偏订阅制，需靠体验与模板差异化。",
+   "one_liner_en": "Turn any idea or codebase into an interactive diagram or one-page answer",
+   "content": 7.67,
+   "startup": 7.15,
+   "final": 6.93,
+   "category_penalty": 0.8
+  },
+  {
+   "full_name": "HKUDS/Game-Anything",
+   "url": "https://github.com/HKUDS/Game-Anything",
+   "one_liner": "把任何想学的知识变成可以玩的浏览器游戏",
+   "reason": "概念讨喜、MIT 许可干净、演示直观，但产品化弱、变现路径不清晰，且项目过新；更适合做内容选题而非立刻创业。",
+   "one_liner_en": "Turn any topic you want to learn into a playable browser game.",
+   "content": 6.67,
+   "startup": 6.05,
+   "final": 6.91,
+   "category_penalty": 0
+  },
+  {
+   "full_name": "wrong-nebula/sculta",
+   "url": "https://github.com/wrong-nebula/sculta",
+   "one_liner": "给 AI 用的超小型 3D 建模引擎，一句话生成模型和图纸",
+   "reason": "这是面向 AI agent 的基础设施，技术很扎实、可演示性也好，但 GPL 许可证和纯工具定位压缩了商业化空间，更适合先做内容吸引关注，产品化还需要再加一层。",
+   "one_liner_en": "A tiny 3D modeling engine that lets AI agents build CAD models from text",
+   "content": 6.67,
+   "startup": 5.6,
+   "final": 6.75,
+   "category_penalty": 0
+  },
+  {
+   "full_name": "zheznanohana/nekodrop",
+   "url": "https://github.com/zheznanohana/nekodrop",
+   "one_liner": "让 Windows 笔记本自带的无线网卡直接和 iPhone 隔空投送互传文件，不用买硬件也不用装 Mac",
+   "reason": "痛点是真实的跨生态痛点，传播与演示价值高；但 GPL 协议、驱动易碎性和苹果协议风险严重压缩商业化空间，更适合做内容爆款，而非稳定 SaaS。",
+   "one_liner_en": "AirDrop on Windows using your laptop's built-in Wi-Fi card — no dongle, no Mac, no VM.",
+   "content": 7.67,
+   "startup": 5.45,
+   "final": 6.73,
+   "category_penalty": 0
+  }
+ ]
+}

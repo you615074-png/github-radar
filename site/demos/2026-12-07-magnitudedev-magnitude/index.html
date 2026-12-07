@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tierstream — run 100B-class models on the laptop you own</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root{
+    --bg:#07090c; --panel:#0d1014; --panel2:#11151b; --line:#1d232c;
+    --ink:#e9edf2; --muted:#8a94a3; --accent:#c8f751;
+  }
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji";
+    -webkit-font-smoothing:antialiased;
+  }
+  .grid-bg{
+    background-image:
+      radial-gradient(circle at 18% -5%,rgba(200,247,81,.11),transparent 46%),
+      radial-gradient(circle at 88% 6%,rgba(96,140,255,.10),transparent 42%);
+  }
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px}
+  .chip{border:1px solid var(--line);background:#0f131a;transition:border-color .15s,background .15s,box-shadow .15s}
+  .chip:hover{border-color:#2c3542;background:#131822}
+  .chip.active{border-color:var(--accent);background:rgba(200,247,81,.07);box-shadow:inset 0 0 0 1px rgba(200,247,81,.25)}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+  .stream{white-space:pre-wrap;word-break:break-word}
+  .caret::after{
+    content:"";display:inline-block;width:7px;height:14px;background:var(--accent);
+    margin-left:2px;vertical-align:-2px;animation:blink 1s steps(1) infinite;
+  }
+  @keyframes blink{50%{opacity:0}}
+  .bar{transition:width .1s linear}
+  ::selection{background:rgba(200,247,81,.25)}
+</style>
+</head>
+<body class="antialiased">
+
+<!-- NAV -->
+<header class="sticky top-0 z-40 border-b border-[#1d232c] bg-[#07090c]/85 backdrop-blur">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
+    <div class="flex items-center gap-2.5">
+      <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#c8f751] text-sm font-black text-[#07090c]">T</div>
+      <span class="text-[15px] font-semibold tracking-tight">Tierstream</span>
+      <span class="hidden rounded-full border border-[#1d232c] px-2 py-0.5 text-[11px] text-[#8a94a3] sm:inline">beta</span>
+    </div>
+    <nav class="hidden items-center gap-7 text-[13px] text-[#8a94a3] md:flex">
+      <a href="#lab" class="hover:text-white">Benchmark lab</a>
+      <a href="#uses" class="hover:text-white">Use cases</a>
+      <a href="#pricing" class="hover:text-white">Pricing</a>
+    </nav>
+    <a href="#pricing" class="rounded-lg bg-[#c8f751] px-4 py-2 text-[13px] font-semibold text-[#07090c] transition hover:bg-[#d6ff6b]">Get the app</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="grid-bg">
+  <div class="mx-auto max-w-6xl px-5 pb-10 pt-14 sm:pb-14 sm:pt-24">
+    <div class="inline-flex items-center gap-2 rounded-full border border-[#1d232c] px-3 py-1.5 text-[11px] uppercase tracking-[.14em] text-[#8a94a3]">
+      <span class="h-1.5 w-1.5 rounded-full bg-[#c8f751]"></span> Open source · Apache 2.0 · runs offline
+    </div>
+    <h1 class="mt-6 max-w-3xl text-4xl font-semibold leading-[1.05] tracking-[-.03em] sm:text-6xl">
+      Run 100B-class models on the laptop you <span class="text-[#c8f751]">already own</span>.
+    </h1>
+    <p class="mt-5 max-w-2xl text-[15px] leading-relaxed text-[#8a94a3] sm:text-[17px]">
+      Tierstream is a one-click local inference app built on the Magnitude engine. It splits a model across your GPU, RAM and SSD — so an 8&nbsp;GB MacBook Air can serve models that normally demand a $3,000 graphics card. No cloud, no token bills, nothing leaves your machine.
+    </p>
+    <div class="mt-8 flex flex-wrap items-center gap-3">
+      <a href="#lab" class="rounded-xl bg-[#c8f751] px-5 py-3 text-[14px] font-semibold text-[#07090c] transition hover:bg-[#d6ff6b]">Try the benchmark lab →</a>
+      <a href="#pricing" class="rounded-xl border border-[#1d232c] px-5 py-3 text-[14px] font-semibold text-[#e9edf2] transition hover:border-[#2c3542] hover:bg-[#11151b]">Join the waitlist</a>
+    </div>
+    <div class="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-[12px] text-[#8a94a3]">
+      <span>✓ Apple Silicon · NVIDIA · AMD · Intel · CPU-only</span>
+      <span>✓ One-click connect to Codex, Claude Code, Cline, OpenCode</span>
+      <span>✓ OpenAI-compatible API</span>
+    </div>
+  </div>
+</section>
+
+<!-- LAB -->
+<section id="lab" class="mx-auto max-w-6xl px-5 py-10">
+  <div class="card p-5 sm:p-7">
+    <div class="flex flex-wrap items-start justify-between gap-4">
+      <div>
+        <h2 class="text-xl font-semibold tracking-tight sm:text-2xl">Benchmark lab</h2>
+        <p class="mt-1 text-[13px] text-[#8a94a3]">Pick your machine and a model. It runs automatically — change anything to re-run.</p>
+      </div>
+      <span class="rounded-full border border-[#1d232c] px-2.5 py-1 text-[11px] text-[#8a94a3]">Sample data</span>
+    </div>
+
+    <div class="mt-6 grid gap-5 lg:grid-cols-2">
+      <div>
+        <div class="mb-2 text-[11px] uppercase tracking-[.14em] text-[#8a94a3]">1 · Your machine</div>
+        <div id="hwList" class="grid gap-2 sm:grid-cols-2"></div>
+      </div>
+      <div>
+        <div class="mb-2 text-[11px] uppercase tracking-[.14em] text-[#8a94a3]">2 · Model</div>
+        <div id="modelList" class="grid gap-2 sm:grid-cols-2"></div>
+      </div>
+    </div>
+
+    <!-- tier bar -->
+    <div class="mt-6 rounded-xl border border-[#1d232c] bg-[#0a0d12] p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-[12px] text-[#8a94a3]">
+        <span class="font-medium text-[#e9edf2]">Where the weights live on <span id="tierHwName">…</span></span>
+        <span id="tierTotal" class="mono">…</span>
+      </div>
+      <div id="tierBar" class="mt-3 flex h-3 w-full overflow-hidden rounded-full bg-[#131822]"></div>
+      <div id="tierLegend" class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-[#8a94a3]"></div>
+      <p class="mt-2 text-[11px] text-[#5f6875]">Only the experts a token actually needs are pulled up from disk — weights are never written to.</p>
+    </div>
+
+    <!-- run -->
+    <div class="mt-6 flex flex-wrap items-center gap-3">
+      <button id="runBtn" class="rounded-xl bg-[#c8f751] px-5 py-2.5 text-[13px] font-semibold text-[#07090c] transition hover:bg-[#d6ff6b]">▶ Run benchmark</button>
+      <span id="playbackNote" class="text-[12px] text-[#8a94a3]"></span>
+    </div>
+
+    <!-- comparison -->
+    <div class="mt-6 grid gap-4 lg:grid-cols-2">
+      <!-- Tierstream -->
+      <div class="rounded-xl border border-[#c8f751]/30 bg-[#0d130e] p-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="h-2 w-2 rounded-full bg-[#c8f751]"></span>
+            <span class="text-[13px] font-semibold">Tierstream</span>
+            <span class="text-[10px] text-[#8a94a3]">Sample data</span>
+          </div>
+          <span id="magTps" class="mono text-[12px] text-[#c8f751]">—</span>
+        </div>
+        <div class="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#1a2318]">
+          <div id="magBar" class="bar h-full rounded-full bg-[#c8f751]" style="width:0%"></div>
+        </div>
+        <div id="magOut" class="stream mono mt-3 h-44 overflow-hidden text-[12.5px] leading-relaxed text-[#dfe6ec]"></div>
+        <div id="magMeta" class="mono mt-2 text-[11px] text-[#8a94a3]">idle</div>
+      </div>
+
+      <!-- Baseline -->
+      <div class="rounded-xl border border-[#1d232c] bg-[#0c0f14] p-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="h-2 w-2 rounded-full bg-[#6b7280]"></span>
+            <span class="text-[13px] font-semibold text-[#a8b1bd]">Typical local runtime</span>
+            <span class="text-[10px] text-[#8a94a3]">Sample data</span>
+          </div>
+          <span id="baseTps" class="mono text-[12px] text-[#8a94a3]">—</span>
+        </div>
+        <div class="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#1a1f28]">
+          <div id="baseBar" class="bar h-full rounded-full bg-[#6b7280]" style="width:0%"></div>
+        </div>
+        <div id="baseOut" class="stream mono mt-3 h-44 overflow-hidden text-[12.5px] leading-relaxed text-[#8f98a5]"></div>
+        <div id="baseMeta" class="mono mt-2 text-[11px] text-[#8a94a3]">idle</div>
+      </div>
+    </div>
+
+    <div id="summary" class="mt-4 text-[13px] leading-relaxed text-[#8a94a3]"></div>
+  </div>
+</section>
+
+<!-- USE CASES -->
+<section id="uses" class="mx-auto max-w-6xl px-5 py-14">
+  <h2 class="text-2xl font-semibold tracking-tight sm:text-3xl">Where people actually use it</h2>
+  <p class="mt-2 max-w-xl text-[15px] text-[#8a94a3]">Same laptop. Same workflow. Just a model that doesn't need the cloud.</p>
+
+  <div class="mt-8 grid gap-4 md:grid-cols-3">
+    <div class="card p-6">
+      <div class="text-2xl">🤖</div>
+      <h3 class="mt-4 text-[15px] font-semibold">Your coding agent, fully offline</h3>
+      <p class="mt-2 text-[13px] leading-relaxed text-[#8a94a3]">
+        One click wires Tierstream into Codex, Claude Code, Cline or OpenCode. The agent just sees an OpenAI-compatible endpoint on localhost — your repo never leaves the machine.
+      </p>
+      <div class="mono mt-4 rounded-lg border border-[#1d232c] bg-[#0a0d12] px-3 py-2 text-[11px] text-[#8a94a3]">base_url = http://localhost:8000/v1</div>
+    </div>
+    <div class="card p-6">
+      <div class="text-2xl">🔒</div>
+      <h3 class="mt-4 text-[15px] font-semibold">Ship to regulated teams</h3>
+      <p class="mt-2 text-[13px] leading-relaxed text-[#8a94a3]">
+        Finance and healthcare teams run a 100B-class model on the workstations they already have. No data-residency review, no per-token contract, no egress logs.
+      </p>
+      <div class="mono mt-4 rounded-lg border border-[#1d232c] bg-[#0a0d12] px-3 py-2 text-[11px] text-[#8a94a3]">0 outbound connections</div>
+    </div>
+    <div class="card p-6">
+      <div class="text-2xl">⚡</div>
+      <h3 class="mt-4 text-[15px] font-semibold">Several agents, one machine</h3>
+      <p class="mt-2 text-[13px] leading-relaxed text-[#8a94a3]">
+        Fleeting KV memory and shared prefix caches keep four parallel agent sessions from fighting over VRAM — and shrink automatically when sessions go idle.
+      </p>
+      <div class="mono mt-4 rounded-lg border border-[#1d232c] bg-[#0a0d12] px-3 py-2 text-[11px] text-[#8a94a3]">4 sessions · 1 GPU</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="mx-auto max-w-6xl px-5 pb-16">
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <h2 class="text-2xl font-semibold tracking-tight sm:text-3xl">Pricing</h2>
+      <p class="mt-2 text-[15px] text-[#8a94a3]">The engine is free forever. Paid tiers are just convenience.</p>
+    </div>
+    <span class="rounded-full border border-[#1d232c] px-2.5 py-1 text-[11px] text-[#8a94a3]">Launch pricing · sample</span>
+  </div>
+
+  <div class="mt-8 grid gap-4 md:grid-cols-3">
+    <!-- free -->
+    <div class="card flex flex-col p-6">
+      <div class="text-[12px] uppercase tracking-[.14em] text-[#8a94a3]">Community</div>
+      <div class="mt-3 flex items-baseline gap-1">
+        <span class="text-4xl font-semibold tracking-tight">$0</span>
+        <span class="text-[13px] text-[#8a94a3]">forever</span>
+      </div>
+      <p class="mt-3 text-[13px] leading-relaxed text-[#8a94a3]">The open-source engine, the CLI, and every model you can fit on your disk.</p>
+      <ul class="mt-5 space-y-2 text-[13px] text-[#a8b1bd]">
+        <li>✓ Apache-2.0 engine</li>
+        <li>✓ macOS · Windows · Linux · Docker</li>
+        <li>✓ OpenAI-compatible API</li>
+      </ul>
+      <button data-waitlist="Community" class="mt-6 w-full rounded-xl border border-[#1d232c] px-4 py-2.5 text-[13px] font-semibold text-[#e9edf2] transition hover:border-[#2c3542] hover:bg-[#11151b]">Download</button>
+    </div>
+
+    <!-- pro -->
+    <div class="card relative flex flex-col border-[#c8f751]/40 p-6">
+      <div class="absolute -top-3 left-6 rounded-full bg-[#c8f751] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[.1em] text-[#07090c]">Most popular</div>
+      <div class="text-[12px] uppercase tracking-[.14em] text-[#8a94a3]">Pro</div>
+      <div class="mt-3 flex items-baseline gap-1">
+        <span class="text-4xl font-semibold tracking-tight">$12</span>
+        <span class="text-[13px] text-[#8a94a3]">/ month</span>
+      </div>
+      <p class="mt-3 text-[13px] leading-relaxed text-[#8a94a3]">For the solo dev who wants the model picked and tuned for them.</p>
+      <ul class="mt-5 space-y-2 text-[13px] text-[#a8b1bd]">
+        <li>✓ Curated model library + auto-recommendations</li>
+        <li>✓ Per-chip kernel tuning on download</li>
+        <li>✓ One-click agent connectors</li>
+        <li>✓ Priority builds</li>
+      </ul>
+      <button data-waitlist="Pro" class="mt-6 w-full rounded-xl bg-[#c8f751] px-4 py-2.5 text-[13px] font-semibold text-[#07090c] transition hover:bg-[#d6ff6b]">Join waitlist</button>
+    </div>
+
+    <!-- team -->
+    <div class="card flex flex-col p-6">
+      <div class="text-[12px] uppercase tracking-[.14em] text-[#8a94a3]">Team</div>
+      <div class="mt-3 flex items-baseline gap-1">
+        <span class="text-4xl font-semibold tracking-tight">$29</span>
+        <span class="text-[13px] text-[#8a94a3]">/ seat / month</span>
+      </div>
+      <p class="mt-3 text-[13px] leading-relaxed text-[#8a94a3]">For teams that need a shared, offline model cache across workstations.</p>
+      <ul class="mt-5 space-y-2 text-[13px] text-[#a8b1bd]">
+        <li>✓ Everything in Pro</li>
+        <li>✓ Shared model cache & offline bundles</li>
+        <li>✓ SSO + audit of local model versions</li>
+        <li>✓ Air-gap install image</li>
+      </ul>
+      <button data-waitlist="Team" class="mt-6 w-full rounded-xl border border-[#1d232c] px-4 py-2.5 text-[13px] font-semibold text-[#e9edf2] transition hover:border-[#2c3542] hover:bg-[#11151b]">Talk to us</button>
+    </div>
+  </div>
+
+  <div id="waitlistMsg" class="mt-5 hidden rounded-xl border border-[#c8f751]/30 bg-[#0d130e] px-4 py-3 text-[13px] text-[#c8f751]"></div>
+</section>
+
+<!-- FOOTER -->
+<footer class="border-t border-[#1d232c]">
+  <div class="mx-auto max-w-6xl px-5 py-8">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <div class="flex h-7 w-7 items-center justify-center rounded-md bg-[#c8f751] text-[12px] font-black text-[#07090c]">T</div>
+        <span class="text-[13px] font-semibold">Tierstream</span>
+      </div>
+      <div class="text-[12px] text-[#8a94a3]">
+        <span class="mr-4">Local-first by design.</span>
+        <span>© 2025 · concept</span>
+      </div>
+    </div>
+    <p class="mt-6 text-[12px] leading-relaxed text-[#5f6875]">
+      Concept demo, based on the open-source project <a class="underline decoration-[#2c3542] underline-offset-2 hover:text-[#8a94a3]" href="https://github.com/magnitudedev/magnitude">magnitudedev/magnitude</a> (Apache-2.0), unofficial, all data is sample data
+    </p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------------- demo data ---------------- */
+
+  var HW = [
+    { id: "mba8",    name: "MacBook Air M2",       sub: "8 GB unified · everyday laptop",  vram: 5.6,  ram: 1.6,  ssd: "~3 GB/s" },
+    { id: "mbp18",   name: "MacBook Pro M3 Pro",   sub: "18 GB unified · pro laptop",      vram: 12.6, ram: 2.7,  ssd: "~5 GB/s" },
+    { id: "rtx3060", name: "Desktop · RTX 3060",   sub: "12 GB VRAM + 32 GB RAM",          vram: 12,   ram: 20,   ssd: "~6 GB/s" },
+    { id: "cpu16",   name: "Linux box · CPU only", sub: "16 GB RAM · no GPU at all",       vram: 0,    ram: 13.6, ssd: "~0.5 GB/s" }
+  ];
+
+  var MODELS = [
+    { id: "llama8b",  name: "Llama 3.1 8B",    arch: "Dense", params: "8B",   active: "8B active",    size: 4.9 },
+    { id: "qwen30",   name: "Qwen3 30B-A3B",   arch: "MoE",   params: "30B",  active: "3B active",    size: 17 },
+    { id: "gptoss",   name: "GPT-OSS 120B",    arch: "MoE",   params: "117B", active: "5.1B active",  size: 63 },
+    { id: "mixtral",  name: "Mixtral 8x22B",   arch: "MoE",   params: "141B", active: "39B active",   size: 80 },
+    { id: "qwen235",  name: "Qwen3 235B-A22B", arch: "MoE",   params: "235B", active: "22B active",   size: 120 }
+  ];
+
+  /* mag = tokens/sec on the Magnitude engine, base = tokens/sec on a one-size-fits-all runtime.
+     base: null means the model cannot be loaded at all. Sample data. */
+  var BENCH = {
+    "mba8|llama8b":    { mag: 26,   base: 15 },
+    "mba8|qwen30":     { mag: 17,   base: 2.4 },
+    "mba8|gptoss":     { mag: 9.5,  base: 0.4 },
+    "mba8|mixtral":    { mag: 7.8,  base: 0.2 },
+    "mba8|qwen235":    { mag: 5.4,  base: null },
+
+    "mbp18|llama8b":   { mag: 44,   base: 27 },
+    "mbp18|qwen30":    { mag: 29,   base: 8.5 },
+    "mbp18|gptoss":    { mag: 14,   base: 1.1 },
+    "mbp18|mixtral":   { mag: 11.5, base: 0.6 },
+    "mbp18|qwen235":   { mag: 9,    base: null },
+
+    "rtx3060|llama8b": { mag: 78,   base: 52 },
+    "rtx3060|qwen30":  { mag: 41,   base: 11 },
+    "rtx3060|gptoss":  { mag: 22,   base: 2.6 },
+    "rtx3060|mixtral": { mag: 18,   base: 1.4 },
+    "rtx3060|qwen235": { mag: 14,   base: null },
+
+    "cpu16|llama8b":   { mag: 11,   base: 7 },
+    "cpu16|qwen30":    { mag: 5.5,  base: 1.2 },
+    "cpu16|gptoss":    { mag: 2.6,  base: null },
+    "cpu16|mixtral":   { mag: 1.9,  base: null },
+    "cpu16|qwen235":   { mag: 1.5,  base: null }
+  };
+
+  var ANSWER = [
+    "Only", "the", "experts", "a", "token", "needs", "ever", "leave", "the", "SSD.", "•",
+    "Hot", "experts", "stay", "pinned", "in", "VRAM.", "•",
+    "A", "lookahead", "router", "prefetches", "the", "next", "experts", "during", "the", "current", "token.", "•",
+    "Speculative", "decoding", "hides", "the", "rest."
+  ];
+  var N = ANSWER.length;
+
+  /* ---------------- state ---------------- */
+
+  var sel = { hw: "mba8", model: "gptoss" };
+  var rafId = 0;
+  var R = { magN: 0, baseN: 0, simT: 0, magTps: 0, baseTps: 0, playback: 1, magWallDone: null };
+
+  function findHw(id) {
+    for (var i = 0; i < HW.length; i++) { if (HW[i].id === id) return HW[i]; }
+    return HW[0];
+  }
+  function findModel(id) {
+    for (var i = 0; i < MODELS.length; i++) { if (MODELS[i].id === id) return MODELS[i]; }
+    return MODELS[0];
+  }
+  function joined(tokens) {
+    var s = "";
+    for (var i = 0; i < tokens.length; i++) {
+      var t = tokens[i];
+      if (t === "\n") { s += "\n"; continue; }
+      if (t === "•") {
+        s += (s && s.charAt(s.length - 1) !== "\n" ? " " : "") + "•";
+        continue;
+      }
+      s += (s && s.charAt(s.length - 1) !== "\n" ? " " : "") + t;
+    }
+    return s;
+  }
+
+  /* ---------------- chips ---------------- */
+
+  function renderHwChips() {
+    var html = "";
+    for (var i = 0; i < HW.length; i++) {
+      var h = HW[i];
+      html += '<button type="button" data-hw="' + h.id + '" class="chip ' +
+        (sel.hw === h.id ? "active" : "") +
+        ' rounded-xl px-3.5 py-3 text-left">' +
+        '<div class="text-[13px] font-medium">' + h.name + '</div>' +
+        '<div class="mt-0.5 text-[11px] text-[#8a94a3]">' + h.sub + '</div>' +
+        '</button>';
+    }
+    $("hwList").innerHTML = html;
+  }
+
+  function renderModelChips() {
+    var html = "";
+    for (var i = 0; i < MODELS.length; i++) {
+      var m = MODELS[i];
+      html += '<button type="button" data-model="' + m.id + '" class="chip ' +
+        (sel.model === m.id ? "active" : "") +
+        ' rounded-xl px-3.5 py-3 text-left">' +
+        '<div class="flex items-center justify-between gap-2">' +
+          '<div class="text-[13px] font-medium">' + m.name + '</div>' +
+          '<span class="rounded border border-[#1d232c] px-1.5 py-0.5 text-[10px] text-[#8a94a3]">' + m.arch + '</span>' +
+        '</div>' +
+        '<div class="mt-0.5 text-[11px] text-[#8a94a3]">' + m.params + ' · ' + m.active + ' · ' + m.size + ' GB</div>' +
+        '</button>';
+    }
+    $("modelList").innerHTML = html;
+  }
+
+  /* ---------------- tier bar ---------------- */
+
+  function updateTier() {
+    var hw = findHw(sel.hw);
+    var m = findModel(sel.model);
+
+    var vram = Math.min(m.size, hw.vram);
+    var ram = Math.min(Math.max(0, m.size - vram), hw.ram);
+    var ssd = Math.max(0, m.size - vram - ram);
+
+    $("tierHwName").textContent = hw.name;
+    $("tierTotal").textContent = m.size.toFixed(1) + " GB model · SSD " + hw.ssd;
+
+    var segs = [
+      { v: vram, c: "#c8f751", label: "GPU VRAM" },
+      { v: ram,  c: "#7aa2ff", label: "System RAM" },
+      { v: ssd,  c: "#4b5563", label: "NVMe SSD" }
+    ];
+
+    var barHtml = "";
+    var legHtml = "";
+    for (var i = 0; i < segs.length; i++) {
+      var s = segs[i];
+      if (s.v <= 0.01) continue;
+      var pct = (s.v / m.size) * 100;
+      barHtml += '<div style="width:' + pct.toFixed(2) + '%;background:' + s.c + ';opacity:.88"></div>';
+      legHtml += '<span class="inline-flex items-center gap-1.5">' +
+        '<i class="inline-block h-2 w-2 rounded-sm" style="background:' + s.c + '"></i>' +
+        s.label + ' <b class="font-medium text-[#e9edf2]">' + s.v.toFixed(1) + ' GB</b></span>';
+    }
+    $("tierBar").innerHTML = barHtml;
+    $("tierLegend").innerHTML = legHtml;
+  }
+
+  /* ---------------- benchmark ---------------- */
+
+  function resetPanels(bench, hw, m) {
+    $("magOut").textContent = "";
+    $("baseOut").textContent = "";
+    $("magBar").style.width = "0%";
+    $("baseBar").style.width = "0%";
+    $("magMeta").textContent = "warming up…";
+    $("baseMeta").textContent = bench.base === null ? "failed to load" : "warming up…";
+    $("summary").innerHTML = "";
+    $("magTps").textContent = bench.mag.toFixed(1) + " tok/s";
+    $("magTps").className = "mono text-[12px] text-[#c8f751]";
+    $("magOut").classList.add("caret");
+
+    if (bench.base === null) {
+      $("baseTps").textContent = "out of memory";
+      $("baseTps").className = "mono text-[12px] text-[#f87171]";
+      $("baseBar").style.width = "0%";
+      $("baseOut").innerHTML =
+        '<span style="color:#f87171">Error: cannot allocate model.\n\n' +
+        'Tried to load ' + m.size + ' GB of weights into ' +
+        (hw.vram + hw.ram).toFixed(0) + ' GB of addressable memory.\n' +
+        'The runtime fell back to OS swap, then was killed.</span>';
+      $("baseOut").classList.remove("caret");
+    } else {
+      $("baseTps").textContent = bench.base.toFixed(1) + " tok/s";
+      $("baseTps").className = "mono text-[12px] text-[#8a94a3]";
+      $("baseOut").classList.add("caret");
+    }
+  }
+
+  function finalize() {
+    var bench = BENCH[sel.hw + "|" + sel.model];
+    var m = findModel(sel.model);
+    var magSec = N / bench.mag;
+
+    $("magOut").classList.remove("caret");
+    $("magOut").textContent = joined(ANSWER);
+    $("magBar").style.width = "100%";
+    $("magMeta").textContent = N + " / " + N + " tokens · " + magSec.toFixed(1) + "s · " + bench.mag.toFixed(1) + " tok/s";
+
+    if (bench.base === null) {
+      $("summary").innerHTML =
+        '<span class="font-medium text-[#e9edf2]">Tierstream served ' + m.name + ' on this machine in ' +
+        magSec.toFixed(1) + 's.</span> The typical local runtime could not load the model at all.';
+      return;
+    }
+
+    var baseSec = N / bench.base;
+
+    if (R.baseN >= N) {
+      $("baseOut").classList.remove("caret");
+      $("baseOut").textContent = joined(ANSWER);
+      $("baseBar").style.width = "100%";
+      $("baseMeta").textContent = N + " / " + N + " tokens · " + baseSec.toFixed(1) + "s · " + bench.base.toFixed(1) + " tok/s";
+    } else {
+      $("baseOut").classList.add("caret");
+      $("baseMeta").textContent = "still generating · " + R.baseN + " / " + N + " tokens · " + R.simT.toFixed(0) + "s elapsed";
+    }
+
+    var speedup = bench.mag / bench.base;
+    $("summary").innerHTML =
+      '<span class="font-medium text-[#e9edf2]">Tierstream: ' + magSec.toFixed(1) + 's</span> for ' + N +
+      ' tokens · typical runtime: ' + baseSec.toFixed(0) + 's — about <span class="font-medium text-[#c8f751]">' +
+      speedup.toFixed(1) + '× faster</span> on the same machine, same model.';
+  }
+
+  function runBench() {
+    cancelAnimationFrame(rafId);
+
+    var bench = BENCH[sel.hw + "|" + sel.model];
+    if (!bench) bench = { mag: 10, base: 2 };
+    var hw = findHw(sel.hw);
+    var m = findModel(sel.model);
+
+    resetPanels(bench, hw, m);
+
+    var naturalMag = N / bench.mag;
+    var playback = Math.min(12, Math.max(1, naturalMag / 3));
+    R = { magN: 0, baseN: 0, simT: 0, magTps: bench.mag, baseTps: bench.base, playback: playback, magWallDone: null };
+
+    $("playbackNote").textContent = playback > 1.4
+      ? "Playback " + playback.toFixed(1) + "× — slow runs are sped up so you don't wait"
+      : "";
+
+    var startTs = null;
+    var maxWall = 15;
+
+    function frame(ts) {
+      if (startTs === null) startTs = ts;
+      var wall = (ts - startTs) / 1000;
+      var simT = wall * playback;
+
+      var magN = Math.min(N, Math.floor(simT * bench.mag));
+      R.magN = magN;
+      R.simT = simT;
+
+      $("magOut").textContent = joined(ANSWER.slice(0, magN));
+      $("magBar").style.width = ((magN / N) * 100).toFixed(1) + "%";
+      $("magMeta").textContent = magN + " / " + N + " tokens · " + simT.toFixed(1) + "s";
+
+      if (bench.base !== null) {
+        var baseN = Math.min(N, Math.floor(simT * bench.base));
+        R.baseN = baseN;
+        $("baseOut").textContent = joined(ANSWER.slice(0, baseN));
+        $("baseBar").style.width = ((baseN / N) * 100).toFixed(1) + "%";
+        $("baseMeta").textContent = baseN + " / " + N + " tokens · " + simT.toFixed(1) + "s";
+      }
+
+      if (magN >= N && R.magWallDone === null) R.magWallDone = wall;
+
+      var baseDone = bench.base === null || R.baseN >= N;
+      var stop = false;
+      if (R.magWallDone !== null) {
+        var since = wall - R.magWallDone;
+        stop = baseDone ? since > 0.4 : since > 4.0;
+      }
+      if (wall > maxWall) stop = true;
+
+      if (stop) { finalize(); return; }
+      rafId = requestAnimationFrame(frame);
+    }
+
+    rafId = requestAnimationFrame(frame);
+  }
+
+  /* ---------------- events ---------------- */
+
+  $("hwList").addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-hw]");
+    if (!btn) return;
+    sel.hw = btn.getAttribute("data-hw");
+    renderHwChips();
+    updateTier();
+    runBench();
+  });
+
+  $("modelList").addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-model]");
+    if (!btn) return;
+    sel.model = btn.getAttribute("data-model");
+    renderModelChips();
+    updateTier();
+    runBench();
+  });
+
+  $("runBtn").addEventListener("click", function () { runBench(); });
+
+  var waitlistButtons = document.querySelectorAll("[data-waitlist]");
+  for (var i = 0; i < waitlistButtons.length; i++) {
+    waitlistButtons[i].addEventListener("click", function (e) {
+      var tier = e.currentTarget.getAttribute("data-waitlist");
+      var box = $("waitlistMsg");
+      box.textContent = "✓ Thanks — you're on the " + tier + " list. (Demo only: nothing was sent or stored.)";
+      box.classList.remove("hidden");
+    });
+  }
+
+  /* ---------------- init ---------------- */
+
+  renderHwChips();
+  renderModelChips();
+  updateTier();
+  setTimeout(runBench, 450);
+})();
+</script>
+</body>
+</html>

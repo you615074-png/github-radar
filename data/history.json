@@ -281,6 +281,12 @@
    "full_name": "mxhm11cr/WSM",
    "category": "开发者工具",
    "final": 7.58
+  },
+  {
+   "date": "2026-12-07",
+   "full_name": "magnitudedev/magnitude",
+   "category": "AI基础设施",
+   "final": 7.42
   }
  ],
  "top": {
@@ -288,9 +294,7 @@
   "cloudflare/security-audit-skill": "2026-11-07",
   "tangency-labs/solidcraft": "2026-11-07",
   "rddmwmddr/android-ad-cleaner": "2026-11-11",
-  "seedds/nxnative": "2026-11-06",
   "Jakeschincariol/day-trader-skill": "2026-11-14",
-  "pbakaus/impeccable": "2026-11-06",
   "obra/superpowers": "2026-11-30",
   "ly05010419/MacNativeGames": "2026-11-07",
   "heydamir/unslop": "2026-11-24",
@@ -300,8 +304,6 @@
   "LNPANDY/NX2Apple": "2026-11-09",
   "pingdotgg/t3code": "2026-11-09",
   "Donchitos/Claude-Code-Game-Studios": "2026-11-12",
-  "JuneYaooo/rea-video": "2026-11-06",
-  "D4Vinci/Scrapling": "2026-11-06",
   "Verlintas/NOIR": "2026-11-14",
   "caru-ini/stack-diagram": "2026-11-07",
   "livliv-dev/player": "2026-11-07",
@@ -412,7 +414,12 @@
   "mxhm11cr/WSM": "2026-12-06",
   "unslothai/unsloth": "2026-12-06",
   "ArnasDon/wacrm": "2026-12-06",
-  "atomsprout/vphone-windows": "2026-12-06"
+  "atomsprout/vphone-windows": "2026-12-06",
+  "magnitudedev/magnitude": "2026-12-07",
+  "tt-a1i/archify": "2026-12-07",
+  "HKUDS/Game-Anything": "2026-12-07",
+  "wrong-nebula/sculta": "2026-12-07",
+  "zheznanohana/nekodrop": "2026-12-07"
  },
  "scores": {
   "meta/astryx": {
@@ -752,185 +759,36 @@
    }
   },
   "huami1314/GestaltX": {
-   "date": "2026-11-29",
+   "date": "2026-12-07",
    "v": 3,
    "eval": {
     "category": "其他",
-    "one_liner": "在 iPhone 上改系统隐藏开关，试图开启苹果 AI 等功能",
-    "one_liner_en": "Edit hidden iPhone system settings to unlock Apple Intelligence and more",
-    "target_user": "想尝鲜苹果 AI、所在地区未开放功能的全球 iPhone 极客用户",
+    "one_liner": "在 iPhone 上改系统隐藏开关，解锁灵动岛、Apple Intelligence 等被锁功能",
+    "one_liner_en": "Edit hidden iPhone system flags to unlock features Apple region-locks.",
+    "target_user": "喜欢折腾 iPhone、想在美国以外抢先启用 Apple Intelligence 的极客用户；以及做 iOS 越狱/侧载内容的自媒体",
     "scores": {
      "topicality": 8,
      "accessibility": 7,
      "wow": 8,
      "pain": 6,
-     "packaging_room": 5,
+     "packaging_room": 6,
      "monetization": 4,
      "license_safety": 4,
-     "demoability": 5
+     "demoability": 3
     },
-    "product_idea": "做成一键检测设备能否开启苹果 AI 的向导型 App，带风险提示和还原",
-    "demo_idea": "网页模拟 iPhone 设置界面，点一下切到美国区，AI 开关亮起",
+    "product_idea": "做成一键检测「你的 iPhone 还能解锁哪些隐藏功能」的引导式工具，含安全备份与回滚",
+    "demo_idea": "网页模拟 iPhone 设置界面，点一下把灰色开关点亮，展示前后对比",
     "attack_tool": false,
     "red_flags": [
-     "依赖系统漏洞 worse_query，苹果随时封堵，iOS 版本受限",
-     "修改系统文件可能导致 Face ID、听写损坏，有变砖风险",
-     "GPL-3.0 传染性许可证，商业闭源受限",
-     "苹果商店政策禁止此类工具，只能侧载分发，收款难",
-     "涉及绕过苹果区域限制，存在法律与账号风险"
+     "依赖 iOS 27 未公开漏洞接口，随时可能被苹果封堵，产品生命周期极短",
+     "本质是绕过苹果的地区/功能限制，违反 Apple 服务条款，App Store 无法上架，只能侧载分发",
+     "需要签名证书和 provisioning profile，普通用户门槛高",
+     "触碰 Apple Intelligence 区域限制，存在法律与服务条款灰区",
+     "GPL-3.0：商用闭源分支受限",
+     "README 坦承改硬件标识会弄坏 Face ID 和听写，有用户设备损坏风险",
+     "开发者仅活跃 28 天、无主页，可信度待验证"
     ],
-    "reason": "话题性和惊喜感强、增长快，但依赖漏洞、分发受限、收费难，适合做内容不适合做产品。"
-   }
-  },
-  "obsidianmd/obsidian-skills": {
-   "date": "2026-11-29",
-   "v": 3,
-   "eval": {
-    "category": "AI应用",
-    "one_liner": "让 AI 助手学会读写 Obsidian 笔记和画布",
-    "one_liner_en": "Teach AI agents to read and write Obsidian notes, bases, and canvases.",
-    "target_user": "重度使用 Obsidian + Claude Code/ChatGPT 的知识工作者、开发者、研究者",
-    "scores": {
-     "topicality": 9,
-     "accessibility": 8,
-     "wow": 7,
-     "pain": 7,
-     "packaging_room": 2,
-     "monetization": 3,
-     "license_safety": 10,
-     "demoability": 7
-    },
-    "product_idea": "不适合再包装：官方已做成插件，最多做第三方模板市场或托管同步层",
-    "demo_idea": "网页里让 AI 读取一份笔记库，自动生成带双链、画布和 Base 表格的笔记",
-    "attack_tool": false,
-    "red_flags": [
-     "Obsidian 官方仓库，属于大厂官方 SDK/插件，个人很难在其上做出差异化产品",
-     "核心价值是 agent skill 配置包，本身不是独立产品",
-     "官方已覆盖 Claude、ChatGPT、Cursor 等主要渠道，商业化空间几乎为零",
-     "Shell 为主的技能清单，技术含量低，易被复制"
-    ],
-    "reason": "话题度和传播性极强，官方出品易懂，但本质是官方技能包，包装和收费空间极小，更适合做内容而非产品。"
-   }
-  },
-  "HKUDS/CLI-Anything": {
-   "date": "2026-11-29",
-   "v": 3,
-   "eval": {
-    "category": "开发者工具",
-    "one_liner": "给任意软件套一层命令行，让 AI Agent 能直接操作它",
-    "one_liner_en": "Turn any software into a command line so AI agents can operate it",
-    "target_user": "使用 Claude Code、Cursor 等 Agent 做自动化的美国独立开发者、AI 工程师和自动化团队",
-    "scores": {
-     "topicality": 9,
-     "accessibility": 6,
-     "wow": 8,
-     "pain": 7,
-     "packaging_room": 5,
-     "monetization": 4,
-     "license_safety": 10,
-     "demoability": 7
-    },
-    "product_idea": "托管式 CLI 注册中心，一键为常用软件生成并托管 Agent 可调用的命令行接口",
-    "demo_idea": "网页里让 Agent 说一句话，实时调用生成的 CLI 在浏览器中生成 3D 模型或表格",
-    "attack_tool": false,
-    "red_flags": [
-     "由港大数据实验室主导、6.8 万星的社区型基建项目，个人难以在其上做出差异化",
-     "本质是 registry + 工具生成，社区 PR 驱动，产品化壁垒低",
-     "定位偏基础设施，付费意愿弱，商业化路径不清晰",
-     "依赖多个 Agent 生态（Cursor/Claude Code），平台规则变动风险"
-    ],
-    "reason": "话题热度极高、演示效果好，但属于大厂式社区基建，包装与变现空间有限，更适合做内容而非产品。"
-   }
-  },
-  "Tracer-Cloud/opensre": {
-   "date": "2026-11-29",
-   "v": 3,
-   "eval": {
-    "category": "运维部署",
-    "one_liner": "自动排查 CI 构建失败原因并给出修复方案的命令行助手",
-    "one_liner_en": "An open-source CLI agent that investigates failed CI runs and proposes fixes.",
-    "target_user": "美国/全球的中小型工程团队与平台/SRE 团队负责人（10-200 人研发），尤其是被 CI 红灯和告警疲劳困扰的 DevOps 工程师",
-    "scores": {
-     "topicality": 8,
-     "accessibility": 6,
-     "wow": 7,
-     "pain": 7,
-     "packaging_room": 6,
-     "monetization": 7,
-     "license_safety": 9,
-     "demoability": 5
-    },
-    "product_idea": "托管版 CI 可靠性看板：接入 GitHub/GitLab，自动归因失败原因、生成修复 PR、统计浪费时间成本",
-    "demo_idea": "网页模拟一次失败流水线，点一下展示日志归因、根因高亮和自动生成的修复 diff",
-    "attack_tool": false,
-    "red_flags": [
-     "公开 Alpha，API 与集成仍在变动，稳定性不足",
-     "需登录账号并首次启动激活托管模型，与'完全自托管'定位有张力",
-     "依赖 Datadog/Grafana/Slack 等第三方集成，演示难以脱离真实环境",
-     "大厂（GitHub Copilot、Datadog、Greptile 等）正在切入此赛道，差异化空间受压"
-    ],
-    "reason": "痛点真实、增长快、许可证宽松，但偏开发者工具、演示门槛高，需靠托管服务和团队版订阅才能变现。"
-   }
-  },
-  "xikhar/papercraft": {
-   "date": "2026-11-29",
-   "v": 3,
-   "eval": {
-    "category": "多媒体创作",
-    "one_liner": "让 AI 做出一折就立起来的纸艺 3D 场景和动画",
-    "one_liner_en": "Give your AI agent a handcrafted pop-up paper style for scenes, games, and videos",
-    "target_user": "做短视频/广告素材的创作者、独立游戏美术、品牌营销团队",
-    "scores": {
-     "topicality": 8,
-     "accessibility": 8,
-     "wow": 9,
-     "pain": 5,
-     "packaging_room": 7,
-     "monetization": 5,
-     "license_safety": 9,
-     "demoability": 8
-    },
-    "product_idea": "纸艺风格网页生成器：上传参考图，一键产出可交互的立体纸艺落地页和竖版视频",
-    "demo_idea": "网页左边输入一句提示词，右边 30 秒内折起一个可旋转的纸艺小镇并播放动画",
-    "attack_tool": false,
-    "red_flags": [
-     "本质是 Agent Skill/提示词+代码库，不是独立产品，用户需自备支持 Agent Skills 的 AI 工具",
-     "README 自述核心是方法与经验数字，壁垒偏弱，易被复制",
-     "目标用户是已有 AI 编码助手的开发者，普通消费者无法直接用",
-     "风格单一，长期复购和留存存疑"
-    ],
-    "reason": "视觉惊喜强、话题性好，但更像风格方法论而非产品；包装成生成器有机会，商业化路径不清晰。"
-   }
-  },
-  "WhiteBr1ck/agy-powertools": {
-   "date": "2026-11-29",
-   "v": 3,
-   "eval": {
-    "category": "开发者工具",
-    "one_liner": "给谷歌 Antigravity 编程助手加界面汉化和用量统计的增强插件",
-    "one_liner_en": "An enhancement plugin for Google Antigravity that adds localization, token usage dashboards, and UI tweaks",
-    "target_user": "使用 Antigravity 2.0 的重度开发者，尤其是非英语母语者和需要监控 Token、缓存用量的团队",
-    "scores": {
-     "topicality": 7,
-     "accessibility": 6,
-     "wow": 5,
-     "pain": 5,
-     "packaging_room": 6,
-     "monetization": 3,
-     "license_safety": 10,
-     "demoability": 4
-    },
-    "product_idea": "做成一键安装的订阅制插件商店，提供用量看板与多设备同步的高级版",
-    "demo_idea": "网页录屏展示 Token 用量热力图、缓存异常标红和双环额度实时更新",
-    "attack_tool": false,
-    "red_flags": [
-     "强依赖第三方客户端 Antigravity 的调试接口与内部数据结构，客户端一更新就可能失效",
-     "核心卖点是汉化，对美国/全球英文市场吸引力低",
-     "用量监控属付费客户端自带功能的延伸，付费意愿弱",
-     "多账号自动切号、免 TUN 代理可能触及服务条款风险",
-     "需要本地调试端口重启客户端，安装门槛与信任成本高"
-    ],
-    "reason": "增长快但天花板低：依托第三方 IDE 的寄生式插件，汉化对美国市场无卖点，商业化路径弱，做内容可以、做产品风险高。"
+    "reason": "话题性和惊艳感很强，适合做内容爆款；但绕过苹果限制、依赖漏洞、无法上架、难以正当收费，产品化空间有限。"
    }
   },
   "umbra527/windows-multi-store-game-launcher": {
@@ -4443,6 +4301,463 @@
      "AGX 平台与 GameHub 尚在早期，社区和内容生态未验证"
     ],
     "reason": "概念讨喜、MIT 许可干净、演示直观，但产品化弱、变现路径不清晰，且项目过新；更适合做内容选题而非立刻创业。"
+   }
+  },
+  "wrong-nebula/sculta": {
+   "date": "2026-12-07",
+   "v": 3,
+   "eval": {
+    "category": "AI基础设施",
+    "one_liner": "给 AI 用的超小型 3D 建模引擎，一句话生成模型和图纸",
+    "one_liner_en": "A tiny 3D modeling engine that lets AI agents build CAD models from text",
+    "target_user": "做 AI agent / CAD 自动化的开发者与小团队、3D 打印爱好者、需要自动出图的工程师",
+    "scores": {
+     "topicality": 8,
+     "accessibility": 5,
+     "wow": 7,
+     "pain": 6,
+     "packaging_room": 7,
+     "monetization": 5,
+     "license_safety": 4,
+     "demoability": 7
+    },
+    "product_idea": "托管版 Sculta 云服务：网页输入自然语言，直接产出 GLB、STL 和带尺寸的工程图，并提供 API。",
+    "demo_idea": "网页左侧输入一句建模指令，右侧 3 秒内渲染出四视角预览图、可下载的 GLB 和带尺寸的 SVG 图纸。",
+    "attack_tool": false,
+    "red_flags": [
+     "GPL-3.0 许可证：如果要把产品做成商业闭源 SaaS，需要仔细评估合规问题，或者考虑通过 API 隔离来规避",
+     "项目只有 5 天，却已有 1.2 万 star，增长异常，需要警惕刷星或炒作",
+     "定位是给 AI agent 用的基础设施，终端用户不会直接付费，商业化需要先搭建一层产品",
+     "3D 和 CAD 属于专业领域，普通用户不容易理解，也不容易产生 wow 效果"
+    ],
+    "reason": "这是面向 AI agent 的基础设施，技术很扎实、可演示性也好，但 GPL 许可证和纯工具定位压缩了商业化空间，更适合先做内容吸引关注，产品化还需要再加一层。"
+   }
+  },
+  "tt-a1i/archify": {
+   "date": "2026-12-07",
+   "v": 3,
+   "eval": {
+    "category": "AI应用",
+    "one_liner": "把你的想法或代码库变成可交互的图表和一页纸答案",
+    "one_liner_en": "Turn any idea or codebase into an interactive diagram or one-page answer",
+    "target_user": "全球使用 Claude Code、Cursor 的开发者与产品经理；需要向非技术团队解释架构、复盘 PR 的工程团队",
+    "scores": {
+     "topicality": 8,
+     "accessibility": 8,
+     "wow": 7,
+     "pain": 7,
+     "packaging_room": 7,
+     "monetization": 6,
+     "license_safety": 9,
+     "demoability": 9
+    },
+    "product_idea": "做成网页版一键生成交互架构图与 PR 讲解视频的服务，提供模板库、团队分享与导出订阅",
+    "demo_idea": "输入一句系统描述，30 秒内生成可点击的交互架构图和附带讲解视频，并切换主题风格",
+    "attack_tool": false,
+    "red_flags": [
+     "仓库星标数与创建时间严重不符（236 天 10.5 万星），数据可疑",
+     "依赖各类 AI 编程 Agent 生态，官方线上服务由第三方运营，产品边界模糊",
+     "核心功能是调用外部 LLM 生成 HTML，几乎无技术壁垒，易被同质化",
+     "需注意生成内容版权与代码库隐私（企业代码上传风险）"
+    ],
+    "reason": "传播性强、演示效果直观，Apache 许可安全，但技术门槛低、商业化偏订阅制，需靠体验与模板差异化。"
+   }
+  },
+  "ibelick/skills": {
+   "date": "2026-12-07",
+   "v": 3,
+   "eval": {
+    "category": "AI应用",
+    "one_liner": "让 AI 编码助手学会做设计的技能包",
+    "one_liner_en": "A skill pack that teaches AI coding agents to do UI design",
+    "target_user": "使用 Claude Code / Cursor 的独立开发者、前端工程师和小型产品团队",
+    "scores": {
+     "topicality": 9,
+     "accessibility": 7,
+     "wow": 7,
+     "pain": 6,
+     "packaging_room": 6,
+     "monetization": 5,
+     "license_safety": 10,
+     "demoability": 7
+    },
+    "product_idea": "做成可视化技能商店和订阅服务，一键安装、预览效果并管理版本",
+    "demo_idea": "同一张截图分别用原生 agent 和技能包处理，实时对比 UI 输出质量",
+    "attack_tool": false,
+    "red_flags": [
+     "项目本质是 Markdown 提示词集合，无代码护城河，极易被复制",
+     "依赖第三方 skills CLI 和 agent 生态，平台规则一变就受影响",
+     "7 天 2.4k star 增速异常，热度可能虚高",
+     "单一作者个人品牌项目，长期维护不确定"
+    ],
+    "reason": "踩中 agent 技能生态风口，传播性强；但内容为提示词、壁垒低，付费意愿待验证，适合做内容起量再探索订阅。"
+   }
+  },
+  "zheznanohana/nekodrop": {
+   "date": "2026-12-07",
+   "v": 3,
+   "eval": {
+    "category": "效率工具",
+    "one_liner": "让 Windows 笔记本自带的无线网卡直接和 iPhone 隔空投送互传文件，不用买硬件也不用装 Mac",
+    "one_liner_en": "AirDrop on Windows using your laptop's built-in Wi-Fi card — no dongle, no Mac, no VM.",
+    "target_user": "拥有 iPhone/iPad 的 Windows 用户：设计师、摄影师、跨平台办公人群，以及需要向苹果设备传大文件的开发者",
+    "scores": {
+     "topicality": 9,
+     "accessibility": 9,
+     "wow": 5,
+     "pain": 8,
+     "packaging_room": 4,
+     "monetization": 5,
+     "license_safety": 4,
+     "demoability": 7
+    },
+    "product_idea": "做成一键安装的 Windows 桌面 App，负责 AirDrop 与 Quick Share 收发，并免费提供基础版，专业版按年订阅收费",
+    "demo_idea": "网页播放实机录屏：iPhone 隔空投送列表出现 Windows 电脑名，拖动 800MB 视频 16 秒传完，全程 Wi-Fi 在线",
+    "attack_tool": false,
+    "red_flags": [
+     "采用 GPL-2.0，闭源商业分发受限，二次开发必须开源",
+     "依赖逆向 AWDL 协议，苹果固件或系统更新可能随时封堵，持续维护成本高",
+     "需要用户态驱动代理并接管无线网卡，存在 BSOD 与网卡兼容风险，客服负担重",
+     "README 自述存在仿冒官网投毒包，品牌与分发安全存疑",
+     "目标群体偏技术宅，普通用户付费意愿有限"
+    ],
+    "reason": "痛点是真实的跨生态痛点，传播与演示价值高；但 GPL 协议、驱动易碎性和苹果协议风险严重压缩商业化空间，更适合做内容爆款，而非稳定 SaaS。"
+   }
+  },
+  "larpcity/larp": {
+   "date": "2026-12-07",
+   "v": 3,
+   "eval": {
+    "category": "其他",
+    "one_liner": "把 Xbox 独占游戏搬到 Windows 上跑的兼容层，需自备游戏文件",
+    "one_liner_en": "A compatibility layer that runs an Xbox Series game natively on Windows from files you own.",
+    "target_user": "拥有 PC 但想玩该 Xbox 独占游戏的美国/全球硬核玩家、模拟器社区爱好者",
+    "scores": {
+     "topicality": 8,
+     "accessibility": 5,
+     "wow": 8,
+     "pain": 6,
+     "packaging_room": 4,
+     "monetization": 2,
+     "license_safety": 4,
+     "demoability": 3
+    },
+    "product_idea": "做成一键安装的可视化启动器+配置向导，自动检测显卡并推荐预设，附带存档迁移",
+    "demo_idea": "网页放一段同款游戏在 Windows 上跑起来的实机帧率对比视频和配置向导截图",
+    "attack_tool": false,
+    "red_flags": [
+     "本质是主机独占游戏的兼容层，需用户自备游戏文件，极易被认定为规避 DRM/版权侵权，DMCA 风险高",
+     "GPL-3.0 传染性强，商业闭源包装受限",
+     "依赖特定游戏的资源格式和主机固件知识，法律上灰色地带，难以公开售卖",
+     "项目两天内暴涨 9000 星，社区热度可能来自盗版讨论，商业化会引来法务",
+     "README 全是技术配置步骤，普通用户门槛极高"
+    ],
+    "reason": "话题性和 wow 很强，但法律风险极高、几乎无法合法变现，只适合做内容不适合做产品"
+   }
+  },
+  "magnitudedev/magnitude": {
+   "date": "2026-12-07",
+   "v": 3,
+   "eval": {
+    "category": "AI基础设施",
+    "one_liner": "让普通Mac和PC也能跑大模型的本地推理引擎",
+    "one_liner_en": "Run large open models locally on everyday Macs and PCs.",
+    "target_user": "想要本地私有 AI、又不想买大显存 GPU 的开发者和隐私敏感团队",
+    "scores": {
+     "topicality": 9,
+     "accessibility": 7,
+     "wow": 8,
+     "pain": 8,
+     "packaging_room": 5,
+     "monetization": 5,
+     "license_safety": 9,
+     "demoability": 7
+    },
+    "product_idea": "一键安装的本地推理客户端，自动推荐能跑的模型并接入常用AI编程代理",
+    "demo_idea": "网页对比同一台8GB Mac上跑70B级MoE模型，Magnitude出词流畅而Ollama卡顿",
+    "attack_tool": false,
+    "red_flags": [
+     "已是成熟商业级项目，自带安装器和官网，包装空间有限",
+     "依赖各模型家族的定制kernel，维护成本高",
+     "竞品Ollama/LM Studio/llama.cpp免费且用户习惯牢固",
+     "硬件性能强绑定，用户机器差异大难保证体验"
+    ],
+    "reason": "话题性强、痛点真实、许可证干净，但项目已高度产品化，个人难以在其上做出差异化，更适合做内容而非再包装。"
+   }
+  },
+  "MiniMax-AI/MFlashKV": {
+   "date": "2026-12-07",
+   "v": 3,
+   "eval": {
+    "category": "AI基础设施",
+    "one_liner": "让显卡绕过CPU直接读写NVMe固态硬盘的底层加速库",
+    "one_liner_en": "Lets GPU kernels read and write NVMe SSD blocks directly, bypassing the CPU.",
+    "target_user": "AI 推理与训练集群的底层基础设施工程师、存储与 GPU 互联团队（美国/全球的超大模型公司、云厂商）",
+    "scores": {
+     "topicality": 7,
+     "accessibility": 2,
+     "wow": 6,
+     "pain": 6,
+     "packaging_room": 3,
+     "monetization": 3,
+     "license_safety": 10,
+     "demoability": 2
+    },
+    "product_idea": "做成托管式 KV 缓存卸载服务，让推理集群把缓存直接放到远端 NVMe，而不用改用专有硬件",
+    "demo_idea": "一台机器演示 GPU 内核直接读取 SSD 数据块，并与经过 CPU 的传统路径做延迟对比",
+    "attack_tool": false,
+    "red_flags": [
+     "这是论文配套的底层研究代码，需要特定的 Hopper、Ascend 硬件，DOCA、RoCEv2 和内核模块，安装门槛极高",
+     "直接接管 NVMe 控制器，并绕过文件系统直接写裸盘，误操作会毁掉文件系统",
+     "属于 AI 基础设施和大厂关注的方向，普通开发者很难做出差异化产品",
+     "两天内涨 1300+ star，很可能是论文热度带来的短期关注"
+    ],
+    "reason": "这是优秀的底层研究项目，但依赖特定硬件和内核模块，几乎无法包装给普通用户，做内容只能讲概念，做产品只对大厂存储团队有意义。"
+   }
+  },
+  "BitterSecurity/Decepticon": {
+   "date": "2026-12-07",
+   "v": 3,
+   "eval": {
+    "category": "安全",
+    "one_liner": "能自动攻击你自己系统的AI红队特工",
+    "one_liner_en": "An autonomous AI red-team agent that hacks your own systems",
+    "target_user": "美国/全球的中小企业安全团队、渗透测试顾问、做授权红队演练的DevSecOps工程师",
+    "scores": {
+     "topicality": 9,
+     "accessibility": 6,
+     "wow": 8,
+     "pain": 7,
+     "packaging_room": 8,
+     "monetization": 7,
+     "license_safety": 9,
+     "demoability": 4
+    },
+    "product_idea": "带授权校验和审计日志的托管式AI渗透测试SaaS，按次出报告",
+    "demo_idea": "用模拟靶场的界面演示：AI自主找到漏洞，并实时显示攻击链图",
+    "attack_tool": false,
+    "red_flags": [
+     "自主漏洞利用框架的双用途风险高，托管SaaS要严格做授权校验，否则可能被滥用，并引发法律责任",
+     "依赖Docker Compose和本地LLM代理，部署较重，不好做纯前端demo",
+     "项目正在用Rust重写，还计划推桌面App，开源版可能被官方商业版挤压，包装空间会缩水",
+     "安全工具做产品要承担职业责任和合规压力，客户会审查资质"
+    ],
+    "reason": "热度高、场景真、Apache许可友好；但演示难、合规和滥用风险重，适合做内容，产品化要走授权管控路线"
+   }
+  },
+  "nvdriver/nvdriver-windows": {
+   "date": "2026-12-07",
+   "v": 3,
+   "eval": {
+    "category": "开发者工具",
+    "one_liner": "用 Rust 从零重写的开源 NVIDIA Windows 显卡驱动",
+    "one_liner_en": "A clean-room, open-source NVIDIA Windows GPU driver written entirely in Rust",
+    "target_user": "Windows 上的 AI 开发者与爱好者、想绕过 NVENC/ReBAR 限制的玩家、开源驱动贡献者",
+    "scores": {
+     "topicality": 9,
+     "accessibility": 7,
+     "wow": 9,
+     "pain": 4,
+     "packaging_room": 4,
+     "monetization": 2,
+     "license_safety": 2,
+     "demoability": 3
+    },
+    "product_idea": "把驱动做成 Windows 上的 AI 算力解锁工具，可一键切换开源驱动以释放 NVENC 与显存限制",
+    "demo_idea": "网页并排展示官方驱动与开源驱动在 llama.cpp 上的吞吐对比，用模拟数据与实机录屏结合展示",
+    "attack_tool": false,
+    "red_flags": [
+     "项目处于早期架构规划阶段，连安装都还不能安装，更谈不上日常使用",
+     "NVIDIA 驱动属于内核态，签名和 WDDM 认证门槛极高，个人几乎无法交付稳定产品",
+     "License 为 NOASSERTION，条款不明，可能限制商用",
+     "涉及 CUDA 与 NVIDIA 专有固件/GSP 逆向，法律与版权风险高",
+     "项目仅创建 4 天，Star 数暴增很可疑，可能存在刷星或炒作成分"
+    ],
+    "reason": "话题性与惊喜感都很强，但项目远未可用，而且受内核签名、专有固件与法律限制，几乎没有可包装成产品的空间。"
+   }
+  },
+  "liebridunin1973/meshmuse": {
+   "date": "2026-12-07",
+   "v": 3,
+   "eval": {
+    "category": "AI应用",
+    "one_liner": "在 Blender 里用一句话让 AI 帮你搭场景、调材质、打灯光",
+    "one_liner_en": "Chat with AI inside Blender to build objects, materials and lights step by step.",
+    "target_user": "全球英文市场的 3D 艺术家、独立游戏开发者、技术美术和 Blender 初学者",
+    "scores": {
+     "topicality": 8,
+     "accessibility": 7,
+     "wow": 7,
+     "pain": 6,
+     "packaging_room": 6,
+     "monetization": 5,
+     "license_safety": 10,
+     "demoability": 7
+    },
+    "product_idea": "做成托管版 Blender 插件加云端模型额度，免配置一键用，按订阅收费",
+    "demo_idea": "网页里放一段屏录：一句话指令实时生成带灯光的小场景，同时展示 checkpoints 回滚",
+    "attack_tool": false,
+    "red_flags": [
+     "当前 release 仅支持 Windows x64 和 Blender 4.2+，跨平台覆盖有限",
+     "核心依赖用户自备模型或云 API key，体验门槛高",
+     "创建仅 1 天、star 增长异常，项目成熟度和可信度待验证",
+     "Blender 官方和多家 AI 3D 插件已在竞争，差异化空间有限"
+    ],
+    "reason": "场景演示性强、MIT 许可友好，但依赖自带模型、平台受限、商业化路径需靠托管额度拉开差距。"
+   }
+  },
+  "jesdga95/basalt": {
+   "date": "2026-12-07",
+   "v": 3,
+   "eval": {
+    "category": "AI基础设施",
+    "one_liner": "让普通显卡也能跑大模型的本地推理引擎",
+    "one_liner_en": "Run large open models locally on your own NVIDIA GPU instead of paying the cloud",
+    "target_user": "美国/全球拥有 RTX 50 系或 DGX Spark 的 AI 开发者、独立黑客、想省 API 费用的 AI 小团队",
+    "scores": {
+     "topicality": 8,
+     "accessibility": 6,
+     "wow": 7,
+     "pain": 7,
+     "packaging_room": 6,
+     "monetization": 5,
+     "license_safety": 10,
+     "demoability": 5
+    },
+    "product_idea": "打包成带图形界面的本地 ChatGPT，一键下载模型、双击启动，自动管理显存与内存",
+    "demo_idea": "网页模拟终端：选模型、点启动、看 tokens/s 实时跑分对比云端 API 成本",
+    "attack_tool": false,
+    "red_flags": [
+     "需要 Blackwell(GPU 12.0)+CUDA13+源码编译，普通用户门槛极高",
+     "模型体积巨大，下载与运行依赖大显存，核心价值难以在纯网页 30 秒演示",
+     "与 ollama/llama.cpp/LM Studio 等英文市场成熟竞品直接竞争",
+     "作者靠捐赠维生，缺乏商业实体信号，且模型名疑为虚构，需核实真实性"
+    ],
+    "reason": "本地推理是当下热点且痛点真实，MIT 许可友好；但硬件门槛高、竞品强大，包装与变现空间有限，更适合做内容而非直接创业。"
+   }
+  },
+  "sai2fast/zword": {
+   "date": "2026-12-07",
+   "v": 3,
+   "eval": {
+    "category": "安全",
+    "one_liner": "给AI代理用的反编译引擎，几秒读懂整个程序",
+    "one_liner_en": "A reverse-engineering engine that lets AI agents decompile whole binaries in seconds",
+    "target_user": "美国及全球的恶意软件分析师、漏洞研究员、二进制安全团队，以及构建安全AI代理的初创公司",
+    "scores": {
+     "topicality": 9,
+     "accessibility": 4,
+     "wow": 9,
+     "pain": 7,
+     "packaging_room": 7,
+     "monetization": 6,
+     "license_safety": 9,
+     "demoability": 7
+    },
+    "product_idea": "做托管版MCP反编译服务：上传二进制，AI代理直接问答，按分析小时或API调用收费",
+    "demo_idea": "网页上传notepad.exe，几秒内展示全部函数反编译结果，并让AI即时回答“某个函数干什么”",
+    "attack_tool": false,
+    "red_flags": [
+     "反编译引擎可被滥用分析第三方软件，需明确用途条款与出口管制（EAR）审查",
+     "仓库仅1天、338星，benchmark与对抗Ghidra的胜率未获外部验证，可信度存疑",
+     "目标用户极专业、市场小而集中，付费决策链长",
+     "AI代理直接分析恶意软件可能触发模型安全策略限制"
+    ],
+    "reason": "技术亮点强、对比Ghidra数据抓眼球，传播性高；但受众窄、商业化路径依赖安全团队采购，包装空间中等偏上。"
+   }
+  },
+  "DeadInternetStudios/100x-engineer-skill": {
+   "date": "2026-12-07",
+   "v": 3,
+   "eval": {
+    "category": "开发者工具",
+    "one_liner": "给AI编程助手加一道形式化验证，让生成的代码真正能上线",
+    "one_liner_en": "A skill that adds formal verification to AI coding agents so generated code is actually shippable",
+    "target_user": "美国/全球的独立开发者、小型SaaS团队的资深工程师和AI编程重度用户（Claude Code、Cursor、Codex订阅者）",
+    "scores": {
+     "topicality": 9,
+     "accessibility": 6,
+     "wow": 8,
+     "pain": 8,
+     "packaging_room": 6,
+     "monetization": 6,
+     "license_safety": 10,
+     "demoability": 5
+    },
+    "product_idea": "做一个托管版验证服务：接GitHub，自动对AI提交的代码跑验证并出报告和PR评论",
+    "demo_idea": "网页里演示一个金额拆分函数被改成round、验证器立刻报出丢一美分的最短复现步骤",
+    "attack_tool": false,
+    "red_flags": [
+     "本质是prompt/skill文件集合而非可独立运行的产品，核心能力依赖宿主agent和用户的LLM额度",
+     "形式化验证概念门槛高，普通用户难理解，转化摩擦大",
+     "14天5236星、日增583星，增速异常，需警惕刷星或营销驱动",
+     "大厂coding agent若原生集成同类验证，差异化会被迅速抹平",
+     "验证结论是bounded而非真证明，宣传上易被质疑过度承诺"
+    ],
+    "reason": "话题和痛点都真实，许可证干净，但产品化要靠自己搭托管验证服务才能变现，门槛高、验证效果也依赖宿主模型。"
+   }
+  },
+  "d3xvn/pawn": {
+   "date": "2026-12-07",
+   "v": 3,
+   "eval": {
+    "category": "AI应用",
+    "one_liner": "一个不到百万参数的国际象棋小模型，不搜索也能下棋，还能解七成谜题",
+    "one_liner_en": "A 0.94M-parameter chess transformer that plays strong moves in one pass, no search needed",
+    "target_user": "国际象棋爱好者、AI 研究者、想做棋类教学或陪练产品的独立开发者",
+    "scores": {
+     "topicality": 7,
+     "accessibility": 7,
+     "wow": 8,
+     "pain": 3,
+     "packaging_room": 6,
+     "monetization": 3,
+     "license_safety": 10,
+     "demoability": 9
+    },
+    "product_idea": "做成浏览器里的小棋力陪练：按水平分级、即时走子、可解释推荐，面向棋童和业余玩家",
+    "demo_idea": "网页加载模型权重，用户点击棋盘走子，模型秒级回走，并并排展示与 Stockfish 的差异对比",
+    "attack_tool": false,
+    "red_flags": [
+     "本质是研究型模型和基准结果，不是可直接收费的产品",
+     "棋力约 1900-2100，远低于商用引擎，付费意愿弱",
+     "无历史记录、升变只升后等硬伤影响实战体验",
+     "仅 281 stars、创建 1 天，项目成熟度和作者维护意愿未知",
+     "棋类 AI 赛道竞品免费且成熟（Stockfish、Lichess、Maia）"
+    ],
+    "reason": "话题性与演示性很强，适合做内容；但作为产品，棋类赛道免费竞品多、付费点弱，包装空间主要在教学和娱乐化体验上。"
+   }
+  },
+  "huami1314/WCLab": {
+   "date": "2026-12-07",
+   "v": 3,
+   "eval": {
+    "category": "其他",
+    "one_liner": "在 iPhone 上给微信开启隐藏灰度功能",
+    "one_liner_en": "Unlock hidden WeChat experimental features on iPhone without jailbreak",
+    "target_user": "海外华人、微信重度用户和 iOS 折腾爱好者，很难形成大众付费人群",
+    "scores": {
+     "topicality": 5,
+     "accessibility": 6,
+     "wow": 6,
+     "pain": 3,
+     "packaging_room": 5,
+     "monetization": 2,
+     "license_safety": 4,
+     "demoability": 5
+    },
+    "product_idea": "把开关实验做成可视化面板并加订阅制远程清单，但需解决签名分发问题",
+    "demo_idea": "网页模拟微信设置页，点一下开关，界面就变成液态玻璃或双击未读的新样式",
+    "attack_tool": false,
+    "red_flags": [
+     "修改第三方 App 内部实验缓存并伪造 entitlement，违反微信服务条款，存在被平台封禁或追责风险",
+     "目标用户高度集中在中文圈，与美国/全球英文市场基本无关",
+     "GPL-3.0 传染性强，商用闭源受限",
+     "依赖侧载/巨魔/TrollStore 等灰色分发渠道，App Store 无法上架，支付与合规路径不通",
+     "288 星全部来自创建 1 天，热度真实性存疑",
+     "核心价值随微信版本迭代随时失效，持续性差"
+    ],
+    "reason": "技术有意思但市场完全在国内微信生态，无法触达英文付费用户，且平台规则与分发合规风险高，只适合做猎奇内容不适合做产品。"
    }
   }
  }
