@@ -1,5 +1,7 @@
 # 📡 GitHub 雷达
 
+> **状态：已暂停（2026-12-07）。** 每日运行已关闭，不再发邮件；网站和历史数据保留。恢复方法见下方 [暂停与恢复](#暂停与恢复)。
+
 每天自动从 GitHub 热门项目里挑出一个最值得产品化的项目，生成日报、社交媒体文案、私人创业笔记和一个在线概念 demo，然后发到邮箱。
 
 - 公开网站：https://you615074-png.github.io/github-radar/
@@ -64,3 +66,39 @@ codex 在隔离的临时目录里构建（只能写该目录，不联网），�
 ## 调整评分
 
 评分标准在 `prompts/score.system.md`，权重在 `radar/score.py` 的 `aggregate()`，漏斗大小在 `radar/config.py`。
+
+## 暂停与恢复
+
+### 恢复我自己的这份（you615074-png/github-radar）
+密钥（`DEEPSEEK_API_KEY`、`GMAIL_ADDRESS`、`GMAIL_APP_PASSWORD`）暂停时没有删，还在仓库里，恢复只要一条命令：
+
+```bash
+gh workflow enable daily-radar -R you615074-png/github-radar
+```
+
+恢复后它会按定时任务自己跑，下一个落在 DeepSeek 谷时的触发会生成新一期并发邮件。想马上跑一次（峰时会自动跳过，不花钱）：
+
+```bash
+gh workflow run daily.yml -R you615074-png/github-radar
+```
+
+如果恢复后收到"运行失败"邮件，或者一直收不到邮件，先查这三件事：
+- DeepSeek 余额是否用完，或 API key 是否失效：去 DeepSeek 后台充值或换 key，再 `gh secret set DEEPSEEK_API_KEY -R you615074-png/github-radar`
+- Gmail 应用专用密码是否失效（改过 Google 密码会失效）：到 https://myaccount.google.com/apppasswords 新建一个，再 `gh secret set GMAIL_APP_PASSWORD -R you615074-png/github-radar`
+- DeepSeek 是否改了峰谷时段或模型名：改 `radar/offpeak.py` 里的 `PEAK_HOURS_UTC`，或 `radar/config.py` 里的模型名
+
+### 暂停
+```bash
+gh workflow disable daily-radar -R you615074-png/github-radar
+```
+
+### 别人想自己跑一份
+1. Fork 这个仓库（或 Use this template）
+2. 在自己的仓库里设三个密钥：`DEEPSEEK_API_KEY`、`GMAIL_ADDRESS`、`GMAIL_APP_PASSWORD`（Gmail 需要先开两步验证，再建应用专用密码）。邮件会发到 `GMAIL_ADDRESS` 自己
+3. Settings → Pages → Source 选 **GitHub Actions**
+4. Actions 页面启用工作流（fork 的仓库默认关闭定时任务），然后手动运行一次
+5. 可选：在 Settings → Variables 里设 `X_HANDLE`，网站上会显示你的 X 账号
+
+## 许可证
+
+MIT，见 [LICENSE](LICENSE)。
